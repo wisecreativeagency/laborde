@@ -103,11 +103,13 @@
 	flex: none;
 }
 
+.lm-logo a,
 .lm-logo img {
 	display: block;
 }
 
-.lm-header__nav {
+/* Extra class: core's ".is-layout-flex > :is(*, div) { margin: 0 }" would win otherwise. */
+.lm-header__bar > .lm-header__nav {
 	width: 1080px;
 	margin-top: 74px; /* nav row top at 93px */
 	gap: 0;
