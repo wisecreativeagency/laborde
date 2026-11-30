@@ -11,18 +11,30 @@
 	z-index: 100;
 }
 
+/*
+ * Selectors below are anchored on .lm-header (".lm-header > .lm-topbar" etc.) on purpose:
+ * the Site Editor wraps every block in its own classes (position: relative, margin and
+ * flex resets) that outrank single-class rules. The extra class keeps the editor
+ * canvas identical to the front end.
+ */
 .lm-header {
 	position: relative;
 	height: 140px;
+	box-sizing: border-box;
+	overflow: visible;
 }
 
 /* Top bar: grey tab anchored to the right edge, 619 × 32, rounded bottom-left. */
-.lm-topbar {
-	position: absolute;
+.lm-header > .lm-topbar {
+	position: absolute !important; /* the editor forces blocks to position: relative */
 	top: 0;
 	right: 0;
+	left: auto;
+	z-index: 2;
 	width: 619px;
+	max-width: calc(100% - 300px); /* never runs under the logo on narrow canvases */
 	height: 32px;
+	margin: 0 !important;
 	padding: 0 0 0 12px;
 	background: var(--wp--preset--color--gris-pedra);
 	border-bottom-left-radius: 5px;
@@ -87,19 +99,27 @@
 	color: var(--wp--preset--color--taronja);
 }
 
-/* Logo + nav row, inside a 1440 frame with 50px gutters. */
-.lm-header__bar {
+/*
+ * Logo + nav row, inside a 1440 frame with 50px gutters.
+ * At 1440: logo 50–259, nav row 310–1390 (1080 wide), menu items spread between
+ * 310 and 1232, "Contacto" 1284–1390. Narrower canvases shrink the gaps, not the items.
+ */
+.lm-header > .lm-header__bar {
 	position: relative;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	justify-content: flex-start;
 	max-width: 1440px;
 	height: 100%;
-	margin: 0 auto;
+	margin: 0 auto !important;
 	padding: 19px 50px 0;
 	box-sizing: border-box;
 	gap: 0;
 }
 
-.lm-logo {
-	margin: 0;
+.lm-header__bar > .lm-logo {
+	margin: 0 !important;
 	flex: none;
 }
 
@@ -108,20 +128,46 @@
 	display: block;
 }
 
-/* Extra class: core's ".is-layout-flex > :is(*, div) { margin: 0 }" would win otherwise. */
 .lm-header__bar > .lm-header__nav {
-	width: 1080px;
-	margin-top: 74px; /* nav row top at 93px */
-	gap: 0;
+	display: flex;
+	flex: 1 1 auto;
+	flex-wrap: nowrap;
+	justify-content: flex-start;
 	align-items: center;
+	min-width: 0;
+	width: auto;
+	max-width: 1080px;
+	margin: 74px 0 0 51px !important; /* nav row top at 93px, starts at x 310 */
+	gap: 0;
 }
 
-/* Same core margin reset as above, so the gap before "Contacto" needs the extra class. */
 .lm-header__nav > .lm-nav {
-	flex: 1;
-	margin-right: 52px;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	min-width: 0;
+	margin: 0 52px 0 0 !important; /* gap before "Contacto" */
 	font-size: var(--wp--preset--font-size--regular);
 	line-height: 1.5;
+}
+
+/* Spread the items ourselves: the editor doesn't apply the block's own justification. */
+.lm-header .lm-nav .wp-block-navigation__container {
+	display: flex;
+	flex: 1 1 auto;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.lm-header .lm-nav .wp-block-navigation-item {
+	flex: none;
+	margin: 0 !important;
+	white-space: nowrap;
 }
 
 .lm-nav .wp-block-navigation-item__content {
@@ -146,8 +192,30 @@
 }
 
 /* "Contacto": dark pill, 106 × 28. */
-.lm-header__cta {
+.lm-header__nav > .lm-header__cta {
 	flex: none;
+	margin: 0 !important;
+}
+
+/* Narrower desktops (and the editor canvas with sidebars open): tighter gaps and chevrons. */
+@media (max-width: 1320px) {
+	.lm-header__bar > .lm-header__nav {
+		margin-left: 24px !important;
+	}
+
+	.lm-header__nav > .lm-nav {
+		margin-right: 24px !important;
+	}
+
+	.lm-header .lm-nav .wp-block-navigation__container {
+		gap: 8px;
+	}
+
+	.lm-nav .lm-has-menu > .wp-block-navigation-item__content::after {
+		width: 20px;
+		-webkit-mask-size: 20px 20px;
+		mask-size: 20px 20px;
+	}
 }
 
 .wp-block-button.is-style-lm-pill-dark .wp-block-button__link {
