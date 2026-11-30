@@ -79,7 +79,7 @@
 
 .lm-topbar__lang {
 	margin-left: auto !important;
-	padding-right: 57px;
+	padding-right: 50px; /* "ES" starts at x 1342 */
 	font-size: var(--wp--preset--font-size--small);
 }
 
@@ -116,7 +116,8 @@
 	align-items: center;
 }
 
-.lm-nav {
+/* Same core margin reset as above, so the gap before "Contacto" needs the extra class. */
+.lm-header__nav > .lm-nav {
 	flex: 1;
 	margin-right: 52px;
 	font-size: var(--wp--preset--font-size--regular);
