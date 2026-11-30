@@ -238,7 +238,7 @@
 	font-size: var(--wp--preset--font-size--hero);
 	font-weight: 400;
 	line-height: 1.1;
-	white-space: nowrap;
+	max-width: 745px; /* wraps to 3 lines like the Figma */
 	color: var(--wp--preset--color--blanc-trencat);
 }
 
