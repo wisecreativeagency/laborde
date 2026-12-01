@@ -30,6 +30,16 @@ function laborde_enqueue_assets() {
 				'strategy'  => 'defer',
 			)
 		);
+		wp_enqueue_script(
+			'laborde-track',
+			get_theme_file_uri( 'assets/js/track.js' ),
+			array(),
+			$version,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 	}
 }
 add_action( 'wp_enqueue_scripts', 'laborde_enqueue_assets' );

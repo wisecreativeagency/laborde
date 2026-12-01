@@ -428,3 +428,312 @@
 	white-space: nowrap;
 	color: var(--wp--preset--color--eban);
 }
+
+/* ---------- Shared: section eyebrow with the orange accent bar ---------- */
+
+/* 14px uppercase label; the 32 × 4 orange bar sits 13px above it. */
+.lm-eyebrow {
+	position: relative;
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-eyebrow::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: -17px;
+	width: 32px;
+	height: 4px;
+	background: var(--wp--preset--color--taronja);
+}
+
+/* ---------- Home casos de éxito (Figma "Casos de Exito", 1440 × 803) ---------- */
+
+/*
+ * Bar y 39, eyebrow y 56, H2 y 84, "Ver todas" right edge 1390 / y 107, card track y 180.
+ * Cards 430 × 526, 27px apart, starting at x 50 (aligned with the title), then the orange
+ * "see all" card and 51px of end space. The track scrolls horizontally (track.js adds drag).
+ */
+.wp-block-group.lm-casos {
+	margin: 0 !important;
+	padding: 56px 0 97px;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-casos > .lm-casos__head {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	max-width: 1440px;
+	margin: 0 auto !important;
+	padding: 0 50px;
+	box-sizing: border-box;
+	gap: 24px;
+}
+
+.lm-casos__head > .lm-casos__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 0 !important;
+}
+
+.lm-casos__titles > .lm-casos__title {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--h-2); /* slug "h2" becomes "h-2" */
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-casos__head > .lm-casos__more {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	white-space: nowrap;
+}
+
+.lm-casos__more a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-casos__more a:hover {
+	color: var(--wp--preset--color--taronja);
+}
+
+/* Track */
+.lm-casos > .lm-casos__track {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 27px;
+	margin: 52.8px 0 0 !important; /* track top at 180 */
+	padding: 0 0 0 50px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-left: 50px;
+	scrollbar-width: none;
+	cursor: grab;
+}
+
+.lm-casos > .lm-casos__track::-webkit-scrollbar {
+	display: none;
+}
+
+/* 51px of end space after the orange card (27 gap + 24). */
+.lm-casos > .lm-casos__track::after {
+	content: "";
+	flex: none;
+	width: 24px;
+}
+
+.lm-casos > .lm-casos__track.is-dragging {
+	scroll-snap-type: none;
+	cursor: grabbing;
+	user-select: none;
+}
+
+.lm-casos > .lm-casos__track:focus-visible {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 4px;
+}
+
+.lm-casos__track > .lm-casos__query {
+	flex: none;
+	margin: 0 !important;
+}
+
+.lm-casos__query > .lm-casos__list {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 27px;
+	margin: 0 !important;
+	padding: 0;
+	list-style: none;
+}
+
+.lm-casos__list > li {
+	flex: none;
+	width: 430px;
+	margin: 0 !important;
+	scroll-snap-align: start;
+}
+
+/* Case card */
+.lm-casos__list .wp-block-cover.lm-caso {
+	position: relative;
+	width: 430px;
+	min-height: 526px;
+	height: 526px;
+	margin: 0;
+	padding: 0;
+	border-radius: 16px;
+	overflow: hidden;
+	color: var(--wp--preset--color--gris-clar);
+}
+
+/* Explicit stacking: the featured image is output after the overlay, so never rely on core's z-index. */
+.wp-block-cover.lm-caso > .wp-block-cover__image-background {
+	z-index: 0;
+	transition: transform 0.4s ease;
+}
+
+.lm-caso:hover > .wp-block-cover__image-background,
+.lm-caso:has(a:focus-visible) > .wp-block-cover__image-background {
+	transform: scale(1.04);
+}
+
+/*
+ * Gradient: clear until 30.77%, then down to eban, multiplied over the photo.
+ * Figma ends it at 100%; it reaches full eban at 85% here so the orange dato line keeps
+ * at least 4.5:1 on every photo (measured 5.5:1 minimum vs 3.1:1 with the Figma stop).
+ */
+.wp-block-cover.lm-caso > .wp-block-cover__background.has-background-dim {
+	z-index: 1;
+	opacity: 1;
+	background: linear-gradient(180deg, rgba(46, 23, 18, 0) 30.77%, var(--wp--preset--color--eban) 85%);
+	mix-blend-mode: multiply;
+}
+
+/* Text block fills the card so the title link can cover the whole card. */
+.wp-block-cover.lm-caso > .wp-block-cover__inner-container {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-start;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	padding: 0 12px 30px;
+	box-sizing: border-box;
+	color: inherit;
+}
+
+.lm-caso .lm-caso__tipo,
+.lm-caso .lm-caso__title,
+.lm-caso .lm-caso__dato,
+.lm-caso .lm-caso__direccion {
+	max-width: 406px;
+	margin: 0 !important;
+	color: var(--wp--preset--color--gris-clar);
+}
+
+.lm-caso .lm-caso__tipo {
+	margin-bottom: 8.6px !important; /* title top 26px below the kicker top */
+	font-size: var(--wp--preset--font-size--caption);
+	line-height: 1.45;
+	text-transform: uppercase;
+}
+
+.lm-caso .lm-caso__title {
+	margin-bottom: 1px !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lm-caso .lm-caso__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is the link. */
+.lm-caso .lm-caso__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.lm-caso .lm-caso__title a:focus-visible {
+	outline: none;
+}
+
+/* Keyboard focus only (a mouse press or drag must not leave an outline). */
+.lm-caso:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 3px;
+}
+
+.lm-caso .lm-caso__dato {
+	margin-bottom: 19.7px !important; /* address top 93px below the kicker top */
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--taronja);
+}
+
+.lm-caso .lm-caso__direccion {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+}
+
+/* Orange "see all" card */
+.lm-casos__track > .lm-casos__all {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	width: 232px;
+	height: 526px;
+	margin: 0 !important;
+	padding: 40px;
+	box-sizing: border-box;
+	border-radius: 16px;
+	background: var(--wp--preset--color--taronja);
+	color: var(--wp--preset--color--eban);
+	scroll-snap-align: end;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lm-casos__all > .lm-casos__all-link {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lm-casos__all-link a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-casos__all-link a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 16px;
+}
+
+/* Arrow 21 × 16, 16px under the text. */
+.lm-casos__all-link::after {
+	content: "";
+	display: block;
+	width: 21px;
+	height: 16px;
+	margin-top: 16px;
+	background-color: currentColor;
+	-webkit-mask: url("../images/arrow-right.svg") center / 21px 16px no-repeat;
+	mask: url("../images/arrow-right.svg") center / 21px 16px no-repeat;
+}
+
+.lm-casos__track > .lm-casos__all:hover,
+.lm-casos__track > .lm-casos__all:has(a:focus-visible) {
+	background: var(--wp--preset--color--marro-fosc);
+	color: var(--wp--preset--color--gris-clar);
+}
