@@ -69,5 +69,105 @@
 				e.preventDefault();
 			}
 		}, { passive: false } );
+
+		addControls( track );
 	} );
+
+	/**
+	 * Controls under the track (markup lives in the pattern: .lm-casos__controls):
+	 * a thin progress line whose thumb is the visible share of the track and follows the
+	 * scroll, and prev / next buttons that move one card (430 + 27 = 457px) per click.
+	 */
+	function addControls( track ) {
+		var bar = track.parentElement.querySelector( '.lm-casos__controls' );
+		if ( ! bar ) {
+			return;
+		}
+		var reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var thumb = bar.querySelector( '.lm-track-progress__thumb' );
+		var progress = bar.querySelector( '.lm-track-progress' );
+		var prev = bar.querySelector( '.lm-track-btn--prev button' );
+		var next = bar.querySelector( '.lm-track-btn--next button' );
+
+		if ( ! track.id ) {
+			track.id = 'lm-track-' + Math.random().toString( 36 ).slice( 2, 8 );
+		}
+		[ [ prev, 'Anterior' ], [ next, 'Siguiente' ] ].forEach( function ( pair ) {
+			if ( pair[ 0 ] ) {
+				pair[ 0 ].setAttribute( 'aria-controls', track.id );
+				pair[ 0 ].setAttribute( 'aria-label', pair[ 0 ].textContent.trim() || pair[ 1 ] );
+			}
+		} );
+		if ( progress ) {
+			progress.setAttribute( 'aria-hidden', 'true' );
+		}
+
+		function step() {
+			var first = track.querySelector( '.wp-block-post' );
+			var gap = parseFloat( getComputedStyle( track ).columnGap ) || 0;
+			return first ? first.getBoundingClientRect().width + gap : 457;
+		}
+
+		// Remember where we're heading, so quick repeated clicks add up instead of
+		// restarting from a position that is still mid-animation.
+		var target = null;
+		function go( dir ) {
+			var s = step();
+			var max = track.scrollWidth - track.clientWidth;
+			var base = ( null !== target && Math.abs( track.scrollLeft - target ) > 2 ) ? target : track.scrollLeft;
+			target = Math.max( 0, Math.min( max, ( Math.round( base / s ) + dir ) * s ) );
+			track.scrollTo( { left: target, behavior: reduceMotion ? 'auto' : 'smooth' } );
+			window.clearTimeout( go.timer );
+			go.timer = window.setTimeout( function () {
+				target = null; // fallback where 'scrollend' isn't supported.
+			}, 800 );
+		}
+		track.addEventListener( 'scrollend', function () {
+			target = null;
+		} );
+		track.addEventListener( 'pointerdown', function () {
+			target = null;
+		} );
+
+		if ( prev ) {
+			prev.addEventListener( 'click', function () {
+				go( -1 );
+			} );
+		}
+		if ( next ) {
+			next.addEventListener( 'click', function () {
+				go( 1 );
+			} );
+		}
+
+		var queued = false;
+		function update() {
+			queued = false;
+			var max = track.scrollWidth - track.clientWidth;
+			bar.classList.toggle( 'is-static', max <= 1 );
+			var visible = Math.min( 1, track.clientWidth / track.scrollWidth );
+			var pos = max > 0 ? track.scrollLeft / max : 0;
+			if ( thumb ) {
+				thumb.style.width = ( visible * 100 ) + '%';
+				thumb.style.left = ( pos * ( 1 - visible ) * 100 ) + '%';
+			}
+			if ( prev ) {
+				prev.disabled = track.scrollLeft <= 1;
+			}
+			if ( next ) {
+				next.disabled = track.scrollLeft >= max - 1;
+			}
+		}
+		function queue() {
+			if ( ! queued ) {
+				queued = true;
+				window.requestAnimationFrame( update );
+			}
+		}
+
+		track.addEventListener( 'scroll', queue, { passive: true } );
+		window.addEventListener( 'resize', queue );
+		window.addEventListener( 'load', queue );
+		update();
+	}
 } )();

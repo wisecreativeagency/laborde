@@ -77,5 +77,29 @@ $laborde_casos_url = esc_url( $laborde_casos_url ? $laborde_casos_url : home_url
 	</div>
 	<!-- /wp:group -->
 
+	<!-- wp:group {"className":"lm-casos__controls","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+	<div class="wp-block-group lm-casos__controls">
+		<!-- wp:group {"className":"lm-track-progress","layout":{"type":"default"}} -->
+		<div class="wp-block-group lm-track-progress">
+			<!-- wp:group {"className":"lm-track-progress__thumb","layout":{"type":"default"}} -->
+			<div class="wp-block-group lm-track-progress__thumb"></div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:buttons {"className":"lm-track-buttons","style":{"spacing":{"blockGap":{"left":"8px"}}}} -->
+		<div class="wp-block-buttons lm-track-buttons">
+			<!-- wp:button {"tagName":"button","className":"lm-track-btn lm-track-btn--prev"} -->
+			<div class="wp-block-button lm-track-btn lm-track-btn--prev"><button type="button" class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Anterior', 'laborde' ); ?></button></div>
+			<!-- /wp:button -->
+
+			<!-- wp:button {"tagName":"button","className":"lm-track-btn lm-track-btn--next"} -->
+			<div class="wp-block-button lm-track-btn lm-track-btn--next"><button type="button" class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Siguiente', 'laborde' ); ?></button></div>
+			<!-- /wp:button -->
+		</div>
+		<!-- /wp:buttons -->
+	</div>
+	<!-- /wp:group -->
+
 </div>
 <!-- /wp:group -->
