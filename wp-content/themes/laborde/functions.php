@@ -65,3 +65,16 @@ function laborde_register_block_styles() {
 	);
 }
 add_action( 'init', 'laborde_register_block_styles' );
+
+/**
+ * Case address: keep the plain hyphen from the Figma ("Passeig de Gràcia 73 - Barcelona").
+ * The template HTML goes through wptexturize, which turns " - " into an en dash; writing the
+ * hyphen as an entity keeps it a hyphen. Only touches the caso address paragraph.
+ */
+function laborde_caso_address_hyphen( $block_content, $block ) {
+	if ( 'core/paragraph' !== ( $block['blockName'] ?? '' ) || false === strpos( $block['attrs']['className'] ?? '', 'lm-caso__direccion' ) ) {
+		return $block_content;
+	}
+	return str_replace( ' - ', ' &#45; ', $block_content );
+}
+add_filter( 'render_block', 'laborde_caso_address_hyphen', 10, 2 );
