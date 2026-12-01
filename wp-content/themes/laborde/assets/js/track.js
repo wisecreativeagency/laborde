@@ -171,3 +171,45 @@
 		update();
 	}
 } )();
+
+/**
+ * Brand logos (.lm-marcas__track): slow, seamless right-to-left marquee.
+ * The pattern holds one static row (that's what the editor and no-JS visitors see);
+ * here we append aria-hidden copies so the loop has no gap, then let CSS animate it.
+ * Nothing moves for prefers-reduced-motion.
+ */
+( function () {
+	if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		return;
+	}
+	var SPEED = 45; // px per second: about 48s per loop for the 17 logos.
+
+	document.querySelectorAll( '.lm-marcas__track' ).forEach( function ( track ) {
+		var items = Array.prototype.slice.call( track.children );
+		if ( ! items.length ) {
+			return;
+		}
+		var first = items[ 0 ];
+		var last = items[ items.length - 1 ];
+		var gap = parseFloat( getComputedStyle( track ).columnGap ) || 0;
+		// One full set, including the gap before the next set starts.
+		var setWidth = ( last.offsetLeft + last.offsetWidth ) - first.offsetLeft + gap;
+		if ( setWidth <= gap ) {
+			return;
+		}
+		var copies = Math.max( 1, Math.ceil( window.screen.width / setWidth ) );
+		for ( var c = 0; c < copies; c++ ) {
+			items.forEach( function ( item ) {
+				var clone = item.cloneNode( true );
+				clone.setAttribute( 'aria-hidden', 'true' );
+				clone.querySelectorAll( 'img' ).forEach( function ( img ) {
+					img.alt = '';
+				} );
+				track.appendChild( clone );
+			} );
+		}
+		track.style.setProperty( '--lm-marquee-distance', setWidth + 'px' );
+		track.style.setProperty( '--lm-marquee-duration', Math.round( setWidth / SPEED ) + 's' );
+		track.classList.add( 'is-marquee' );
+	} );
+} )();

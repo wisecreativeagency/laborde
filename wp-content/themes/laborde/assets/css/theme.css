@@ -840,3 +840,79 @@
 .lm-casos > .lm-casos__controls.is-static {
 	visibility: hidden;
 }
+
+/* ---------- Home marcas (Figma "Marcas", 1440 × 230) ---------- */
+
+/*
+ * Label x 50 / y 42, logo row from x 50 / y 98: 92px-tall boxes with 16px side padding,
+ * 16px apart, logos fitted inside their Figma display size. track.js turns the row into a
+ * slow marquee (clones + CSS animation); the editor and no-JS show the static row.
+ */
+.wp-block-group.lm-marcas {
+	height: 230px;
+	margin: 0 !important;
+	padding: 42px 50px 0;
+	box-sizing: border-box;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-marcas > .lm-marcas__label {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-marcas > .lm-marcas__track {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 16px;
+	width: max-content;
+	height: 92px;
+	margin: 35px 0 0 !important; /* row top at 98 */
+}
+
+.lm-marcas__track > .lm-marca {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	height: 92px;
+	margin: 0 !important;
+	padding: 0 16px;
+	box-sizing: content-box;
+}
+
+.lm-marcas__track > .lm-marca img {
+	display: block;
+	max-width: none;
+	object-fit: contain;
+}
+
+.lm-marcas > .lm-marcas__track.is-marquee {
+	animation: lm-marquee var(--lm-marquee-duration, 50s) linear infinite;
+	will-change: transform;
+}
+
+.lm-marcas > .lm-marcas__track.is-marquee:hover,
+.lm-marcas > .lm-marcas__track.is-marquee:focus-within {
+	animation-play-state: paused;
+}
+
+@keyframes lm-marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(calc(-1 * var(--lm-marquee-distance, 0px)));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lm-marcas > .lm-marcas__track.is-marquee {
+		animation: none;
+	}
+}
