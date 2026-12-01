@@ -18,6 +18,19 @@ add_action( 'after_setup_theme', 'laborde_setup' );
 function laborde_enqueue_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'laborde-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'laborde-figures',
+			get_theme_file_uri( 'assets/js/figures.js' ),
+			array(),
+			$version,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'laborde_enqueue_assets' );
 

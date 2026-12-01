@@ -350,3 +350,81 @@
 	background: var(--wp--preset--color--marro-fosc);
 	color: var(--wp--preset--color--gris-clar);
 }
+
+/* ---------- Home key figures (Figma "Xifres Destacades", 1440 × 280) ---------- */
+
+/*
+ * Four items centred in the frame, 94px apart with a 1px divider in the middle of each gap
+ * (item edge, 47px, divider, 46px, next item). Number, orange rule and label stack with 6px gaps.
+ * Anchored on parent classes so the Site Editor's block wrappers can't override them.
+ */
+.wp-block-group.lm-figures {
+	--lm-fig-gap: clamp(32px, calc((100vw - 972px) / 3), 94px);
+	margin: 0 !important;
+	padding: 80px 50px;
+	background-color: var(--wp--preset--color--blanc);
+	box-sizing: border-box;
+}
+
+.lm-figures > .lm-figures__row {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: center;
+	align-items: center;
+	gap: var(--lm-fig-gap);
+	max-width: 1340px;
+	min-height: 120px;
+	margin: 0 auto !important;
+}
+
+.lm-figures__row > .lm-figure {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	margin: 0 !important;
+}
+
+/* Figma item widths (min, so longer text can still grow). */
+.lm-figures__row > .lm-figure:nth-child(1) { min-width: 246px; }
+.lm-figures__row > .lm-figure:nth-child(2) { min-width: 186px; }
+.lm-figures__row > .lm-figure:nth-child(3) { min-width: 287px; }
+.lm-figures__row > .lm-figure:nth-child(4) { min-width: 153px; }
+
+/* Vertical divider: 1px × 120, centred in the gap after each item but the last. */
+.lm-figures__row > .lm-figure:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: calc(100% + var(--lm-fig-gap) / 2);
+	width: 1px;
+	height: 120px;
+	margin-top: -60px;
+	background: var(--wp--preset--color--eban);
+	pointer-events: none;
+}
+
+.lm-figure > .lm-figure__number {
+	margin: 0 !important;
+	padding-bottom: 6px;
+	border-bottom: 1px solid rgba(255, 100, 0, 0.5); /* taronja at 50% */
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--display);
+	font-weight: 400;
+	line-height: 1.1;
+	text-align: center;
+	white-space: nowrap;
+	color: var(--wp--preset--color--gris-pedra-fosc);
+}
+
+.lm-figure > .lm-figure__label {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--wp--preset--color--eban);
+}

@@ -14,6 +14,7 @@
 				{ "slug": "eban", "name": "Èban", "color": "#2E1712" },
 				{ "slug": "marro-fosc", "name": "Marró fosc", "color": "#1F0F0C" },
 				{ "slug": "gris-pedra", "name": "Gris pedra", "color": "#D8D8CC" },
+				{ "slug": "gris-pedra-fosc", "name": "Gris pedra fosc", "color": "#86867A" },
 				{ "slug": "gris-clar", "name": "Gris clar", "color": "#ECEBE6" },
 				{ "slug": "blanc-trencat", "name": "Blanc trencat", "color": "#F6F4F1" },
 				{ "slug": "blanc", "name": "Blanc", "color": "#FFFFFF" }
