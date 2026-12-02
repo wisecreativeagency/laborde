@@ -46,7 +46,7 @@ $laborde_casos_url = esc_url( $laborde_casos_url ? $laborde_casos_url : home_url
 
 				<!-- wp:cover {"useFeaturedImage":true,"dimRatio":0,"isUserOverlayColor":true,"minHeight":526,"minHeightUnit":"px","contentPosition":"bottom left","className":"lm-caso","layout":{"type":"default"}} -->
 				<div class="wp-block-cover has-custom-content-position is-position-bottom-left lm-caso" style="min-height:526px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">
-					<!-- wp:paragraph {"className":"lm-caso__tipo","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"laborde_tipo"}}}}} -->
+					<!-- wp:paragraph {"className":"lm-caso__tipo","metadata":{"bindings":{"content":{"source":"laborde/caso-kicker"}}}} -->
 					<p class="lm-caso__tipo"></p>
 					<!-- /wp:paragraph -->
 
