@@ -1,5 +1,5 @@
 /**
- * "Datos del caso" panel in the block editor sidebar for the caso post type.
+ * "Datos del caso" / "Datos del insight" panel in the block editor sidebar (fields come from PHP).
  * Text inputs for the display lines, number inputs for superficie / importe (0 = empty).
  * Sector, operación and zona are taxonomies: WordPress shows their checkbox panels itself.
  * No build step.
@@ -36,13 +36,13 @@
 		}, [] );
 		var editPost = useDispatch( 'core/editor' ).editPost;
 
-		if ( 'caso' !== data.postType ) {
+		if ( ( config.postType || 'caso' ) !== data.postType ) {
 			return null;
 		}
 
 		return el(
 			PluginDocumentSettingPanel,
-			{ name: 'laborde-caso-datos', title: config.title, initialOpen: true },
+			{ name: 'laborde-datos', title: config.title, initialOpen: true },
 			Object.keys( config.fields ).map( function ( key ) {
 				var field = config.fields[ key ];
 				var isNumber = 'string' !== field.type;
@@ -66,5 +66,5 @@
 		);
 	}
 
-	registerPlugin( 'laborde-caso-datos', { render: CasoPanel, icon: 'awards' } );
+	registerPlugin( 'laborde-datos-' + ( config.postType || 'caso' ), { render: CasoPanel, icon: 'insight' === config.postType ? 'media-document' : 'awards' } );
 } )( window.wp, window.labordeCaso );

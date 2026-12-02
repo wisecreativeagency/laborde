@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Laborde Core
- * Description: Content model for Laborde Marcet: Casos de éxito, their taxonomies (sector, operación, zona) and fields. Kept out of the theme so content survives a theme change.
- * Version: 0.2.0
+ * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields) and Insights (blog, tipo, CTA). Kept out of the theme so content survives a theme change.
+ * Version: 0.3.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.2.0';
+const LABORDE_CORE_VERSION = '0.3.0';
 
 /**
  * Meta fields of a caso, as shown in the "Datos del caso" panel.
@@ -37,6 +37,22 @@ function laborde_core_caso_fields() {
 		'laborde_importe'    => array(
 			'type'  => 'number',
 			'label' => __( 'Importe (€, opcional)', 'laborde-core' ),
+		),
+	);
+}
+
+/**
+ * Meta fields of an insight, as shown in its "Datos del insight" panel.
+ */
+function laborde_core_insight_fields() {
+	return array(
+		'laborde_cta_label' => array(
+			'type'  => 'string',
+			'label' => __( 'Texto del botón (vacío = "Leer más")', 'laborde-core' ),
+		),
+		'laborde_file'      => array(
+			'type'  => 'string',
+			'label' => __( 'PDF descargable (URL, opcional)', 'laborde-core' ),
 		),
 	);
 }
@@ -147,8 +163,93 @@ function laborde_core_register_content() {
 			)
 		);
 	}
+
+	// Insights: the blog.
+	register_post_type(
+		'insight',
+		array(
+			'labels'        => array(
+				'name'               => __( 'Insights', 'laborde-core' ),
+				'singular_name'      => __( 'Insight', 'laborde-core' ),
+				'menu_name'          => __( 'Insights', 'laborde-core' ),
+				'add_new'            => __( 'Añadir insight', 'laborde-core' ),
+				'add_new_item'       => __( 'Añadir insight', 'laborde-core' ),
+				'edit_item'          => __( 'Editar insight', 'laborde-core' ),
+				'new_item'           => __( 'Nuevo insight', 'laborde-core' ),
+				'view_item'          => __( 'Ver insight', 'laborde-core' ),
+				'search_items'       => __( 'Buscar insights', 'laborde-core' ),
+				'not_found'          => __( 'No hay insights', 'laborde-core' ),
+				'not_found_in_trash' => __( 'No hay insights en la papelera', 'laborde-core' ),
+				'all_items'          => __( 'Todos los insights', 'laborde-core' ),
+			),
+			'public'        => true,
+			'show_in_rest'  => true,
+			'has_archive'   => 'insights',
+			'rewrite'       => array(
+				'slug'       => 'insights',
+				'with_front' => false,
+			),
+			'menu_icon'     => 'dashicons-media-document',
+			'menu_position' => 21,
+			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'custom-fields' ),
+		)
+	);
+
+	register_taxonomy(
+		'laborde_insight_tipo',
+		array( 'insight' ),
+		array(
+			'labels'            => array(
+				'name'          => __( 'Tipos de insight', 'laborde-core' ),
+				'singular_name' => __( 'Tipo de insight', 'laborde-core' ),
+				'menu_name'     => __( 'Tipos', 'laborde-core' ),
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			// Own base, so it can't clash with single insights at /insights/<slug>/.
+			'rewrite'           => array(
+				'slug'       => 'tipo-insight',
+				'with_front' => false,
+			),
+		)
+	);
+
+	foreach ( laborde_core_insight_fields() as $key => $field ) {
+		register_post_meta(
+			'insight',
+			$key,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'laborde_file' === $key ? 'esc_url_raw' : 'sanitize_text_field',
+				'auth_callback'     => static function ( $allowed, $meta_key, $post_id ) {
+					return current_user_can( 'edit_post', $post_id );
+				},
+			)
+		);
+	}
 }
 add_action( 'init', 'laborde_core_register_content' );
+
+/**
+ * Names of an insight's types, e.g. "Informe".
+ */
+function laborde_core_insight_tipo( $post_id ) {
+	$terms = get_the_terms( $post_id, 'laborde_insight_tipo' );
+	return ( $terms && ! is_wp_error( $terms ) ) ? implode( ' · ', wp_list_pluck( $terms, 'name' ) ) : '';
+}
+
+/**
+ * Button text of an insight: its CTA field, or "Leer más".
+ */
+function laborde_core_insight_cta( $post_id ) {
+	$label = trim( (string) get_post_meta( $post_id, 'laborde_cta_label', true ) );
+	return '' !== $label ? $label : __( 'Leer más', 'laborde-core' );
+}
 
 /**
  * Kicker of a caso card: its sector and operation terms, e.g. "Retail · Alquiler".
@@ -189,6 +290,54 @@ function laborde_core_register_bindings() {
 add_action( 'init', 'laborde_core_register_bindings' );
 
 /**
+ * Insight bindings:
+ * - laborde/insight-tipo: the type ("Informe"); args.prefix gives e.g. "Insights · Informe".
+ * - laborde/insight-cta: on a core/button, "text" = CTA label (or "Leer más"), "url" = permalink.
+ */
+function laborde_core_register_insight_bindings() {
+	if ( ! function_exists( 'register_block_bindings_source' ) ) {
+		return;
+	}
+	register_block_bindings_source(
+		'laborde/insight-tipo',
+		array(
+			'label'              => __( 'Tipo de insight', 'laborde-core' ),
+			'uses_context'       => array( 'postId', 'postType' ),
+			'get_value_callback' => static function ( $source_args, $block_instance ) {
+				$post_id = $block_instance->context['postId'] ?? get_the_ID();
+				$tipo    = $post_id ? laborde_core_insight_tipo( $post_id ) : '';
+				$prefix  = isset( $source_args['prefix'] ) ? (string) $source_args['prefix'] : '';
+				if ( '' !== $prefix && '' !== $tipo ) {
+					$value = $prefix . ' · ' . $tipo;
+				} else {
+					$value = '' !== $tipo ? $tipo : $prefix;
+				}
+				return esc_html( $value );
+			},
+		)
+	);
+	register_block_bindings_source(
+		'laborde/insight-cta',
+		array(
+			'label'              => __( 'Botón del insight', 'laborde-core' ),
+			'uses_context'       => array( 'postId', 'postType' ),
+			'get_value_callback' => static function ( $source_args, $block_instance, $attribute_name ) {
+				$post_id = $block_instance->context['postId'] ?? get_the_ID();
+				if ( ! $post_id ) {
+					return null;
+				}
+				if ( 'url' === $attribute_name ) {
+					return esc_url( get_permalink( $post_id ) );
+				}
+				return esc_html( laborde_core_insight_cta( $post_id ) );
+			},
+		)
+	);
+}
+add_action( 'init', 'laborde_core_register_insight_bindings' );
+
+
+/**
  * Editor scripts:
  * - caso-panel.js: "Datos del caso" sidebar panel, on caso edit screens.
  * - bindings.js: editor preview of the kicker binding, everywhere (it's used in the Site Editor).
@@ -204,7 +353,11 @@ function laborde_core_editor_assets() {
 	);
 
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-	if ( ! $screen || 'caso' !== $screen->post_type ) {
+	$panels = array(
+		'caso'    => array( __( 'Datos del caso', 'laborde-core' ), laborde_core_caso_fields() ),
+		'insight' => array( __( 'Datos del insight', 'laborde-core' ), laborde_core_insight_fields() ),
+	);
+	if ( ! $screen || ! isset( $panels[ $screen->post_type ] ) ) {
 		return;
 	}
 	wp_enqueue_script(
@@ -218,8 +371,9 @@ function laborde_core_editor_assets() {
 		'laborde-core-caso-panel',
 		'labordeCaso',
 		array(
-			'title'  => __( 'Datos del caso', 'laborde-core' ),
-			'fields' => laborde_core_caso_fields(),
+			'postType' => $screen->post_type,
+			'title'    => $panels[ $screen->post_type ][0],
+			'fields'   => $panels[ $screen->post_type ][1],
 		)
 	);
 }

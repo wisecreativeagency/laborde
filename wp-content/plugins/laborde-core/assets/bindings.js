@@ -41,4 +41,44 @@
 			return false;
 		},
 	} );
+
+	// Insights: type ("Insights · Informe" with args.prefix) and the button (label / link).
+	wp.blocks.registerBlockBindingsSource( {
+		name: 'laborde/insight-tipo',
+		usesContext: [ 'postId', 'postType' ],
+		getValues: function ( args ) {
+			var context = args.context || {};
+			var tipo = '';
+			if ( context.postId && 'insight' === context.postType ) {
+				tipo = names( args.select, context.postType, context.postId, 'laborde_insight_tipo' ).join( ' · ' );
+			}
+			var values = {};
+			Object.keys( args.bindings || {} ).forEach( function ( attribute ) {
+				var prefix = ( args.bindings[ attribute ].args || {} ).prefix || '';
+				values[ attribute ] = prefix && tipo ? prefix + ' · ' + tipo : ( tipo || prefix || 'Tipo' );
+			} );
+			return values;
+		},
+		canUserEditValue: function () {
+			return false;
+		},
+	} );
+
+	wp.blocks.registerBlockBindingsSource( {
+		name: 'laborde/insight-cta',
+		usesContext: [ 'postId', 'postType' ],
+		getValues: function ( args ) {
+			var context = args.context || {};
+			var post = context.postId ? args.select( 'core' ).getEditedEntityRecord( 'postType', context.postType, context.postId ) : null;
+			var label = post && post.meta && post.meta.laborde_cta_label ? post.meta.laborde_cta_label : 'Leer más';
+			var values = {};
+			Object.keys( args.bindings || {} ).forEach( function ( attribute ) {
+				values[ attribute ] = 'url' === attribute ? ( post && post.link ) || '#' : label;
+			} );
+			return values;
+		},
+		canUserEditValue: function () {
+			return false;
+		},
+	} );
 } )( window.wp );
