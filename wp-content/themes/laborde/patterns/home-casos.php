@@ -14,7 +14,7 @@
 $laborde_casos_url = get_post_type_archive_link( 'caso' );
 $laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/' );
 ?>
-<!-- wp:group {"align":"full","className":"lm-casos","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Casos de éxito","patternName":"laborde/home-casos"},"align":"full","className":"lm-casos","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-casos has-blanc-trencat-background-color has-background">
 
 	<?php echo laborde_section_head( __( 'Casos de éxito', 'laborde' ), __( 'Operaciones recientes', 'laborde' ), __( 'Ver todas las operaciones →', 'laborde' ), $laborde_casos_url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

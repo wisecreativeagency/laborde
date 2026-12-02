@@ -26,6 +26,11 @@ $laborde_off_url = $laborde_off_id ? wp_get_attachment_image_url( $laborde_off_i
 $laborde_off_alt = $laborde_off_id ? get_post_meta( $laborde_off_id, '_wp_attachment_image_alt', true ) : '';
 
 $laborde_off_attrs = array(
+	'templateLock'       => 'contentOnly',
+	'metadata'           => array(
+		'name'        => 'Home · Off-market',
+		'patternName' => 'laborde/home-offmarket',
+	),
 	'url'                => $laborde_off_url,
 	'id'                 => $laborde_off_id,
 	'alt'                => $laborde_off_alt,

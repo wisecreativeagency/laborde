@@ -15,7 +15,7 @@
 $laborde_insights_url = get_post_type_archive_link( 'insight' );
 $laborde_insights_url = $laborde_insights_url ? $laborde_insights_url : home_url( '/' );
 ?>
-<!-- wp:group {"align":"full","className":"lm-insights","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Insights","patternName":"laborde/home-insights"},"align":"full","className":"lm-insights","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-insights has-gris-clar-background-color has-background">
 
 	<?php echo laborde_section_head( __( 'Insights', 'laborde' ), __( 'Análisis y mercado', 'laborde' ), __( 'Ver todos los insights →', 'laborde' ), $laborde_insights_url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

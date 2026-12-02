@@ -16,7 +16,7 @@ $laborde_figures = array(
 	array( '17', __( 'años en barcelona', 'laborde' ) ),
 );
 ?>
-<!-- wp:group {"align":"full","className":"lm-figures","backgroundColor":"blanc","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Key figures","patternName":"laborde/home-figures"},"align":"full","className":"lm-figures","backgroundColor":"blanc","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-figures has-blanc-background-color has-background">
 
 	<!-- wp:group {"className":"lm-figures__row","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->

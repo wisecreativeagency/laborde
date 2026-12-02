@@ -74,7 +74,7 @@ foreach ( get_posts(
 	$laborde_photo_ids[ get_post_meta( $laborde_photo_id, 'laborde_sector_photo', true ) ] = $laborde_photo_id;
 }
 ?>
-<!-- wp:group {"align":"full","className":"lm-sectores","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Sectores","patternName":"laborde/home-sectores"},"align":"full","className":"lm-sectores","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-sectores has-gris-clar-background-color has-background">
 
 	<?php echo laborde_section_head( __( 'Sectores', 'laborde' ), __( 'Especialistas por tipo de activo', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

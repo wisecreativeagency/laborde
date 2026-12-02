@@ -30,7 +30,7 @@ $laborde_ayudamos = array(
 	),
 );
 ?>
-<!-- wp:group {"align":"full","className":"lm-ayudamos","backgroundColor":"marro-fosc","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Cómo te ayudamos","patternName":"laborde/home-ayudamos"},"align":"full","className":"lm-ayudamos","backgroundColor":"marro-fosc","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-ayudamos has-marro-fosc-background-color has-background">
 
 	<?php echo laborde_section_head( __( '¿Quién eres?', 'laborde' ), __( 'Cómo te ayudamos', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

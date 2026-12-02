@@ -46,7 +46,7 @@ foreach ( get_posts(
 	$laborde_logo_ids[ get_post_meta( $laborde_logo_id, 'laborde_logo', true ) ] = $laborde_logo_id;
 }
 ?>
-<!-- wp:group {"align":"full","className":"lm-marcas","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Marcas","patternName":"laborde/home-marcas"},"align":"full","className":"lm-marcas","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-marcas has-blanc-trencat-background-color has-background">
 
 	<!-- wp:paragraph {"className":"lm-marcas__label"} -->
