@@ -1656,7 +1656,11 @@ body {
 }
 
 .lm-equipo__photo .lm-section-head .lm-section-head__title {
-	max-width: 366px; /* wraps to two lines, as in Figma */
+	max-width: 366px; /* "El equipo que lleva / tu operación", as in Figma */
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-1); /* 43px, like the hero and off-market titles */
+	font-weight: 400;
+	line-height: 1.15;
 }
 
 /* Row */
@@ -1687,6 +1691,7 @@ body {
 
 .lm-equipo__row > .lm-equipo__info {
 	flex: 0 1 427px;
+	padding-top: 6px; /* first baseline level with the 24px intro's first baseline (Figma: ~7px) */
 }
 
 .lm-equipo__intro > .lm-equipo__lead {
