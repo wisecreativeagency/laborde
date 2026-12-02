@@ -33,13 +33,7 @@ $laborde_ayudamos = array(
 <!-- wp:group {"align":"full","className":"lm-ayudamos","backgroundColor":"marro-fosc","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-ayudamos has-marro-fosc-background-color has-background">
 
-	<!-- wp:paragraph {"className":"lm-eyebrow"} -->
-	<p class="lm-eyebrow"><?php esc_html_e( '¿Quién eres?', 'laborde' ); ?></p>
-	<!-- /wp:paragraph -->
-
-	<!-- wp:heading {"className":"lm-ayudamos__title"} -->
-	<h2 class="wp-block-heading lm-ayudamos__title"><?php esc_html_e( 'Cómo te ayudamos', 'laborde' ); ?></h2>
-	<!-- /wp:heading -->
+	<?php echo laborde_section_head( __( '¿Quién eres?', 'laborde' ), __( 'Cómo te ayudamos', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<!-- wp:separator {"className":"lm-ayudamos__rule"} -->
 	<hr class="wp-block-separator has-alpha-channel-opacity lm-ayudamos__rule"/>

@@ -70,6 +70,13 @@ function laborde_register_block_styles() {
 			'label' => __( 'Outline on dark', 'laborde' ),
 		)
 	);
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'lm-outline',
+			'label' => __( 'Outline', 'laborde' ),
+		)
+	);
 }
 add_action( 'init', 'laborde_register_block_styles' );
 
@@ -85,3 +92,45 @@ function laborde_caso_address_hyphen( $block_content, $block ) {
 	return str_replace( ' - ', ' &#45; ', $block_content );
 }
 add_filter( 'render_block', 'laborde_caso_address_hyphen', 10, 2 );
+
+/**
+ * Shared section heading (orange bar + label + H2 + optional right-aligned link), as block markup.
+ * Every homepage section uses this, so the heading is built and styled in one place.
+ *
+ * @param string $label     Small uppercase label, e.g. "Casos de éxito".
+ * @param string $title     H2 text.
+ * @param string $more_text Optional link text, e.g. "Ver todas las operaciones →".
+ * @param string $more_url  Optional link URL.
+ * @return string Block markup.
+ */
+function laborde_section_head( $label, $title, $more_text = '', $more_url = '' ) {
+	$out  = '<!-- wp:group {"className":"lm-section-head","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->' . "\n";
+	$out .= '<div class="wp-block-group lm-section-head">' . "\n";
+	$out .= '<!-- wp:group {"className":"lm-section-head__titles","layout":{"type":"flex","orientation":"vertical"}} -->' . "\n";
+	$out .= '<div class="wp-block-group lm-section-head__titles">' . "\n";
+	$out .= '<!-- wp:paragraph {"className":"lm-eyebrow"} -->' . "\n" . '<p class="lm-eyebrow">' . esc_html( $label ) . '</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n";
+	$out .= '<!-- wp:heading {"className":"lm-section-head__title"} -->' . "\n" . '<h2 class="wp-block-heading lm-section-head__title">' . esc_html( $title ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n";
+	$out .= '</div>' . "\n" . '<!-- /wp:group -->' . "\n";
+	if ( '' !== $more_text ) {
+		$out .= '<!-- wp:paragraph {"className":"lm-section-head__more"} -->' . "\n" . '<p class="lm-section-head__more"><a href="' . esc_url( $more_url ) . '">' . esc_html( $more_text ) . '</a></p>' . "\n" . '<!-- /wp:paragraph -->' . "\n";
+	}
+	$out .= '</div>' . "\n" . '<!-- /wp:group -->' . "\n";
+	return $out;
+}
+
+/**
+ * Section headings collapse when emptied in the editor: an empty label, H2 or link renders
+ * nothing (so it takes no space), and if the whole heading ends up empty it disappears,
+ * orange bar included, and the content moves up to the section's top padding (theme.css).
+ */
+function laborde_drop_empty_heading_parts( $block_content, $block ) {
+	$class = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
+	$parts = array( ' lm-eyebrow ', ' lm-section-head__title ', ' lm-section-head__more ', ' lm-section-head__titles ', ' lm-section-head ' );
+	foreach ( $parts as $part ) {
+		if ( false !== strpos( $class, $part ) ) {
+			return '' === trim( html_entity_decode( wp_strip_all_tags( $block_content ) ), " \t\n\r\0\x0B\xC2\xA0" ) ? '' : $block_content;
+		}
+	}
+	return $block_content;
+}
+add_filter( 'render_block', 'laborde_drop_empty_heading_parts', 10, 2 );

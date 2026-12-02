@@ -453,7 +453,7 @@ body {
 
 /* ---------- Shared: section eyebrow with the orange accent bar ---------- */
 
-/* 14px uppercase label; the 32 × 4 orange bar sits 13px above it. */
+/* 14px uppercase label (the orange bar belongs to the heading group, see .lm-section-head). */
 .lm-eyebrow {
 	position: relative;
 	margin: 0 !important;
@@ -463,15 +463,6 @@ body {
 	color: var(--wp--preset--color--eban);
 }
 
-.lm-eyebrow::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: -17px;
-	width: 32px;
-	height: 4px;
-	background: var(--wp--preset--color--taronja);
-}
 
 /* ---------- Home casos de éxito (Figma "Casos de Exito", 1440 × 803) ---------- */
 
@@ -487,48 +478,9 @@ body {
 	background-color: var(--wp--preset--color--blanc-trencat);
 }
 
-.lm-casos > .lm-casos__head {
-	display: flex;
-	flex-wrap: nowrap;
-	justify-content: space-between;
-	align-items: flex-end;
-	max-width: none;
-	margin: 0 !important;
+/* Casos has no side padding (its track is full width), so the heading gets the gutter itself. */
+.lm-casos > .lm-section-head {
 	padding: 0 var(--lm-gutter);
-	box-sizing: border-box;
-	gap: 24px;
-}
-
-.lm-casos__head > .lm-casos__titles {
-	display: flex;
-	flex-direction: column;
-	gap: var(--lm-section-title-gap);
-	margin: 0 !important;
-}
-
-.lm-casos__titles > .lm-casos__title {
-	margin: 0 !important;
-	font-size: var(--wp--preset--font-size--h-2); /* slug "h2" becomes "h-2" */
-	font-weight: 600;
-	line-height: 1.2;
-	color: var(--wp--preset--color--eban);
-}
-
-.lm-casos__head > .lm-casos__more {
-	margin: 0 !important;
-	font-size: var(--wp--preset--font-size--small);
-	line-height: 1.45;
-	white-space: nowrap;
-}
-
-.lm-casos__more a {
-	text-decoration: underline;
-	text-underline-offset: 2px;
-	color: var(--wp--preset--color--eban);
-}
-
-.lm-casos__more a:hover {
-	color: var(--wp--preset--color--taronja);
 }
 
 /* Track */
@@ -537,7 +489,7 @@ body {
 	flex-wrap: nowrap;
 	align-items: stretch;
 	gap: 27px;
-	margin: var(--lm-section-content-gap) 0 0 !important; /* track top at 180 */
+	margin: 0 !important; /* top gap comes from the shared heading rule (track top at 180) */
 	padding: 0 0 0 var(--lm-gutter); /* first card on the column edge */
 	container-type: inline-size; /* lets the end space below mirror the gutter (cqw) */
 	overflow-x: auto;
@@ -954,20 +906,11 @@ body {
  *   Logístico col 2 · Living cols 3–4.
  */
 .wp-block-group.lm-sectores {
-	height: 918px; /* grid ends at 816 + the same 102px of space below it */
 	margin: 0 !important;
-	padding: var(--lm-section-top) var(--lm-gutter) 0;
+	padding: var(--lm-section-top) var(--lm-gutter) 102px; /* 918 tall with the heading */
 	box-sizing: border-box;
 	overflow: hidden;
 	background-color: var(--wp--preset--color--gris-clar);
-}
-
-.lm-sectores > .lm-sectores__title {
-	margin: var(--lm-section-title-gap) 0 0 !important; /* H2 top at 84 */
-	font-size: var(--wp--preset--font-size--h-2);
-	font-weight: 600;
-	line-height: 1.2;
-	color: var(--wp--preset--color--eban);
 }
 
 .lm-sectores > .lm-sectores__grid {
@@ -976,7 +919,7 @@ body {
 	grid-template-rows: 312px 308px;
 	gap: 16px;
 	max-width: var(--wp--style--global--content-size, 1340px);
-	margin: var(--lm-section-content-gap) 0 0 !important; /* grid top at 180 */
+	margin: 0 !important; /* top gap comes from the shared heading rule (grid top at 180) */
 }
 
 /* Explicit placement (also outranks the block's own span classes, in the editor too). */
@@ -1246,15 +1189,8 @@ body {
 	color: var(--wp--preset--color--blanc-trencat);
 }
 
-.lm-ayudamos > .lm-eyebrow {
-	color: var(--wp--preset--color--blanc-trencat);
-}
-
-.lm-ayudamos > .lm-ayudamos__title {
-	margin: var(--lm-section-title-gap) 0 0 !important;
-	font-size: var(--wp--preset--font-size--h-2);
-	font-weight: 600;
-	line-height: 1.2;
+.lm-ayudamos .lm-section-head .lm-eyebrow,
+.lm-ayudamos .lm-section-head .lm-section-head__title {
 	color: var(--wp--preset--color--blanc-trencat);
 }
 
@@ -1262,7 +1198,7 @@ body {
 	width: auto;
 	max-width: var(--wp--style--global--content-size, 1340px);
 	height: 1px;
-	margin: 30px 0 0 !important; /* y 157.2 */
+	margin: 0 !important; /* 30px under the H2 when there is a heading (rule below) */
 	padding: 0;
 	border: 0;
 	background: var(--wp--preset--color--gris-pedra);
@@ -1315,4 +1251,332 @@ body {
 .lm-ayuda > .lm-ayuda__buttons {
 	margin: auto 0 0 !important;
 	padding-top: 24px; /* never touches the text if a column runs long */
+}
+
+/* ---------- Shared section heading (laborde_section_head(), every section) ---------- */
+
+/*
+ * Bar + label + H2 on the left, optional link bottom-right. Empty parts are removed on render
+ * (functions.php), so a missing label or link takes no space; if the whole heading is empty
+ * it isn't output at all, the bar goes with it, and the content starts at the section's top
+ * padding, because the content gap below only exists after a heading.
+ */
+.lm-section-head {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 24px;
+	margin: 0 !important;
+	box-sizing: border-box;
+}
+
+.lm-section-head > .lm-section-head__titles {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--lm-section-title-gap);
+	margin: 0 !important;
+}
+
+/* Orange 32 × 4 bar, 13px above whatever comes first (the label, or the H2 without a label). */
+.lm-section-head > .lm-section-head__titles::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: -17px;
+	width: 32px;
+	height: 4px;
+	background: var(--wp--preset--color--taronja);
+}
+
+.lm-section-head__titles > .lm-section-head__title {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--h-2);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-section-head > .lm-section-head__more {
+	margin: 0 0 0 auto !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	white-space: nowrap;
+}
+
+.lm-section-head__more a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	color: inherit;
+}
+
+.lm-section-head__more a:hover {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+/*
+ * Content gap only after a heading. ":not(#lm-none)" adds ID weight so this outranks every
+ * section's own margin rule, also in the editor (where "body" is rewritten to the canvas class).
+ */
+.lm-section-head + *:not(#lm-none) {
+	margin-top: var(--lm-section-content-gap) !important;
+}
+
+/* Cómo te ayudamos: its line sits 30px under the H2, the columns follow at the shared gap. */
+.lm-ayudamos > .lm-section-head + .lm-ayudamos__rule:not(#lm-none) {
+	margin-top: 30px !important;
+}
+
+/* ---------- Shared: "Outline" button on light backgrounds (block style lm-outline) ---------- */
+
+.wp-block-button.is-style-lm-outline .wp-block-button__link {
+	position: relative;
+	z-index: 2; /* above a card's stretched link */
+	display: block;
+	height: 40px;
+	padding: 9px 16px; /* 10px minus the 1px border: 40px tall like every button */
+	border: 1px solid var(--wp--preset--color--taronja);
+	border-radius: 8px;
+	background: transparent;
+	color: var(--wp--preset--color--eban);
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--regular);
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+	box-sizing: border-box;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wp-block-button.is-style-lm-outline .wp-block-button__link:hover,
+.wp-block-button.is-style-lm-outline .wp-block-button__link:focus-visible {
+	background: var(--wp--preset--color--taronja);
+	color: var(--wp--preset--color--eban);
+}
+
+/* ---------- Home insights (Figma "Insights") ---------- */
+
+/*
+ * Shared heading, then the latest insight as a card (908 × 316) and the next three as a list
+ * (407 wide, top and bottom aligned with the card), 25px apart: 908fr 407fr over 1340.
+ * 83px under the cards, as in Figma.
+ */
+.wp-block-group.lm-insights {
+	margin: 0 !important;
+	padding: var(--lm-section-top) var(--lm-gutter) 83px;
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--gris-clar);
+}
+
+.lm-insights > .lm-insights__grid {
+	display: grid;
+	grid-template-columns: 908fr 407fr;
+	gap: 25px;
+	height: 316px;
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin: 0 !important;
+}
+
+.lm-insights__grid > .wp-block-query {
+	min-width: 0;
+	margin: 0 !important;
+}
+
+.lm-insights__grid .wp-block-post-template {
+	height: 100%;
+	margin: 0 !important;
+	padding: 0;
+	list-style: none;
+}
+
+.lm-insights__featured .wp-block-post-template > li {
+	height: 100%;
+	margin: 0 !important;
+}
+
+/* Featured card: 10px inset around the image; text 20px from the top, button 20px from the bottom. */
+.lm-insights__featured .lm-insight-card {
+	position: relative;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 27px;
+	height: 100%;
+	margin: 0 !important;
+	padding: 10px;
+	box-sizing: border-box;
+	border-radius: 16px;
+	background: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-insight-card:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 3px;
+}
+
+.lm-insight-card > .lm-insight-card__image {
+	flex: none;
+	width: 473px;
+	height: 296px;
+	margin: 0 !important;
+	border-radius: 8px; /* inner radius: card 16 minus the 8px-ish inset */
+	overflow: hidden;
+}
+
+.lm-insight-card > .lm-insight-card__image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.lm-insight-card > .lm-insight-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	min-width: 0;
+	margin: 0 !important;
+	padding: 10px 10px 10px 0; /* + the card's 10px = 20px top and bottom */
+}
+
+.lm-insight-card__body > .lm-insight-card__kicker {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-insight-card__body > .lm-insight-card__title {
+	max-width: 414px;
+	margin: 22px 0 0 !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 100;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-insight-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-insight-card__title a:focus-visible {
+	outline: none;
+}
+
+/* The whole card is the link. */
+.lm-insight-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: 16px;
+}
+
+.lm-insight-card__body > .lm-insight-card__excerpt {
+	max-width: 300px;
+	margin: 43.8px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-insight-card__excerpt p {
+	margin: 0;
+}
+
+.lm-insight-card__body > .lm-insight-card__buttons {
+	margin: auto 0 0 !important; /* pinned to the bottom */
+	padding-top: 16px;
+}
+
+/* List of the next three: top and bottom aligned with the card. */
+.lm-insights__more .lm-insights__list {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.lm-insights__list > li {
+	position: relative;
+	margin: 0 !important;
+	padding: 10px 0 0;
+	border-top: 1px solid rgba(46, 23, 18, 0.4); /* eban 40%: Figma's 0.5px black, rendered crisply */
+}
+
+.lm-insights__list > li:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 3px;
+}
+
+.lm-insights__list .lm-insight-item__meta {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--taronja-text); /* #B34400: 4.7:1 on gris-clar (brand orange 2.5:1) */
+}
+
+.lm-insight-item__meta > .lm-insight-item__tipo {
+	margin: 0 !important;
+	line-height: 1.5;
+	text-transform: uppercase;
+	color: inherit;
+}
+
+.lm-insight-item__meta > .lm-insight-item__tipo::after {
+	content: "\00a0·\00a0";
+	text-transform: none;
+}
+
+.lm-insight-item__meta > .lm-insight-item__date {
+	margin: 0 !important;
+	line-height: 1.45;
+	text-transform: capitalize; /* "3 Octubre 2026" */
+	color: inherit;
+}
+
+.lm-insights__list .lm-insight-item__title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	margin: 7px 0 0 !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--regular);
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-insight-item__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-insight-item__title a:hover {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-insight-item__title a:focus-visible {
+	outline: none;
+}
+
+/* Each list item is one link. */
+.lm-insight-item__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* Featured insight without an image: the text keeps the same 20px inset on the left. */
+.lm-insight-card:not(:has(.lm-insight-card__image)) > .lm-insight-card__body {
+	padding-left: 10px;
 }

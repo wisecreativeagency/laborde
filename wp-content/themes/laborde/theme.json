@@ -11,6 +11,7 @@
 			"defaultDuotone": false,
 			"palette": [
 				{ "slug": "taronja", "name": "Taronja corporatiu", "color": "#FF6400" },
+				{ "slug": "taronja-text", "name": "Taronja text (small text on light backgrounds)", "color": "#B34400" },
 				{ "slug": "eban", "name": "Èban", "color": "#2E1712" },
 				{ "slug": "marro-fosc", "name": "Marró fosc", "color": "#1F0F0C" },
 				{ "slug": "gris-pedra", "name": "Gris pedra", "color": "#D8D8CC" },

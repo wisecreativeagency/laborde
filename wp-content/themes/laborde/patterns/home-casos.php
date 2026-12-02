@@ -12,30 +12,12 @@
  */
 
 $laborde_casos_url = get_post_type_archive_link( 'caso' );
-$laborde_casos_url = esc_url( $laborde_casos_url ? $laborde_casos_url : home_url( '/' ) );
+$laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/' );
 ?>
 <!-- wp:group {"align":"full","className":"lm-casos","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-casos has-blanc-trencat-background-color has-background">
 
-	<!-- wp:group {"className":"lm-casos__head","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
-	<div class="wp-block-group lm-casos__head">
-		<!-- wp:group {"className":"lm-casos__titles","layout":{"type":"flex","orientation":"vertical"}} -->
-		<div class="wp-block-group lm-casos__titles">
-			<!-- wp:paragraph {"className":"lm-eyebrow"} -->
-			<p class="lm-eyebrow"><?php esc_html_e( 'Casos de éxito', 'laborde' ); ?></p>
-			<!-- /wp:paragraph -->
-
-			<!-- wp:heading {"className":"lm-casos__title"} -->
-			<h2 class="wp-block-heading lm-casos__title"><?php esc_html_e( 'Operaciones recientes', 'laborde' ); ?></h2>
-			<!-- /wp:heading -->
-		</div>
-		<!-- /wp:group -->
-
-		<!-- wp:paragraph {"className":"lm-casos__more"} -->
-		<p class="lm-casos__more"><a href="<?php echo $laborde_casos_url; ?>"><?php esc_html_e( 'Ver todas las operaciones →', 'laborde' ); ?></a></p>
-		<!-- /wp:paragraph -->
-	</div>
-	<!-- /wp:group -->
+	<?php echo laborde_section_head( __( 'Casos de éxito', 'laborde' ), __( 'Operaciones recientes', 'laborde' ), __( 'Ver todas las operaciones →', 'laborde' ), $laborde_casos_url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<!-- wp:group {"className":"lm-casos__track","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 	<div class="wp-block-group lm-casos__track">
@@ -69,7 +51,7 @@ $laborde_casos_url = esc_url( $laborde_casos_url ? $laborde_casos_url : home_url
 		<!-- wp:group {"className":"lm-casos__all","layout":{"type":"flex","orientation":"vertical","justifyContent":"left","verticalAlignment":"center"}} -->
 		<div class="wp-block-group lm-casos__all">
 			<!-- wp:paragraph {"className":"lm-casos__all-link"} -->
-			<p class="lm-casos__all-link"><a href="<?php echo $laborde_casos_url; ?>"><?php echo wp_kses( __( 'Ver todas<br>las operaciones', 'laborde' ), array( 'br' => array() ) ); ?></a></p>
+			<p class="lm-casos__all-link"><a href="<?php echo esc_url( $laborde_casos_url ); ?>"><?php echo wp_kses( __( 'Ver todas<br>las operaciones', 'laborde' ), array( 'br' => array() ) ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
