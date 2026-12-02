@@ -63,6 +63,13 @@ function laborde_register_block_styles() {
 			'label' => __( 'Small dark', 'laborde' ),
 		)
 	);
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'lm-outline-light',
+			'label' => __( 'Outline on dark', 'laborde' ),
+		)
+	);
 }
 add_action( 'init', 'laborde_register_block_styles' );
 
