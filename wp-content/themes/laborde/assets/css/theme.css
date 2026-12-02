@@ -1100,3 +1100,107 @@ body {
 	line-height: 1.45;
 	color: var(--wp--preset--color--blanc-trencat);
 }
+
+/* ---------- Shared: orange pill tag ---------- */
+
+/* Eban text on taronja (5.8:1); Figma had cream text, which is only 2.9:1 at 14px. */
+.lm-tag {
+	display: inline-block;
+	margin: 0 !important;
+	padding: 6px 16px;
+	border-radius: 8px;
+	background: var(--wp--preset--color--taronja);
+	color: var(--wp--preset--color--eban);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+/* ---------- Home off-market (Figma "Off-market", 1440 × 759) ---------- */
+
+/*
+ * Photo over marro-fosc, flat 72% eban plus a light top-to-bottom eban gradient.
+ * Tag on the section-heading rhythm (top y 39, column edge). The heading, text and button
+ * are one block centred vertically (H2 top ~240 at 1440): H2 -> text 17.1px, text -> button
+ * 50px (as in Figma), button in the site's standard 40px style.
+ */
+.wp-block-cover.lm-offmarket {
+	position: relative;
+	min-height: 759px;
+	margin: 0 !important;
+	padding: 0;
+	background-color: var(--wp--preset--color--marro-fosc);
+	color: var(--wp--preset--color--blanc-trencat);
+}
+
+.wp-block-cover.lm-offmarket > .wp-block-cover__image-background {
+	z-index: 0;
+}
+
+.wp-block-cover.lm-offmarket > .wp-block-cover__background.has-background-dim {
+	z-index: 1;
+	opacity: 0.72; /* core rounds dimRatio 72 to its "dim-70" class */
+}
+
+.wp-block-cover.lm-offmarket::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(180deg, rgba(46, 23, 18, 0) 0%, rgba(46, 23, 18, 0.2) 100%);
+}
+
+.wp-block-cover.lm-offmarket > .wp-block-cover__inner-container {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	padding: 0 var(--lm-gutter);
+	box-sizing: border-box;
+	color: inherit;
+}
+
+.lm-offmarket .lm-tag {
+	position: absolute !important;
+	top: calc(var(--lm-section-top) - 17px); /* y 39, where other sections have the orange bar */
+	left: var(--lm-gutter);
+}
+
+.lm-offmarket > .wp-block-cover__inner-container > .lm-offmarket__content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0;
+	margin: 0 !important;
+}
+
+.lm-offmarket .lm-offmarket__title {
+	max-width: 675px;
+	margin: 0 !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-1);
+	font-weight: 400;
+	line-height: 1.15;
+	text-align: center;
+	color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-offmarket .lm-offmarket__text {
+	max-width: 390px;
+	margin: 17.1px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	text-align: center;
+	color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-offmarket .lm-offmarket__buttons {
+	justify-content: center;
+	margin: 50px 0 0 !important;
+}
