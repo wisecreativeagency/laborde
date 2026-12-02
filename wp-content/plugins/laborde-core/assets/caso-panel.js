@@ -1,6 +1,8 @@
 /**
  * "Datos del caso" panel in the block editor sidebar for the caso post type.
- * Edits the laborde_tipo / laborde_dato / laborde_direccion meta. No build step.
+ * Text inputs for the display lines, number inputs for superficie / importe (0 = empty).
+ * Sector, operación and zona are taxonomies: WordPress shows their checkbox panels itself.
+ * No build step.
  */
 ( function ( wp, config ) {
 	if ( ! wp || ! config ) {
@@ -12,6 +14,17 @@
 	var TextControl = wp.components.TextControl;
 	var useSelect = wp.data.useSelect;
 	var useDispatch = wp.data.useDispatch;
+
+	function toValue( type, raw ) {
+		if ( 'string' === type ) {
+			return raw;
+		}
+		if ( '' === raw || null === raw || undefined === raw ) {
+			return 0;
+		}
+		var n = 'integer' === type ? parseInt( raw, 10 ) : parseFloat( raw );
+		return isNaN( n ) || n < 0 ? 0 : n;
+	}
 
 	function CasoPanel() {
 		var data = useSelect( function ( select ) {
@@ -31,15 +44,21 @@
 			PluginDocumentSettingPanel,
 			{ name: 'laborde-caso-datos', title: config.title, initialOpen: true },
 			Object.keys( config.fields ).map( function ( key ) {
+				var field = config.fields[ key ];
+				var isNumber = 'string' !== field.type;
+				var value = data.meta[ key ];
 				return el( TextControl, {
 					key: key,
-					label: config.fields[ key ],
-					value: data.meta[ key ] || '',
+					label: field.label,
+					type: isNumber ? 'number' : 'text',
+					min: isNumber ? 0 : undefined,
+					step: 'integer' === field.type ? 1 : undefined,
+					value: isNumber ? ( value ? String( value ) : '' ) : ( value || '' ),
 					__nextHasNoMarginBottom: true,
 					__next40pxDefaultSize: true,
-					onChange: function ( value ) {
+					onChange: function ( raw ) {
 						var meta = {};
-						meta[ key ] = value;
+						meta[ key ] = toValue( field.type, raw );
 						editPost( { meta: Object.assign( {}, data.meta, meta ) } );
 					},
 				} );
