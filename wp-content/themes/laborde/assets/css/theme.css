@@ -14,6 +14,14 @@
  * Backgrounds, the hero photo and the two moving strips stay full width.
  */
 body {
+	/*
+	 * Section-heading rhythm (sections with the orange bar + label + H2), from the section top:
+	 * bar y 39 (drawn 17px above the label), label y 56, H2 y 84 (label 21 + 7), and the
+	 * content starts 52.8px under the H2 (H2 bottom 127.2 -> content top 180).
+	 */
+	--lm-section-top: 56px;          /* label top; the 32 x 4 bar sits 17px above it (y 39) */
+	--lm-section-title-gap: 7px;     /* label -> H2 */
+	--lm-section-content-gap: 52.8px; /* H2 bottom -> content top */
 	--lm-gutter: max(var(--wp--style--root--padding-left, 50px), calc((100% - var(--wp--style--global--content-size, 1340px)) / 2));
 }
 
@@ -474,7 +482,7 @@ body {
  */
 .wp-block-group.lm-casos {
 	margin: 0 !important;
-	padding: 56px 0 28.5px; /* controls row centred in the 97px under the track; section stays 803 */
+	padding: var(--lm-section-top) 0 28.5px; /* controls row centred in the 97px under the track; section stays 803 */
 	overflow: hidden;
 	background-color: var(--wp--preset--color--blanc-trencat);
 }
@@ -494,7 +502,7 @@ body {
 .lm-casos__head > .lm-casos__titles {
 	display: flex;
 	flex-direction: column;
-	gap: 7px;
+	gap: var(--lm-section-title-gap);
 	margin: 0 !important;
 }
 
@@ -529,7 +537,7 @@ body {
 	flex-wrap: nowrap;
 	align-items: stretch;
 	gap: 27px;
-	margin: 52.8px 0 0 !important; /* track top at 180 */
+	margin: var(--lm-section-content-gap) 0 0 !important; /* track top at 180 */
 	padding: 0 0 0 var(--lm-gutter); /* first card on the column edge */
 	container-type: inline-size; /* lets the end space below mirror the gutter (cqw) */
 	overflow-x: auto;
@@ -938,24 +946,24 @@ body {
 /* ---------- Home sectores (Figma "Sectores", proposal 1 bento grid, 1440 × 949) ---------- */
 
 /*
- * Section header on the shared rhythm (bar y 39, eyebrow y 56, H2 y 84, as in Casos; Figma had
- * 31/48/76 here), grid 83.8px under the H2 (y 211): 1340 wide, gap 16, rows 312 + 308.
+ * Shared section-heading rhythm (bar y 39, eyebrow y 56, H2 y 84, content 52.8px under the H2;
+ * Figma had 31/48/76 and an 83.8 gap here): grid y 180, 1340 wide, gap 16, rows 312 + 308.
  * Column lines at 1440: 50–381 | 397–711 | 727–931 | 947–1390, so a 4-column grid of
  * 331fr 314fr 204fr 443fr gives the Figma boxes exactly and scales on narrower screens:
  *   Retail (tall, client wanted it first) col 1 rows 1–2 · Oficinas cols 2–3 · Hoteles col 4
  *   Logístico col 2 · Living cols 3–4.
  */
 .wp-block-group.lm-sectores {
-	height: 949px; /* unchanged: the 8px header shift comes out of the bottom space (110 -> 102) */
+	height: 918px; /* grid ends at 816 + the same 102px of space below it */
 	margin: 0 !important;
-	padding: 56px var(--lm-gutter) 0;
+	padding: var(--lm-section-top) var(--lm-gutter) 0;
 	box-sizing: border-box;
 	overflow: hidden;
 	background-color: var(--wp--preset--color--gris-clar);
 }
 
 .lm-sectores > .lm-sectores__title {
-	margin: 7px 0 0 !important; /* H2 top at 76 */
+	margin: var(--lm-section-title-gap) 0 0 !important; /* H2 top at 84 */
 	font-size: var(--wp--preset--font-size--h-2);
 	font-weight: 600;
 	line-height: 1.2;
@@ -968,7 +976,7 @@ body {
 	grid-template-rows: 312px 308px;
 	gap: 16px;
 	max-width: var(--wp--style--global--content-size, 1340px);
-	margin: 83.8px 0 0 !important; /* grid top at 211 */
+	margin: var(--lm-section-content-gap) 0 0 !important; /* grid top at 180 */
 }
 
 /* Explicit placement (also outranks the block's own span classes, in the editor too). */
@@ -986,7 +994,7 @@ body {
 	height: auto;
 	margin: 0 !important;
 	padding: 0;
-	border-radius: 8px;
+	border-radius: 16px; /* all image cards share 16px (casos, orange card, sectores); buttons stay 8 */
 	overflow: hidden;
 	color: var(--wp--preset--color--blanc-trencat);
 }
@@ -1086,8 +1094,7 @@ body {
 }
 
 .lm-sector .lm-sector__text {
-	max-width: 205px;
-	min-height: calc(2 * 1.45em); /* room for 2 lines on every card, so titles in a row line up */
+	max-width: 205px; /* text is anchored bottom-left: the stack grows upwards only as needed */
 	margin: 0 !important;
 	font-size: var(--wp--preset--font-size--small);
 	line-height: 1.45;
