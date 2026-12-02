@@ -1480,7 +1480,7 @@ body {
 
 .lm-insight-card__body > .lm-insight-card__excerpt {
 	max-width: 300px;
-	margin: 43.8px 0 0 !important;
+	margin: 15px 0 0 !important; /* stacked under the title, whatever its length (no reserved space) */
 	font-size: var(--wp--preset--font-size--regular);
 	line-height: 1.5;
 	color: var(--wp--preset--color--eban);
