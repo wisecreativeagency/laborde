@@ -938,16 +938,17 @@ body {
 /* ---------- Home sectores (Figma "Sectores", proposal 1 bento grid, 1440 × 949) ---------- */
 
 /*
- * Bar y 31, eyebrow y 48, H2 y 76, grid y 203: 1340 wide, gap 16, rows 312 + 308.
+ * Section header on the shared rhythm (bar y 39, eyebrow y 56, H2 y 84, as in Casos; Figma had
+ * 31/48/76 here), grid 83.8px under the H2 (y 211): 1340 wide, gap 16, rows 312 + 308.
  * Column lines at 1440: 50–381 | 397–711 | 727–931 | 947–1390, so a 4-column grid of
  * 331fr 314fr 204fr 443fr gives the Figma boxes exactly and scales on narrower screens:
  *   Retail (tall, client wanted it first) col 1 rows 1–2 · Oficinas cols 2–3 · Hoteles col 4
  *   Logístico col 2 · Living cols 3–4.
  */
 .wp-block-group.lm-sectores {
-	height: 949px;
+	height: 949px; /* unchanged: the 8px header shift comes out of the bottom space (110 -> 102) */
 	margin: 0 !important;
-	padding: 48px var(--lm-gutter) 0;
+	padding: 56px var(--lm-gutter) 0;
 	box-sizing: border-box;
 	overflow: hidden;
 	background-color: var(--wp--preset--color--gris-clar);
@@ -967,7 +968,7 @@ body {
 	grid-template-rows: 312px 308px;
 	gap: 16px;
 	max-width: var(--wp--style--global--content-size, 1340px);
-	margin: 83.8px 0 0 !important; /* grid top at 203 */
+	margin: 83.8px 0 0 !important; /* grid top at 211 */
 }
 
 /* Explicit placement (also outranks the block's own span classes, in the editor too). */
@@ -1044,13 +1045,9 @@ body {
 	width: auto;
 	max-width: none;
 	margin: 0;
-	padding: 0 30px 30px;
+	padding: 0 30px 30px; /* same on every card (Figma had 40px left on the tall one) */
 	box-sizing: border-box;
 	color: inherit;
-}
-
-.lm-sectores__grid > .lm-sector:nth-child(1) > .wp-block-cover__inner-container {
-	padding-left: 40px;
 }
 
 .lm-sector .lm-sector__icon {
@@ -1090,6 +1087,7 @@ body {
 
 .lm-sector .lm-sector__text {
 	max-width: 205px;
+	min-height: calc(2 * 1.45em); /* room for 2 lines on every card, so titles in a row line up */
 	margin: 0 !important;
 	font-size: var(--wp--preset--font-size--small);
 	line-height: 1.45;

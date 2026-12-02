@@ -94,8 +94,9 @@ foreach ( get_posts(
 		$laborde_link = get_term_link( $laborde_s['term'], 'laborde_sector' );
 		$laborde_link = is_wp_error( $laborde_link ) ? home_url( '/' ) : $laborde_link;
 		$laborde_icon = get_theme_file_uri( 'assets/images/sectores/' . $laborde_s['icon'][0] );
-		$laborde_iw   = $laborde_s['icon'][1] . 'px';
-		$laborde_ih   = $laborde_s['icon'][2] . 'px';
+		// Every icon 47px tall, width from its own ratio, so titles line up across a row.
+		$laborde_iw   = round( $laborde_s['icon'][1] * 47 / $laborde_s['icon'][2], 1 ) . 'px';
+		$laborde_ih   = '47px';
 
 		$laborde_attrs = array(
 			'url'                => $laborde_url,
