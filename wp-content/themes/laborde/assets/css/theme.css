@@ -1580,3 +1580,17 @@ body {
 .lm-insight-card:not(:has(.lm-insight-card__image)) > .lm-insight-card__body {
 	padding-left: 10px;
 }
+
+/* ---------- Pages built from sections (home page "Inicio", "Página sin título") ---------- */
+
+/* The sections touch each other and the header: no gaps from the post-content wrapper. */
+.lm-page,
+.lm-page > .lm-page__content {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.lm-page > .lm-page__content > * {
+	margin-block-start: 0 !important;
+	margin-block-end: 0 !important;
+}

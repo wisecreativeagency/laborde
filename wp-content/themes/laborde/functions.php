@@ -19,30 +19,31 @@ function laborde_enqueue_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'laborde-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
 
-	if ( is_front_page() ) {
-		wp_enqueue_script(
-			'laborde-figures',
-			get_theme_file_uri( 'assets/js/figures.js' ),
-			array(),
-			$version,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-		wp_enqueue_script(
-			'laborde-track',
-			get_theme_file_uri( 'assets/js/track.js' ),
-			array(),
-			$version,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-	}
+	// Registered here, enqueued only when a section that needs them is rendered (see below).
+	$args = array(
+		'in_footer' => true,
+		'strategy'  => 'defer',
+	);
+	wp_register_script( 'laborde-figures', get_theme_file_uri( 'assets/js/figures.js' ), array(), $version, $args );
+	wp_register_script( 'laborde-track', get_theme_file_uri( 'assets/js/track.js' ), array(), $version, $args );
 }
 add_action( 'wp_enqueue_scripts', 'laborde_enqueue_assets' );
+
+/**
+ * Load a section's script only where that section is on the page (any page, not just the
+ * home page): key figures count-up, casos carousel and the brand marquee.
+ */
+function laborde_enqueue_section_scripts( $block_content, $block ) {
+	$class = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
+	if ( false !== strpos( $class, ' lm-figures ' ) ) {
+		wp_enqueue_script( 'laborde-figures' );
+	}
+	if ( false !== strpos( $class, ' lm-casos ' ) || false !== strpos( $class, ' lm-marcas ' ) ) {
+		wp_enqueue_script( 'laborde-track' );
+	}
+	return $block_content;
+}
+add_filter( 'render_block', 'laborde_enqueue_section_scripts', 10, 2 );
 
 /**
  * Pattern category for the theme's own section patterns.
