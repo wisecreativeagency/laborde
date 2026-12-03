@@ -1945,3 +1945,26 @@ body {
 	display: flex;
 	gap: 25px;
 }
+
+/* ---------- 404 (templates/404.html -> pattern laborde/404) ---------- */
+
+/* Shared heading, a line of text and two buttons, with ~160px above and below at 1440. */
+.wp-block-group.lm-404 {
+	margin: 0 !important;
+	padding: calc(160px + var(--lm-section-top) - 39px) var(--lm-gutter) 160px; /* orange bar at 160 */
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-404 > .lm-404__text {
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin: 0 !important; /* the gap under the heading comes from the shared heading rule */
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-404 > .lm-404__buttons {
+	gap: 23px;
+	margin: 32px 0 0 !important;
+}
