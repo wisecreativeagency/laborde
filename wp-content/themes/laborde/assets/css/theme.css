@@ -1968,3 +1968,23 @@ body {
 	gap: 23px;
 	margin: 32px 0 0 !important;
 }
+
+/* ---------- Default page (templates/page.html) ---------- */
+
+/*
+ * Page title as an H1 in the shared section-heading style (orange bar 17px above it),
+ * then the page content, all in the content column. Bar at 80 under the header.
+ */
+main.lm-page.lm-page-default {
+	padding: 97px var(--lm-gutter) 120px !important; /* 80 + 17: the bar sits at 80 */
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-page-default > .lm-page-default__content {
+	max-width: var(--wp--style--global--content-size, 1340px);
+}
+
+.lm-page-default > .lm-page-default__content:empty {
+	display: none; /* empty page: just the title */
+}
