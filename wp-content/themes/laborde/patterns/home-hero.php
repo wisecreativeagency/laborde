@@ -39,7 +39,7 @@ $laborde_hero_img = esc_url( get_theme_file_uri( 'assets/images/hero.webp' ) );
 			<!-- /wp:button -->
 
 			<!-- wp:button {"className":"lm-btn lm-btn--orange"} -->
-			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Hablemos de tu activo', 'laborde' ); ?></a></div>
+			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="#hablemos"><?php esc_html_e( 'Hablemos de tu activo', 'laborde' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

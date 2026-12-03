@@ -1751,3 +1751,47 @@ body {
 	line-height: 1.5;
 	color: var(--wp--preset--color--eban);
 }
+
+/* ---------- Home hablemos (Figma "Hablemos") ---------- */
+
+/*
+ * Closing call to action, the page's #hablemos anchor. Line at the top of the content column,
+ * title top at 113, buttons 42px under it, 120px below them (about 414 tall at 1440).
+ */
+.wp-block-group.lm-hablemos {
+	margin: 0 !important;
+	padding: 0 var(--lm-gutter) 120px;
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--gris-clar);
+	/* Links to #hablemos land with the section below the sticky header, not under it. */
+	scroll-margin-top: calc(140px + var(--wp-admin--admin-bar--height, 0px));
+}
+
+.lm-hablemos > .lm-hablemos__rule {
+	width: auto;
+	max-width: var(--wp--style--global--content-size, 1340px);
+	height: 1px;
+	margin: 0 !important;
+	padding: 0;
+	border: 0;
+	background: var(--wp--preset--color--gris-pedra);
+	opacity: 1;
+}
+
+.lm-hablemos > .lm-hablemos__title {
+	max-width: 672px;
+	margin: 112px auto 0 !important; /* title top at 113 (under the 1px line) */
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-1);
+	font-weight: 400;
+	line-height: 1.15;
+	text-align: center;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-hablemos > .lm-hablemos__buttons {
+	display: flex;
+	justify-content: center;
+	gap: 23px;
+	margin: 42px 0 0 !important;
+}
