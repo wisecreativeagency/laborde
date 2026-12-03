@@ -11,13 +11,15 @@ defined( 'ABSPATH' ) || exit;
  * Front-end and editor stylesheet for theme-level styles that theme.json can't express.
  */
 function laborde_setup() {
-	add_editor_style( array( 'assets/css/theme.css', 'assets/css/editor.css' ) );
+	add_editor_style( array( 'assets/css/theme.css', 'assets/css/responsive.css', 'assets/css/editor.css' ) );
 }
 add_action( 'after_setup_theme', 'laborde_setup' );
 
 function laborde_enqueue_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'laborde-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
+	// Tablet and mobile (below 1200px); desktop is theme.css alone.
+	wp_enqueue_style( 'laborde-responsive', get_theme_file_uri( 'assets/css/responsive.css' ), array( 'laborde-theme' ), $version );
 
 	// Registered here, enqueued only when a section that needs them is rendered (see below).
 	$args = array(
@@ -29,6 +31,7 @@ function laborde_enqueue_assets() {
 
 	// The header (with the megamenu) is on every page.
 	wp_enqueue_script( 'laborde-megamenu', get_theme_file_uri( 'assets/js/megamenu.js' ), array(), $version, $args );
+	wp_enqueue_script( 'laborde-mobile-menu', get_theme_file_uri( 'assets/js/mobile-menu.js' ), array(), $version, $args );
 }
 add_action( 'wp_enqueue_scripts', 'laborde_enqueue_assets' );
 

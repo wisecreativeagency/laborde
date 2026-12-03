@@ -10,6 +10,7 @@
 		return;
 	}
 	var CLOSE_DELAY = 200;
+	var desktop = window.matchMedia( '(min-width: 1200px)' ); // below that, mobile-menu.js
 	var items = [];
 	var openItem = null;
 	var closeTimer = null;
@@ -103,6 +104,9 @@
 
 	function open( item ) {
 		cancelClose();
+		if ( ! desktop.matches ) {
+			return;
+		}
 		if ( openItem === item ) {
 			return;
 		}
