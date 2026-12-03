@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Laborde Core
- * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields) and Insights (blog, tipo, CTA). Kept out of the theme so content survives a theme change.
- * Version: 0.3.1
+ * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields), Insights (blog, tipo, CTA) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
+ * Version: 0.4.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,7 +14,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.3.1';
+const LABORDE_CORE_VERSION = '0.4.0';
+const LABORDE_CORE_FILE    = __FILE__;
+
+require_once __DIR__ . '/includes/menu-fields.php';
 
 /**
  * Meta fields of a caso, as shown in the "Datos del caso" panel.

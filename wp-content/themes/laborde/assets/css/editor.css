@@ -1,38 +1,33 @@
 /*
  * Editor-only additions (loaded with add_editor_style, never on the site).
- * The megamenu panels are hidden on the page until opened; in the Site Editor they are shown
- * unfolded under the header so editors can change their texts, links and images.
+ * Menus come from Appearance → Menus (block laborde/menu); the editor shows a note in their place.
  */
-.lm-header {
-	height: auto;
-}
-
-.lm-header > .lm-header__bar {
-	height: 140px;
-}
-
-.lm-header > .lm-mega {
-	position: relative !important;
-	top: auto;
-	height: auto;
-	min-height: 452px;
-	padding-bottom: 39px;
-	opacity: 1;
-	visibility: visible;
-	border-top: 1px dashed rgba(46, 23, 18, 0.3);
-}
-
-/* Each row's image is the photo shown in the right column when that row is hovered. */
-.lm-mega__row > .lm-mega__row-img {
-	display: block !important;
-	width: 72px;
-	margin: 8px 0 0 !important;
-}
-
-.lm-mega__row > .lm-mega__row-img img {
-	display: block;
-	width: 72px;
-	height: 48px;
-	object-fit: cover;
+.lm-menu-note {
+	padding: 6px 10px;
+	border: 1px dashed rgba(46, 23, 18, 0.4);
 	border-radius: 4px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--wp--preset--color--eban);
+	background: rgba(255, 255, 255, 0.5);
+}
+
+.lm-header__nav > .lm-menu-note {
+	flex: 1 1 auto;
+	margin: 0 24px 0 0 !important;
+}
+
+.lm-header > .lm-menu-note--mega {
+	position: absolute;
+	top: 100%;
+	left: var(--lm-gutter);
+	z-index: 3;
+	margin: 6px 0 0 !important;
+}
+
+.lm-footer .lm-menu-note {
+	margin-top: 15px !important;
+	color: var(--wp--preset--color--blanc-trencat);
+	background: transparent;
+	border-color: rgba(255, 255, 255, 0.4);
 }

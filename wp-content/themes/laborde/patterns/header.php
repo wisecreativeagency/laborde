@@ -51,14 +51,7 @@
 
 		<!-- wp:group {"className":"lm-header__nav","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 		<div class="wp-block-group lm-header__nav">
-			<!-- wp:navigation {"overlayMenu":"never","className":"lm-nav","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-				<!-- wp:navigation-link {"label":"Laborde Marcet","url":"#","kind":"custom","className":"lm-has-menu lm-mega-for-laborde"} /-->
-				<!-- wp:navigation-link {"label":"Sectores","url":"#","kind":"custom","className":"lm-has-menu lm-mega-for-sectores"} /-->
-				<!-- wp:navigation-link {"label":"Servicios","url":"#","kind":"custom","className":"lm-has-menu lm-mega-for-servicios"} /-->
-				<!-- wp:navigation-link {"label":"Casos de éxito","url":"#","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"Insights","url":"#","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"Propiedades","url":"#","kind":"custom"} /-->
-			<!-- /wp:navigation -->
+			<!-- wp:laborde/menu {"variant":"nav","location":"primary"} /-->
 
 			<!-- wp:buttons {"className":"lm-header__cta"} -->
 			<div class="wp-block-buttons lm-header__cta">
@@ -72,7 +65,7 @@
 	</div>
 	<!-- /wp:group -->
 
-	<?php echo laborde_mega_panels(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<!-- wp:laborde/menu {"variant":"mega","location":"primary"} /-->
 
 </div>
 <!-- /wp:group -->

@@ -10,38 +10,14 @@
  * @package laborde
  */
 
-$laborde_f_casos   = get_post_type_archive_link( 'caso' );
-$laborde_f_casos   = $laborde_f_casos ? $laborde_f_casos : home_url( '/casos-de-exito/' );
 $laborde_f_privacy = get_privacy_policy_url();
 $laborde_f_privacy = $laborde_f_privacy ? $laborde_f_privacy : home_url( '/privacidad/' );
 
-$laborde_f_sector = static function ( $slug ) {
-	$link = get_term_link( $slug, 'laborde_sector' );
-	return is_wp_error( $link ) ? home_url( '/sector/' . $slug . '/' ) : $link;
-};
-
+// Link columns: heading (edit here) + the menu at each location (Appearance → Menus).
 $laborde_f_cols = array(
-	__( 'Laborde Marcet', 'laborde' ) => array(
-		array( __( 'Historia', 'laborde' ), home_url( '/historia/' ), '' ),
-		array( __( 'Equipo', 'laborde' ), home_url( '/equipo/' ), '' ),
-		array( __( 'La Casa del Alcalde', 'laborde' ), home_url( '/la-casa-del-alcalde/' ), '' ),
-		array( __( 'Sala de prensa', 'laborde' ), home_url( '/sala-de-prensa/' ), '' ),
-		array( __( 'Casos de éxito', 'laborde' ), $laborde_f_casos, '' ),
-		array( __( 'Propiedades', 'laborde' ), home_url( '/propiedades/' ), 'lm-has-arrow' ),
-		array( __( 'Insights', 'laborde' ), home_url( '/insights/' ), '' ),
-	),
-	__( 'Sectores', 'laborde' )       => array(
-		array( __( 'Retail', 'laborde' ), $laborde_f_sector( 'retail' ), '' ),
-		array( __( 'Oficinas', 'laborde' ), $laborde_f_sector( 'oficinas' ), '' ),
-		array( __( 'Logístico e industrial', 'laborde' ), $laborde_f_sector( 'logistica' ), '' ),
-		array( __( 'Hoteles', 'laborde' ), $laborde_f_sector( 'hoteles' ), '' ),
-		array( __( 'Living', 'laborde' ), $laborde_f_sector( 'living' ), '' ),
-	),
-	__( 'Servicios', 'laborde' )      => array(
-		array( __( 'Propietarios', 'laborde' ), home_url( '/propietarios/' ), '' ),
-		array( __( 'Inversores · Capital Markets', 'laborde' ), home_url( '/inversores/' ), '' ),
-		array( __( 'Marcas y operadores', 'laborde' ), home_url( '/marcas-y-operadores/' ), '' ),
-	),
+	'footer-1' => __( 'Laborde Marcet', 'laborde' ),
+	'footer-2' => __( 'Sectores', 'laborde' ),
+	'footer-3' => __( 'Servicios', 'laborde' ),
 );
 ?>
 <!-- wp:group {"align":"full","className":"lm-footer","backgroundColor":"marro-fosc","layout":{"type":"default"}} -->
@@ -66,7 +42,7 @@ $laborde_f_cols = array(
 		</div>
 		<!-- /wp:group -->
 
-	<?php foreach ( $laborde_f_cols as $laborde_f_title => $laborde_f_links ) : ?>
+	<?php foreach ( $laborde_f_cols as $laborde_f_location => $laborde_f_title ) : ?>
 
 		<!-- wp:group {"className":"lm-footer__col","layout":{"type":"flex","orientation":"vertical"}} -->
 		<div class="wp-block-group lm-footer__col">
@@ -74,11 +50,7 @@ $laborde_f_cols = array(
 			<p class="lm-footer__heading"><?php echo esc_html( $laborde_f_title ); ?></p>
 			<!-- /wp:paragraph -->
 
-			<!-- wp:navigation {"overlayMenu":"never","className":"lm-footer__nav","layout":{"type":"flex","orientation":"vertical"}} -->
-			<?php foreach ( $laborde_f_links as $laborde_f_link ) : ?>
-				<!-- wp:navigation-link <?php echo wp_json_encode( array_filter( array( 'label' => $laborde_f_link[0], 'url' => $laborde_f_link[1], 'kind' => 'custom', 'className' => $laborde_f_link[2] ) ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?> /-->
-			<?php endforeach; ?>
-			<!-- /wp:navigation -->
+			<!-- wp:laborde/menu {"variant":"footer","location":"<?php echo esc_attr( $laborde_f_location ); ?>"} /-->
 		</div>
 		<!-- /wp:group -->
 	<?php endforeach; ?>
