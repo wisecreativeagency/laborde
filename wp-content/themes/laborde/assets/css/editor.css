@@ -1,0 +1,38 @@
+/*
+ * Editor-only additions (loaded with add_editor_style, never on the site).
+ * The megamenu panels are hidden on the page until opened; in the Site Editor they are shown
+ * unfolded under the header so editors can change their texts, links and images.
+ */
+.lm-header {
+	height: auto;
+}
+
+.lm-header > .lm-header__bar {
+	height: 140px;
+}
+
+.lm-header > .lm-mega {
+	position: relative !important;
+	top: auto;
+	height: auto;
+	min-height: 452px;
+	padding-bottom: 39px;
+	opacity: 1;
+	visibility: visible;
+	border-top: 1px dashed rgba(46, 23, 18, 0.3);
+}
+
+/* Each row's image is the photo shown in the right column when that row is hovered. */
+.lm-mega__row > .lm-mega__row-img {
+	display: block !important;
+	width: 72px;
+	margin: 8px 0 0 !important;
+}
+
+.lm-mega__row > .lm-mega__row-img img {
+	display: block;
+	width: 72px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+}

@@ -2170,3 +2170,282 @@ main.lm-page.lm-page-default {
 .lm-archive__list .lm-archive__item-excerpt p {
 	margin: 0;
 }
+
+/* ---------- Desktop megamenu (header panels, assets/js/megamenu.js) ---------- */
+
+/* Open item: orange label, chevron turns to point down. */
+.lm-header .lm-nav .lm-has-menu > .wp-block-navigation-item__content::after {
+	transition: transform 0.18s ease;
+}
+
+.lm-header .lm-nav .wp-block-navigation-item.is-open > .wp-block-navigation-item__content {
+	color: var(--wp--preset--color--taronja);
+}
+
+.lm-header .lm-nav .wp-block-navigation-item.is-open > .wp-block-navigation-item__content::after {
+	transform: rotate(90deg);
+}
+
+/*
+ * Panel: full width right under the header (inside it, so it follows the sticky header),
+ * 452 tall, content in the column: intro | list (x 481, 437 wide) | image (x 946, 444 × 374).
+ */
+.lm-header > .lm-mega {
+	position: absolute !important;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 3;
+	height: 452px;
+	margin: 0 !important;
+	padding: 0 var(--lm-gutter);
+	box-sizing: border-box;
+	background: var(--wp--preset--color--gris-clar);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.lm-header > .lm-mega.is-open {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.18s ease, visibility 0s;
+}
+
+.lm-mega > .lm-mega__inner {
+	display: grid;
+	grid-template-columns: 431fr 437fr 28fr 444fr;
+	align-items: start;
+	max-width: var(--wp--style--global--content-size, 1340px);
+	height: 100%;
+	margin: 0 !important;
+}
+
+.lm-mega__inner > .lm-mega__intro {
+	position: relative;
+	grid-column: 1;
+	margin: 56px 0 0 !important;
+	padding-right: 24px;
+}
+
+/* Orange bar 32 × 4 at y 39, as in the section headings. */
+.lm-mega__inner > .lm-mega__intro::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: -17px;
+	width: 32px;
+	height: 4px;
+	background: var(--wp--preset--color--taronja);
+}
+
+.lm-mega__intro > .lm-mega__title {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--h-2);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-mega__intro > .lm-mega__subtitle {
+	max-width: 302px;
+	margin: 6px 0 0 !important;
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 100;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+/* Rows */
+.lm-mega__inner > .lm-mega__list {
+	grid-column: 2;
+	margin: 56px 0 0 !important;
+}
+
+.lm-mega__list > .lm-mega__row {
+	position: relative;
+	margin: 0 !important;
+	padding: 10px 8px;
+	border-bottom: 1px solid var(--wp--preset--color--eban);
+}
+
+.lm-mega__list > .lm-mega__row:first-child {
+	border-top: 1px solid var(--wp--preset--color--eban);
+}
+
+.lm-mega__row > .lm-mega__row-title {
+	margin: 0 !important;
+	padding-right: 40px; /* room for the sector icon */
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+	transition: color 0.15s ease;
+}
+
+.lm-mega__row-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-mega__row-title a:focus-visible {
+	outline: none;
+}
+
+/* The whole row is the link. */
+.lm-mega__row-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.lm-mega__row:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: -2px;
+}
+
+.lm-mega__row:hover > .lm-mega__row-title,
+.lm-mega__row.is-active > .lm-mega__row-title,
+.lm-mega__row:focus-within > .lm-mega__row-title {
+	color: var(--wp--preset--color--taronja);
+}
+
+.lm-mega__row > .lm-mega__row-text {
+	margin: 3px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+/* Sector icon at the row's right edge, level with the title. */
+.lm-mega__row > .lm-mega__row-icon {
+	position: absolute;
+	top: 10px;
+	right: 8px;
+	margin: 0 !important;
+}
+
+.lm-mega__row > .lm-mega__row-icon img {
+	display: block;
+	max-width: none;
+}
+
+/* Each row's own image only feeds the right column (megamenu.js). */
+.lm-mega__row > .lm-mega__row-img {
+	display: none !important;
+}
+
+/*
+ * Right column (image or Servicios card): 444 × 374 at y 39, 25px radius on three corners and
+ * the bottom-right corner cut diagonally (60px chamfer with softly rounded ends).
+ */
+.lm-mega__inner > .lm-mega__media,
+.lm-mega__inner > .lm-mega__stack,
+.lm-mega__inner > .lm-mega__card {
+	position: relative;
+	grid-column: 4;
+	height: 374px;
+	margin: 39px 0 0 !important;
+	overflow: hidden;
+	border-radius: 25px 25px 0 25px;
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 69.9px), calc(100% - 1.75px) calc(100% - 60.7px), calc(100% - 7px) calc(100% - 53px), calc(100% - 53px) calc(100% - 7px), calc(100% - 60.7px) calc(100% - 1.75px), calc(100% - 69.9px) 100%, 0 100%);
+	background: var(--wp--preset--color--gris-pedra);
+}
+
+.lm-mega__inner > .lm-mega__media img,
+.lm-mega__stack img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.lm-mega__stack > figure {
+	position: absolute;
+	inset: 0;
+	margin: 0 !important;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.lm-mega__stack > figure.is-shown {
+	opacity: 1;
+}
+
+/* Servicios card */
+.lm-mega__inner > .lm-mega__card {
+	display: flex;
+	flex-direction: column;
+}
+
+.lm-mega__card > .lm-mega__card-img {
+	flex: 0 1 232px;
+	min-height: 150px;
+	margin: 0 !important;
+	overflow: hidden;
+}
+
+.lm-mega__card > .lm-mega__card-img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.lm-mega__card > .lm-mega__card-body {
+	flex: 1 0 auto;
+	margin: 0 !important;
+	padding: 22px;
+	box-sizing: border-box;
+	background: var(--wp--preset--color--gris-pedra);
+}
+
+.lm-mega__card-body > .lm-mega__card-title {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-mega__card-body > .lm-mega__card-text {
+	margin: 4px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-mega__card-body > .lm-mega__card-buttons {
+	margin: 12px 0 0 !important;
+}
+
+/* Page overlay under the header while a panel is open. */
+.lm-mega-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 99; /* under the sticky header (100), over the page */
+	background: rgba(46, 23, 18, 0.7);
+	-webkit-backdrop-filter: blur(17.5px);
+	backdrop-filter: blur(17.5px);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.lm-mega-overlay.is-visible {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity 0.18s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lm-header > .lm-mega,
+	.lm-mega-overlay,
+	.lm-mega__stack > figure,
+	.lm-header .lm-nav .lm-has-menu > .wp-block-navigation-item__content::after {
+		transition: none;
+	}
+}
