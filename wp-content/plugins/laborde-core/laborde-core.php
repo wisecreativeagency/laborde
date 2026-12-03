@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Laborde Core
  * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields) and Insights (blog, tipo, CTA). Kept out of the theme so content survives a theme change.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.3.0';
+const LABORDE_CORE_VERSION = '0.3.1';
 
 /**
  * Meta fields of a caso, as shown in the "Datos del caso" panel.
@@ -392,3 +392,17 @@ function laborde_core_deactivate() {
 	flush_rewrite_rules();
 }
 register_deactivation_hook( __FILE__, 'laborde_core_deactivate' );
+
+/**
+ * Casos lists (archive and sector / operación / zona pages) follow the editors' "Order"
+ * field, like the home carousel, instead of the publish date.
+ */
+function laborde_core_casos_order( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( $query->is_post_type_archive( 'caso' ) || $query->is_tax( array( 'laborde_sector', 'laborde_operacion', 'laborde_zona' ) ) ) {
+		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
+	}
+}
+add_action( 'pre_get_posts', 'laborde_core_casos_order' );
