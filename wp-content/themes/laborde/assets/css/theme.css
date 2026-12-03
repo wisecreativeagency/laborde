@@ -1795,3 +1795,153 @@ body {
 	gap: 23px;
 	margin: 42px 0 0 !important;
 }
+
+/* ---------- Site footer (Figma "Pie de página", parts/footer.html -> pattern laborde/footer) ---------- */
+
+/*
+ * Marró fosc, content in the centred column. Logo top 28, tagline 180, address 376 (left);
+ * three link columns at 768 / 973 / 1183 (at 1440), top 66; line at 518; legal + social row
+ * 34px under it; about 609 tall in all.
+ */
+.wp-block-group.lm-footer {
+	margin: 0 !important;
+	padding: 28px var(--lm-gutter) 36px;
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--marro-fosc);
+	color: var(--wp--preset--color--blanc-trencat);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+}
+
+.lm-footer a {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+.lm-footer a:hover,
+.lm-footer a:focus-visible {
+	color: var(--wp--preset--color--taronja); /* 6.3:1 on marró fosc */
+}
+
+/* Top: brand column + three link columns (718 + 205 + 210 + 207 = 1340 at 1440). */
+.lm-footer > .lm-footer__top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 205px 210px 207px;
+	align-items: start;
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin: 0 !important;
+}
+
+.lm-footer__top > .lm-footer__brand {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	margin: 0 !important;
+}
+
+.lm-footer__brand > .lm-footer__logo,
+.lm-footer__brand > .lm-footer__tagline {
+	margin: 0 !important;
+}
+
+.lm-footer__brand img,
+.lm-footer__logo a {
+	display: block; /* no inline line box under the logo (the address links stay inline) */
+	max-width: none;
+}
+
+.lm-footer__brand > .lm-footer__tagline {
+	margin-top: 35.1px !important; /* tagline top at 180 */
+}
+
+.lm-footer__brand > .lm-footer__address {
+	margin: 155.9px 0 0 !important; /* address top at 376 */
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+}
+
+.lm-footer__top > .lm-footer__col {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	margin: 38px 0 0 !important; /* top at 66 */
+}
+
+.lm-footer__col > .lm-footer__heading {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.lm-footer__col > .lm-footer__nav {
+	margin: 15px 0 0 !important; /* links 23px under the heading's top line box (y 105) */
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+}
+
+.lm-footer__nav .wp-block-navigation__container {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+}
+
+.lm-footer__nav .wp-block-navigation-item {
+	margin: 0 !important;
+}
+
+.lm-footer__nav .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	padding: 0;
+	color: inherit;
+}
+
+/* Small orange arrow after "Propiedades" (16px, Figma's arrow turned to point up-right). */
+.lm-footer__nav .lm-has-arrow > .wp-block-navigation-item__content::after {
+	content: "";
+	width: 16px;
+	height: 16px;
+	margin-left: 4px;
+	background-color: var(--wp--preset--color--taronja);
+	-webkit-mask: url("../images/arrow-up-right.svg") center / 16px 16px no-repeat;
+	mask: url("../images/arrow-up-right.svg") center / 16px 16px no-repeat;
+	transform: rotate(-90deg);
+}
+
+/* Legal line: gris-pedra at 30% (full strength is too loud next to the dark header). */
+.lm-footer > .lm-footer__rule {
+	width: auto;
+	max-width: var(--wp--style--global--content-size, 1340px);
+	height: 1px;
+	margin: 60.8px 0 0 !important; /* y 518 */
+	padding: 0;
+	border: 0;
+	background: rgba(216, 216, 204, 0.3);
+	opacity: 1;
+}
+
+.lm-footer > .lm-footer__bottom {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin: 34px 0 0 !important;
+}
+
+.lm-footer__bottom > .lm-footer__legal,
+.lm-footer__bottom > .lm-footer__social {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+}
+
+.lm-footer__bottom > .lm-footer__social {
+	display: flex;
+	gap: 25px;
+}
