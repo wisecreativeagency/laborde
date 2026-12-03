@@ -1988,3 +1988,185 @@ main.lm-page.lm-page-default {
 .lm-page-default > .lm-page-default__content:empty {
 	display: none; /* empty page: just the title */
 }
+
+/* ---------- Interim archives (casos, sector/operación/zona, insights, tipo, generic) ---------- */
+
+/*
+ * Same frame as pages (main.lm-page-default: bar 80px under the header, content column).
+ * Shared heading with the archive / term title, optional term description, then a 3-column
+ * grid of the home's cards (430 wide at 1440, 25px apart), pagination and an empty state.
+ */
+.lm-page-default > .lm-archive {
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin: 0 !important;
+}
+
+.lm-archive > .lm-archive__description {
+	max-width: 720px;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-archive > .lm-archive__description p {
+	margin: 0;
+}
+
+.lm-archive > .lm-archive__description + .lm-archive__query {
+	margin-top: 32px !important;
+}
+
+.lm-archive > .lm-archive__query {
+	margin: 0;
+}
+
+.lm-archive__query > .lm-archive__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 25px;
+	margin: 0 !important;
+	padding: 0;
+	list-style: none;
+}
+
+.lm-archive__grid > li {
+	margin: 0 !important;
+	min-width: 0;
+}
+
+/* Caso cards: same card as the home carousel, filling the grid column. */
+.lm-archive__grid .wp-block-cover.lm-caso {
+	position: relative;
+	flex: 1 1 auto; /* fill the grid cell (its texts are absolutely positioned, so it has no width of its own) */
+	width: auto;
+	min-height: 526px;
+	height: 526px;
+	margin: 0;
+	padding: 0;
+	border-radius: 16px;
+	overflow: hidden;
+	color: var(--wp--preset--color--gris-clar);
+}
+
+/* Insight cards: the home card stacked (image on top) to fit a third of the column. */
+.lm-archive__grid > li {
+	display: flex;
+}
+
+.lm-archive__grid .lm-insight-card--stack {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	margin: 0 !important;
+	padding: 10px;
+	box-sizing: border-box;
+	border-radius: 16px;
+	background: var(--wp--preset--color--gris-clar);
+}
+
+.lm-insight-card--stack:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 3px;
+}
+
+.lm-insight-card--stack > .lm-insight-card__image {
+	width: auto;
+	height: auto;
+	margin: 0 !important;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.lm-insight-card--stack > .lm-insight-card__image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.lm-insight-card--stack > .lm-insight-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	margin: 0 !important;
+	padding: 20px 10px 10px;
+}
+
+/* Pagination and empty state */
+.lm-archive__query > .lm-archive__pagination {
+	gap: 16px;
+	margin: 48px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-archive__pagination a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-archive__pagination a:hover,
+.lm-archive__pagination .current {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-archive__query .lm-archive__empty {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-archive__query .lm-archive__empty-buttons {
+	margin: 24px 0 0 !important;
+}
+
+/* Generic list */
+.lm-archive__query > .lm-archive__list {
+	margin: 0 !important;
+	padding: 0;
+	list-style: none;
+}
+
+.lm-archive__list > li {
+	margin: 0 !important;
+	padding: 24px 0;
+	border-top: 1px solid rgba(46, 23, 18, 0.2);
+}
+
+.lm-archive__list .lm-archive__item-title {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lm-archive__list .lm-archive__item-title a {
+	color: var(--wp--preset--color--eban);
+	text-decoration: none;
+}
+
+.lm-archive__list .lm-archive__item-title a:hover {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-archive__list .lm-archive__item-date {
+	margin: 6px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-archive__list .lm-archive__item-excerpt {
+	margin: 8px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+}
+
+.lm-archive__list .lm-archive__item-excerpt p {
+	margin: 0;
+}
