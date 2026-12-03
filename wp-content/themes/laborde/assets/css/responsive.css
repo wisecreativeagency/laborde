@@ -274,8 +274,11 @@
 /* ---------- Mobile menu panel (built by assets/js/mobile-menu.js from the header + megamenu) ---------- */
 
 @media (max-width: 1199.98px) {
-	html.lm-mnav-open,
-	html.lm-mnav-open body {
+	/*
+	 * Scroll lock on <html> only: overflow on <body> as well would make the body the scroll
+	 * box, and the sticky header (with the close button) would jump back to the page top.
+	 */
+	html.lm-mnav-open {
 		overflow: hidden;
 	}
 
@@ -586,12 +589,15 @@
 }
 
 @media (max-width: 767.98px) {
+	/* One column, each figure centred. */
 	.lm-figures > .lm-figures__row {
-		gap: 36px 20px;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: 36px;
 	}
 
-	.lm-figure > .lm-figure__label {
-		font-size: var(--wp--preset--font-size--caption);
+	.lm-figures__row > .lm-figure:nth-child(n) {
+		width: min(100%, 280px);
 	}
 }
 
@@ -987,8 +993,8 @@
 
 @media (max-width: 767.98px) {
 	.lm-footer > .lm-footer__top {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0 20px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 
 	.lm-footer__brand > .lm-footer__logo img {
