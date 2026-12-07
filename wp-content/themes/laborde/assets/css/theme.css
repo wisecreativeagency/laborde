@@ -2504,27 +2504,6 @@ main.lm-page.lm-page-default {
 	margin-top: 40px !important;
 }
 
-/* Breadcrumb, top-left of the hero (56px under the header, like a section label). */
-.lm-hero--page .lm-breadcrumb {
-	position: absolute;
-	top: 56px;
-	left: var(--lm-gutter);
-	margin: 0 !important;
-	font-size: var(--wp--preset--font-size--small);
-	line-height: 1.45;
-	color: var(--wp--preset--color--blanc-trencat);
-}
-
-.lm-breadcrumb a {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 2px;
-}
-
-.lm-breadcrumb a:hover {
-	color: var(--wp--preset--color--taronja);
-}
-
 /* ---------- Section bar: sticks under the header ---------- */
 
 .wp-block-group.lm-subnav {
@@ -2948,6 +2927,37 @@ main.lm-page.lm-page-default {
 	font-size: var(--wp--preset--font-size--small);
 	line-height: 1.5;
 	color: var(--wp--preset--color--eban);
+}
+
+/*
+ * Dirección keeps the large cards (4 per row). Every other area is a denser grid:
+ * 6 per row, smaller type and gaps, same 4:5 grayscale photo and badge.
+ */
+.lm-area:not(.lm-area--direccion) .lm-area__query > .lm-area__grid {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 32px 16px;
+}
+
+.lm-area:not(.lm-area--direccion) .lm-persona > .lm-persona__foto {
+	margin-bottom: 12px !important;
+	border-radius: 12px;
+}
+
+.lm-area:not(.lm-area--direccion) .lm-persona__foto--empty span {
+	font-size: var(--wp--preset--font-size--h-3);
+}
+
+.lm-area:not(.lm-area--direccion) .lm-persona > .lm-persona__nombre {
+	font-size: var(--wp--preset--font-size--regular);
+}
+
+.lm-area:not(.lm-area--direccion) .lm-persona > .lm-persona__cargo {
+	font-size: var(--wp--preset--font-size--caption);
+}
+
+.lm-area:not(.lm-area--direccion) .lm-persona > .lm-persona__badge {
+	margin-top: 8px !important;
+	padding: 2px 8px;
 }
 
 /* Trabaja con nosotros */

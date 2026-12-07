@@ -1068,3 +1068,29 @@
 		min-height: 44px;
 	}
 }
+
+/* «Laborde Marcet» page: team grids and anchor offsets below the desktop header. */
+@media (max-width: 1199.98px) {
+	.lm-page__content > [id] {
+		scroll-margin-top: calc(var(--lm-header-height) + 56px + var(--wp-admin--admin-bar--height, 0px));
+	}
+
+	.lm-area__query > .lm-area__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.lm-area:not(.lm-area--direccion) .lm-area__query > .lm-area__grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* Phones: Dirección one large card per row, the other areas two smaller ones. */
+@media (max-width: 767.98px) {
+	.lm-area--direccion .lm-area__query > .lm-area__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lm-area:not(.lm-area--direccion) .lm-area__query > .lm-area__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

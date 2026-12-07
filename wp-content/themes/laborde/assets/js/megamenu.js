@@ -51,6 +51,15 @@
 		li.addEventListener( 'mouseleave', scheduleClose );
 		panel.addEventListener( 'mouseenter', cancelClose );
 		panel.addEventListener( 'mouseleave', scheduleClose );
+		// Any link in the panel closes it, also same-page anchors (/laborde-marcet/#equipo)
+		// where the page only scrolls and the pointer is still over the panel.
+		panel.addEventListener( 'click', function ( e ) {
+			var a = e.target.closest( 'a' );
+			if ( a ) {
+				close();
+				a.blur();
+			}
+		} );
 
 		link.addEventListener( 'click', function ( e ) {
 			e.preventDefault();

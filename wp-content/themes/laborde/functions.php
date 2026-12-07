@@ -232,6 +232,34 @@ function laborde_persona_bio_drop_empty( $block_content, $block, $instance ) {
 add_filter( 'render_block_core/details', 'laborde_persona_bio_drop_empty', 10, 3 );
 
 /**
+ * Team areas: the area shown in an accordion gets "lm-area--<slug>" (read from its Query Loop's
+ * área filter), so Dirección keeps its large cards wherever editors move it.
+ */
+function laborde_area_class( $block_content, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'lm-area' ) || '' === $block_content ) {
+		return $block_content;
+	}
+	foreach ( $block['innerBlocks'] ?? array() as $inner ) {
+		$term_ids = $inner['attrs']['query']['taxQuery']['laborde_area'] ?? array();
+		if ( 'core/query' !== $inner['blockName'] || empty( $term_ids ) ) {
+			continue;
+		}
+		$term = get_term( (int) reset( $term_ids ), 'laborde_area' );
+		if ( ! $term || is_wp_error( $term ) ) {
+			break;
+		}
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( 'details' ) ) {
+			$tags->add_class( 'lm-area--' . sanitize_html_class( $term->slug ) );
+			$block_content = $tags->get_updated_html();
+		}
+		break;
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/details', 'laborde_area_class', 10, 2 );
+
+/**
  * Empty bound paragraphs (a person without a badge or languages) render nothing.
  */
 function laborde_drop_empty_bound_paragraph( $block_content, $block ) {
