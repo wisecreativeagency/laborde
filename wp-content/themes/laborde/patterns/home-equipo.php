@@ -43,10 +43,11 @@ $laborde_eq_cover = array(
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Equipo","patternName":"laborde/home-equipo"},"align":"full","className":"lm-equipo","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-equipo has-blanc-trencat-background-color has-background">
 
+	<?php echo laborde_section_head( __( 'Laborde Marcet', 'laborde' ), __( 'El equipo que lleva tu operación', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 	<!-- wp:cover <?php echo wp_json_encode( $laborde_eq_cover, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?> -->
 	<div class="wp-block-cover lm-equipo__photo" style="min-height:610px"><img class="wp-block-cover__image-background wp-image-<?php echo $laborde_eq_id; ?> size-full" alt="<?php echo esc_attr( $laborde_eq_alt ); ?>" src="<?php echo esc_url( $laborde_eq_url ); ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-20 has-background-dim" style="background-color:#000000"></span><div class="wp-block-cover__inner-container">
 
-		<?php echo laborde_section_head( __( 'Laborde Marcet', 'laborde' ), __( 'El equipo que lleva tu operación', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	</div></div>
 	<!-- /wp:cover -->
@@ -57,7 +58,7 @@ $laborde_eq_cover = array(
 		<!-- wp:group {"className":"lm-equipo__intro","layout":{"type":"flex","orientation":"vertical"}} -->
 		<div class="wp-block-group lm-equipo__intro">
 			<!-- wp:paragraph {"className":"lm-equipo__lead"} -->
-			<p class="lm-equipo__lead"><?php echo esc_html__( 'Trato directo con quien lleva tu operación de principio a fin. Consultores sénior que vienen de Savills y Cushman & Wakefield, en Barcelona desde 2009.', 'laborde' ); ?></p>
+			<p class="lm-equipo__lead"><?php echo esc_html__( 'Trato directo con quien lleva tu operación de principio a fin. Consultores sénior con años de experiencia en el sector inmobiliario, en Barcelona desde 2009.', 'laborde' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons {"className":"lm-equipo__buttons","style":{"spacing":{"blockGap":{"left":"23px"}}}} -->

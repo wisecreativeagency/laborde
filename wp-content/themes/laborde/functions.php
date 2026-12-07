@@ -269,3 +269,53 @@ function laborde_drop_empty_bound_paragraph( $block_content, $block ) {
 	return '' === trim( wp_strip_all_tags( $block_content ) ) ? '' : $block_content;
 }
 add_filter( 'render_block_core/paragraph', 'laborde_drop_empty_bound_paragraph', 10, 2 );
+
+/**
+ * Whether a link URL is a placeholder: empty, "#", or WhatsApp without a number (https://wa.me/).
+ *
+ * @param string $url Link URL as written in the markup.
+ * @return bool
+ */
+function laborde_is_dead_url( $url ) {
+	$url = trim( html_entity_decode( (string) $url ) );
+	return '' === $url || '#' === $url || (bool) preg_match( '#^(https?:)?//(api\.)?wa\.me/?$#i', $url );
+}
+
+/**
+ * Buttons with a placeholder link aren't output (the Hablemos and Contacto WhatsApp buttons
+ * until a number is entered). They come back as soon as the block gets a real URL.
+ *
+ * @param string $block_content Rendered block.
+ * @return string
+ */
+function laborde_drop_dead_button( $block_content ) {
+	if ( preg_match( '#<a\b[^>]*\bhref="([^"]*)"#i', $block_content, $m ) && laborde_is_dead_url( $m[1] ) ) {
+		return '';
+	}
+	return $block_content;
+}
+add_filter( 'render_block_core/button', 'laborde_drop_dead_button' );
+
+/**
+ * Social links with a placeholder URL aren't output: links inside the footer's social line, and
+ * paragraphs that are a single link (the top bar's icons). A real URL brings them back.
+ *
+ * @param string $block_content Rendered block.
+ * @return string
+ */
+function laborde_drop_dead_social_links( $block_content ) {
+	$is_social = false !== strpos( $block_content, 'lm-footer__social' );
+	$is_single = (bool) preg_match( '#^\s*<p\b[^>]*>\s*<a\b[^>]*>.*?</a>\s*</p>\s*$#is', $block_content );
+	if ( ! $is_social && ! $is_single ) {
+		return $block_content;
+	}
+	$out = preg_replace_callback(
+		'#\s*<a\b[^>]*\bhref="([^"]*)"[^>]*>.*?</a>#is',
+		function ( $m ) {
+			return laborde_is_dead_url( $m[1] ) ? '' : $m[0];
+		},
+		$block_content
+	);
+	return preg_match( '#^\s*<p\b[^>]*>\s*</p>\s*$#', $out ) ? '' : $out;
+}
+add_filter( 'render_block_core/paragraph', 'laborde_drop_dead_social_links' );

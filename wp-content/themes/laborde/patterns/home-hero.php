@@ -10,6 +10,8 @@
  */
 
 $laborde_hero_img = esc_url( get_theme_file_uri( 'assets/images/hero.webp' ) );
+$laborde_casos_url = get_post_type_archive_link( 'caso' );
+$laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/casos-de-exito/' );
 ?>
 <!-- wp:cover {"templateLock":"contentOnly","metadata":{"name":"Home · Hero","patternName":"laborde/home-hero"},"url":"<?php echo $laborde_hero_img; ?>","dimRatio":35,"customOverlayColor":"#000000","isUserOverlayColor":true,"minHeight":939,"minHeightUnit":"px","align":"full","className":"lm-hero","layout":{"type":"default"}} -->
 <div class="wp-block-cover alignfull lm-hero" style="min-height:939px"><img class="wp-block-cover__image-background" alt="" src="<?php echo $laborde_hero_img; ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-40 has-background-dim" style="background-color:#000000"></span><div class="wp-block-cover__inner-container">
@@ -35,7 +37,7 @@ $laborde_hero_img = esc_url( get_theme_file_uri( 'assets/images/hero.webp' ) );
 		<!-- wp:buttons {"className":"lm-hero__buttons","style":{"spacing":{"blockGap":{"left":"10px"}}}} -->
 		<div class="wp-block-buttons lm-hero__buttons">
 			<!-- wp:button {"className":"lm-btn lm-btn--light"} -->
-			<div class="wp-block-button lm-btn lm-btn--light"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Ver operaciones', 'laborde' ); ?></a></div>
+			<div class="wp-block-button lm-btn lm-btn--light"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $laborde_casos_url ); ?>"><?php esc_html_e( 'Ver operaciones', 'laborde' ); ?></a></div>
 			<!-- /wp:button -->
 
 			<!-- wp:button {"className":"lm-btn lm-btn--orange"} -->

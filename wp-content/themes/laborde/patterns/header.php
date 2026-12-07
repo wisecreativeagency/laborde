@@ -18,13 +18,13 @@
 		<!-- wp:group {"className":"lm-topbar__social","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 		<div class="wp-block-group lm-topbar__social">
 			<!-- wp:paragraph -->
-			<p><a href="https://wa.me/34933183663" aria-label="WhatsApp">WA</a></p>
+			<p><a href="https://wa.me/34933183663" aria-label="WhatsApp">WhatsApp</a></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><a href="https://www.linkedin.com/company/laborde-marcet/" aria-label="LinkedIn">in</a></p>
+			<p><a href="https://www.linkedin.com/company/laborde-marcet/" aria-label="LinkedIn">LinkedIn</a></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph -->
-			<p><a href="https://www.instagram.com/labordemarcet/" aria-label="Instagram">IG</a></p>
+			<p><a href="https://www.instagram.com/labordemarcet/" aria-label="Instagram">Instagram</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -38,7 +38,7 @@
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"lm-topbar__lang"} -->
-		<p class="lm-topbar__lang"><a href="#" class="is-current" aria-current="true">ES</a> | <a href="#">EN</a></p>
+		<p class="lm-topbar__lang"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="is-current" aria-current="true">ES</a> | <span class="lm-lang-soon" title="<?php esc_attr_e( 'Próximamente', 'laborde' ); ?>">EN</span></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
@@ -56,7 +56,7 @@
 			<!-- wp:buttons {"className":"lm-header__cta"} -->
 			<div class="wp-block-buttons lm-header__cta">
 				<!-- wp:button {"className":"is-style-lm-pill-dark"} -->
-				<div class="wp-block-button is-style-lm-pill-dark"><a class="wp-block-button__link wp-element-button" href="#">Contacto</a></div>
+				<div class="wp-block-button is-style-lm-pill-dark"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/#hablemos' ) ); ?>">Contacto</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
