@@ -28,6 +28,7 @@ function laborde_enqueue_assets() {
 	);
 	wp_register_script( 'laborde-figures', get_theme_file_uri( 'assets/js/figures.js' ), array(), $version, $args );
 	wp_register_script( 'laborde-track', get_theme_file_uri( 'assets/js/track.js' ), array(), $version, $args );
+	wp_register_script( 'laborde-subnav', get_theme_file_uri( 'assets/js/subnav.js' ), array(), $version, $args );
 
 	// The header (with the megamenu) is on every page.
 	wp_enqueue_script( 'laborde-megamenu', get_theme_file_uri( 'assets/js/megamenu.js' ), array(), $version, $args );
@@ -46,6 +47,9 @@ function laborde_enqueue_section_scripts( $block_content, $block ) {
 	}
 	if ( false !== strpos( $class, ' lm-casos ' ) || false !== strpos( $class, ' lm-marcas ' ) ) {
 		wp_enqueue_script( 'laborde-track' );
+	}
+	if ( false !== strpos( $class, ' lm-subnav ' ) ) {
+		wp_enqueue_script( 'laborde-subnav' );
 	}
 	return $block_content;
 }
@@ -147,3 +151,93 @@ add_filter( 'render_block', 'laborde_drop_empty_heading_parts', 10, 2 );
  * navigation, the megamenu panels and the footer link columns from them.
  */
 require_once __DIR__ . '/inc/menus.php';
+
+/**
+ * A content photo from the media library, found by its meta laborde_photo (e.g. "equipo",
+ * "casa-fachada"), so patterns can use real library images that editors can swap.
+ *
+ * @param string $key Value of the attachment's laborde_photo meta.
+ * @return array{id:int,url:string,alt:string} Empty url when the photo isn't in the library yet.
+ */
+function laborde_photo( $key ) {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'meta_key'       => 'laborde_photo', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'fields'         => 'ids',
+		)
+	);
+	$id = $ids ? (int) $ids[0] : 0;
+	return array(
+		'id'  => $id,
+		'url' => $id ? (string) wp_get_attachment_image_url( $id, 'full' ) : '',
+		'alt' => $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '',
+	);
+}
+
+/**
+ * core/image block markup for a library photo (rounded 16px image card).
+ *
+ * @param string $key       laborde_photo key.
+ * @param string $class     Extra class.
+ * @return string Block markup.
+ */
+function laborde_image_block( $key, $class ) {
+	$p     = laborde_photo( $key );
+	$attrs = array(
+		'id'              => $p['id'],
+		'sizeSlug'        => 'full',
+		'linkDestination' => 'none',
+		'className'       => $class,
+	);
+	return '<!-- wp:image ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->' . "\n"
+		. '<figure class="wp-block-image size-full ' . esc_attr( $class ) . '"><img src="' . esc_url( $p['url'] ) . '" alt="' . esc_attr( $p['alt'] ) . '" class="wp-image-' . $p['id'] . '"/></figure>' . "\n"
+		. '<!-- /wp:image -->' . "\n";
+}
+
+/**
+ * Team cards: a person without a photo shows their initials on a stone background
+ * (until the team shoot), instead of an empty space.
+ */
+function laborde_persona_photo_fallback( $block_content, $block, $instance ) {
+	if ( '' !== trim( $block_content ) || false === strpos( $block['attrs']['className'] ?? '', 'lm-persona__foto' ) ) {
+		return $block_content;
+	}
+	$post_id = $instance->context['postId'] ?? 0;
+	if ( ! $post_id ) {
+		return $block_content;
+	}
+	$words    = preg_split( '/\s+/', trim( get_the_title( $post_id ) ) );
+	$initials = '';
+	foreach ( array_slice( $words, 0, 2 ) as $word ) {
+		$initials .= mb_strtoupper( mb_substr( $word, 0, 1 ) );
+	}
+	return '<div class="lm-persona__foto lm-persona__foto--empty" aria-hidden="true"><span>' . esc_html( $initials ) . '</span></div>';
+}
+add_filter( 'render_block_core/post-featured-image', 'laborde_persona_photo_fallback', 10, 3 );
+
+/**
+ * Team cards: the "Ver bio" toggle only when the person has a bio (excerpt).
+ */
+function laborde_persona_bio_drop_empty( $block_content, $block, $instance ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'lm-persona__bio' ) ) {
+		return $block_content;
+	}
+	$post_id = $instance->context['postId'] ?? 0;
+	return ( $post_id && has_excerpt( $post_id ) ) ? $block_content : '';
+}
+add_filter( 'render_block_core/details', 'laborde_persona_bio_drop_empty', 10, 3 );
+
+/**
+ * Empty bound paragraphs (a person without a badge or languages) render nothing.
+ */
+function laborde_drop_empty_bound_paragraph( $block_content, $block ) {
+	if ( empty( $block['attrs']['metadata']['bindings'] ) || false === strpos( $block['attrs']['className'] ?? '', 'lm-persona__' ) ) {
+		return $block_content;
+	}
+	return '' === trim( wp_strip_all_tags( $block_content ) ) ? '' : $block_content;
+}
+add_filter( 'render_block_core/paragraph', 'laborde_drop_empty_bound_paragraph', 10, 2 );

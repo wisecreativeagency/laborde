@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Laborde Core
- * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields), Insights (blog, tipo, CTA) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
- * Version: 0.4.0
+ * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields), Insights (blog, tipo, CTA), Equipo (persona, área), structured data (Organization, FAQPage) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
+ * Version: 0.5.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,10 +14,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.4.0';
+const LABORDE_CORE_VERSION = '0.5.0';
 const LABORDE_CORE_FILE    = __FILE__;
 
 require_once __DIR__ . '/includes/menu-fields.php';
+require_once __DIR__ . '/includes/equipo.php';
+require_once __DIR__ . '/includes/schema.php';
 
 /**
  * Meta fields of a caso, as shown in the "Datos del caso" panel.
@@ -40,6 +42,10 @@ function laborde_core_caso_fields() {
 		'laborde_importe'    => array(
 			'type'  => 'number',
 			'label' => __( 'Importe (€, opcional)', 'laborde-core' ),
+		),
+		'laborde_destacado'  => array(
+			'type'  => 'boolean',
+			'label' => __( 'Destacar en la página «Laborde Marcet» (operaciones seleccionadas)', 'laborde-core' ),
 		),
 	);
 }
@@ -150,6 +156,8 @@ function laborde_core_register_content() {
 			$sanitize = static function ( $value ) {
 				return is_numeric( $value ) ? max( 0, (float) $value ) : 0;
 			};
+		} elseif ( 'boolean' === $field['type'] ) {
+			$sanitize = 'rest_sanitize_boolean';
 		}
 		register_post_meta(
 			'caso',
@@ -157,7 +165,7 @@ function laborde_core_register_content() {
 			array(
 				'type'              => $field['type'],
 				'single'            => true,
-				'default'           => 'string' === $field['type'] ? '' : 0, // 0 = not set.
+				'default'           => 'string' === $field['type'] ? '' : ( 'boolean' === $field['type'] ? false : 0 ), // 0 = not set.
 				'show_in_rest'      => true,
 				'sanitize_callback' => $sanitize,
 				'auth_callback'     => static function ( $allowed, $meta_key, $post_id ) {
@@ -359,6 +367,7 @@ function laborde_core_editor_assets() {
 	$panels = array(
 		'caso'    => array( __( 'Datos del caso', 'laborde-core' ), laborde_core_caso_fields() ),
 		'insight' => array( __( 'Datos del insight', 'laborde-core' ), laborde_core_insight_fields() ),
+		'persona' => array( __( 'Datos de la persona', 'laborde-core' ), laborde_core_persona_fields() ),
 	);
 	if ( ! $screen || ! isset( $panels[ $screen->post_type ] ) ) {
 		return;
@@ -409,3 +418,25 @@ function laborde_core_casos_order( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'laborde_core_casos_order' );
+
+/**
+ * Query Loops of casos whose query carries "labordeDestacados": true (the «Laborde Marcet»
+ * page's "Operaciones seleccionadas") list only the casos ticked "Destacar…", by "Order".
+ */
+function laborde_core_casos_destacados( $query, $block ) {
+	if ( empty( $block->context['query']['labordeDestacados'] ) ) {
+		return $query;
+	}
+	$query['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery
+		array(
+			'key'   => 'laborde_destacado',
+			'value' => '1',
+		),
+	);
+	$query['orderby']    = array(
+		'menu_order' => 'ASC',
+		'date'       => 'DESC',
+	);
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'laborde_core_casos_destacados', 10, 2 );

@@ -12,6 +12,7 @@
 	var registerPlugin = wp.plugins.registerPlugin;
 	var PluginDocumentSettingPanel = ( wp.editor && wp.editor.PluginDocumentSettingPanel ) || ( wp.editPost && wp.editPost.PluginDocumentSettingPanel );
 	var TextControl = wp.components.TextControl;
+	var CheckboxControl = wp.components.CheckboxControl;
 	var useSelect = wp.data.useSelect;
 	var useDispatch = wp.data.useDispatch;
 
@@ -45,8 +46,21 @@
 			{ name: 'laborde-datos', title: config.title, initialOpen: true },
 			Object.keys( config.fields ).map( function ( key ) {
 				var field = config.fields[ key ];
-				var isNumber = 'string' !== field.type;
 				var value = data.meta[ key ];
+				if ( 'boolean' === field.type ) {
+					return el( CheckboxControl, {
+						key: key,
+						label: field.label,
+						checked: !! value,
+						__nextHasNoMarginBottom: true,
+						onChange: function ( checked ) {
+							var meta = {};
+							meta[ key ] = !! checked;
+							editPost( { meta: Object.assign( {}, data.meta, meta ) } );
+						},
+					} );
+				}
+				var isNumber = 'string' !== field.type;
 				return el( TextControl, {
 					key: key,
 					label: field.label,
@@ -66,5 +80,5 @@
 		);
 	}
 
-	registerPlugin( 'laborde-datos-' + ( config.postType || 'caso' ), { render: CasoPanel, icon: 'insight' === config.postType ? 'media-document' : 'awards' } );
+	registerPlugin( 'laborde-datos-' + ( config.postType || 'caso' ), { render: CasoPanel, icon: { insight: 'media-document', persona: 'groups' }[ config.postType ] || 'awards' } );
 } )( window.wp, window.labordeCaso );
