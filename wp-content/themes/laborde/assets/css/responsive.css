@@ -1096,3 +1096,82 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* ---------- Ficha de caso ---------- */
+
+@media (max-width: 1199.98px) {
+	main.lm-page.lm-ficha {
+		padding: 24px var(--lm-gutter) var(--lm-section-bottom, 80px) !important;
+	}
+
+	.lm-ficha__head > .lm-ficha__foto {
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	.lm-ficha__resumen > .lm-cifras {
+		grid-auto-flow: row;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.lm-cifras > .lm-cifra {
+		border-top: 1px solid var(--wp--preset--color--gris-pedra);
+		margin-top: -1px !important;
+	}
+
+	.lm-cifras > .lm-cifra:nth-child(3n + 1) {
+		border-left: 0;
+	}
+
+	.lm-galeria > .wp-block-gallery.is-style-lm-carrusel {
+		height: auto;
+		aspect-ratio: 16 / 10;
+	}
+
+	.lm-ficha > .lm-ficha-cta {
+		padding: 40px 32px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.lm-ficha__heading .lm-ficha__title {
+		font-size: 32px;
+	}
+
+	.lm-ficha__resumen > .lm-ficha__entradilla {
+		font-size: var(--wp--preset--font-size--large);
+	}
+
+	.lm-ficha__resumen > .lm-cifras {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lm-cifras > .lm-cifra {
+		padding: 18px 16px 20px;
+		border-left: 1px solid var(--wp--preset--color--gris-pedra);
+	}
+
+	.lm-cifras > .lm-cifra:nth-child(3n + 1) {
+		border-left: 1px solid var(--wp--preset--color--gris-pedra);
+	}
+
+	.lm-cifras > .lm-cifra:nth-child(2n + 1) {
+		border-left: 0;
+	}
+
+	.lm-ficha > .lm-prensa {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		padding: 24px;
+	}
+
+	.lm-ficha-cta > .lm-ficha-cta__buttons .wp-block-button__link {
+		white-space: normal;
+		height: auto;
+	}
+
+	.lm-ficha > .lm-ficha-cta {
+		padding: 32px 24px;
+	}
+}

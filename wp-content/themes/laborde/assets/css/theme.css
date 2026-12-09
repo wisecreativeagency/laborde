@@ -3472,3 +3472,362 @@ main.lm-page.lm-page-default {
 .lm-hablemos--accesos > .lm-hablemos__buttons {
 	margin-top: 48px !important;
 }
+
+/* ==========================================================================
+   Ficha de caso de éxito (templates/single-caso.html -> pattern laborde/single-caso)
+   Bea's wireframe «Ficha de caso de éxito (bloques modulables)» in the site's styles:
+   one 1340 column, the shared heading rhythm, 16px image cards, 8px buttons.
+   Optional blocks are removed on render (inc/caso.php), so every gap below is written as
+   "this block after something", never as space reserved by an empty block.
+   ========================================================================== */
+
+main.lm-page.lm-ficha {
+	padding: 40px var(--lm-gutter) 120px !important;
+	box-sizing: border-box;
+	background-color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-ficha > * {
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin: 0 auto !important;
+}
+
+/* ---------- Cabecera: breadcrumb, sector · operación, H1, main photo ---------- */
+
+.lm-ficha__head > .lm-ficha__breadcrumb,
+.lm-ficha__head > .lm-ficha__breadcrumb p {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ficha__breadcrumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-ficha__breadcrumb a:hover,
+.lm-ficha__breadcrumb a:focus-visible {
+	color: var(--wp--preset--color--taronja-text);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.lm-ficha__breadcrumb span {
+	margin: 0 4px;
+	color: var(--wp--preset--color--gris-pedra-fosc);
+}
+
+/* Orange bar 39px under the breadcrumb, like a section top (bar y 39 / label y 56). */
+.lm-ficha__head > .lm-ficha__heading {
+	margin: var(--lm-section-top) 0 0 !important;
+}
+
+.lm-ficha__head > .lm-ficha__heading:first-child {
+	margin-top: var(--lm-section-top) !important;
+}
+
+.lm-ficha__heading .lm-ficha__title {
+	max-width: 900px;
+	font-size: var(--wp--preset--font-size--h-1);
+	line-height: 1.15;
+}
+
+.lm-ficha__head > .lm-ficha__foto {
+	height: 560px;
+	margin: 40px 0 0 !important;
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--wp--preset--color--gris-pedra);
+}
+
+.lm-ficha__foto img {
+	display: block;
+	width: 100%;
+	height: 100% !important;
+	object-fit: cover;
+}
+
+/* ---------- Entradilla + cifras ---------- */
+
+.lm-ficha > .lm-ficha__resumen {
+	margin-top: 64px !important;
+}
+
+.lm-ficha__resumen > .lm-ficha__entradilla {
+	max-width: 860px;
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 100;
+	line-height: 1.4;
+	color: var(--wp--preset--color--eban);
+}
+
+/* All cells the same width, in the fixed order; a missing one leaves no gap. */
+.lm-ficha__resumen > .lm-cifras {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	margin: 0 !important;
+	border: 1px solid var(--wp--preset--color--gris-pedra);
+	border-radius: 16px;
+	background: var(--wp--preset--color--blanc);
+	overflow: hidden;
+}
+
+.lm-ficha__resumen > * + .lm-cifras {
+	margin-top: 40px !important;
+}
+
+.lm-cifras > .lm-cifra {
+	margin: 0 !important;
+	padding: 24px 24px 26px;
+	border-left: 1px solid var(--wp--preset--color--gris-pedra);
+}
+
+.lm-cifras > .lm-cifra:first-child {
+	border-left: 0;
+}
+
+.lm-cifra > .lm-cifra__label {
+	margin: 0 0 8px !important;
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-cifra > .lm-cifra__valor {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+/* ---------- Texto del caso (the caso's content): text column, subtitles ---------- */
+
+.lm-ficha > .lm-ficha__texto {
+	margin-top: 80px !important;
+}
+
+.lm-ficha__texto > p,
+.lm-ficha__texto > h2,
+.lm-ficha__texto > h3,
+.lm-ficha__texto > ul,
+.lm-ficha__texto > ol {
+	max-width: 860px;
+	margin: 0 0 16px !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.6;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ficha__texto > h2,
+.lm-ficha__texto > h3 {
+	margin: 48px 0 12px !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lm-ficha__texto > :first-child {
+	margin-top: 0 !important;
+}
+
+.lm-ficha__texto > :last-child {
+	margin-bottom: 0 !important;
+}
+
+.lm-ficha__texto a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* ---------- Galería «Carrusel» (core/gallery, inc/caso.php + assets/js/galeria.js) ---------- */
+
+.lm-ficha__texto > .lm-galeria {
+	max-width: none;
+	margin: 64px 0 0 !important;
+}
+
+.lm-ficha__texto > .lm-galeria:first-child {
+	margin-top: 0 !important;
+}
+
+.lm-galeria > .wp-block-gallery.is-style-lm-carrusel {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	height: 600px;
+	margin: 0 !important;
+	border-radius: 16px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	background: var(--wp--preset--color--gris-pedra);
+}
+
+.lm-galeria > .wp-block-gallery.is-style-lm-carrusel::-webkit-scrollbar {
+	display: none;
+}
+
+.lm-galeria > .wp-block-gallery.is-style-lm-carrusel:focus-visible {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 3px;
+}
+
+.lm-galeria .wp-block-gallery.has-nested-images.is-style-lm-carrusel figure.wp-block-image:not(#individual-image) {
+	flex: 0 0 100%;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.lm-galeria .wp-block-gallery.has-nested-images.is-style-lm-carrusel figure.wp-block-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.lm-galeria > .lm-galeria__controls {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 24px;
+	margin-top: 16px;
+}
+
+.lm-galeria__controls > .lm-galeria__count {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	font-variant-numeric: tabular-nums;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-galeria__controls > .lm-track-buttons {
+	display: flex;
+	gap: 8px;
+	margin: 0 !important;
+}
+
+/* ---------- Text-link buttons (Leer la noticia ↗, Ver nuestro servicio de … →) ---------- */
+
+.wp-block-button.lm-link-btn .wp-block-button__link {
+	display: inline;
+	height: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--wp--preset--color--eban);
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+	line-height: 1.45;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	white-space: nowrap;
+}
+
+.wp-block-button.lm-link-btn--out .wp-block-button__link::after {
+	content: " ↗";
+}
+
+.wp-block-button.lm-link-btn .wp-block-button__link:hover,
+.wp-block-button.lm-link-btn .wp-block-button__link:focus-visible {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+/* ---------- En prensa ---------- */
+
+.lm-ficha > .lm-prensa {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 32px;
+	margin-top: 80px !important;
+	padding: 28px 32px;
+	border: 1px solid var(--wp--preset--color--gris-pedra);
+	border-radius: 16px;
+	background: var(--wp--preset--color--blanc);
+	box-sizing: border-box;
+}
+
+.lm-prensa > .lm-prensa__text {
+	margin: 0 !important;
+}
+
+.lm-prensa__text > .lm-prensa__meta {
+	margin: 0 0 8px !important;
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-prensa__text > .lm-prensa__titular {
+	max-width: 900px;
+	margin: 0 !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-3);
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-prensa > .lm-prensa__buttons {
+	flex: none;
+	margin: 0 !important;
+}
+
+/* ---------- ¿Tienes un activo parecido? ---------- */
+
+.lm-ficha > .lm-ficha-cta {
+	margin-top: 96px !important;
+	padding: 56px 64px;
+	border-radius: 16px;
+	background: var(--wp--preset--color--gris-clar);
+	box-sizing: border-box;
+}
+
+.lm-ficha-cta > .lm-ficha-cta__title {
+	margin: 0 0 12px !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-2);
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ficha-cta > .lm-ficha-cta__text {
+	max-width: 560px;
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ficha-cta > .lm-ficha-cta__buttons {
+	gap: 16px;
+	margin: 32px 0 0 !important;
+}
+
+.lm-ficha-cta > .lm-ficha-cta__more {
+	margin: 24px 0 0 !important;
+}
+
+/* ---------- Otras operaciones del sector (the archive's caso cards, three in a row) ---------- */
+
+.lm-ficha > .lm-relacionados {
+	margin-top: calc(120px + var(--lm-section-top) - 39px) !important; /* orange bar 120px under the box */
+}

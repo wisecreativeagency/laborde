@@ -81,4 +81,59 @@
 			return false;
 		},
 	} );
+	// Ficha del caso: the caso's own fields where the editor has them, sample text elsewhere
+	// (sector-dependent buttons and headings are worked out on the server).
+	var FICHA_META = {
+		titular: 'laborde_titular',
+		ubicacion: 'laborde_ubicacion',
+		superficie: 'laborde_superficie_txt',
+		importe: 'laborde_importe_txt',
+		unidades: 'laborde_unidades',
+		ano: 'laborde_ano',
+		asesoramos: 'laborde_asesoramos',
+		'prensa-titular': 'laborde_prensa_titular',
+		'prensa-url': 'laborde_prensa_url',
+	};
+	var FICHA_SAMPLE = {
+		titular: 'Titular de la ficha',
+		entradilla: 'Entradilla del caso (extracto).',
+		ubicacion: 'Ubicación',
+		superficie: 'Superficie',
+		importe: 'Importe',
+		unidades: 'Unidades',
+		ano: 'Año',
+		asesoramos: 'Asesoramos a',
+		'prensa-meta': 'En prensa · Medio · Fecha',
+		'prensa-titular': 'Titular de la noticia',
+		'cta-vender': 'Botón según el sector',
+		'cta-invertir': 'Comparte tus criterios de inversión',
+		'cta-sector': 'Ver nuestro servicio del sector →',
+		relacionados: 'Otras operaciones del sector',
+	};
+
+	wp.blocks.registerBlockBindingsSource( {
+		name: 'laborde/caso',
+		usesContext: [ 'postId', 'postType' ],
+		getValues: function ( args ) {
+			var context = args.context || {};
+			var post = context.postId && 'caso' === context.postType ? args.select( 'core' ).getEditedEntityRecord( 'postType', context.postType, context.postId ) : null;
+			var meta = ( post && post.meta ) || {};
+			var values = {};
+			Object.keys( args.bindings || {} ).forEach( function ( attribute ) {
+				var key = ( args.bindings[ attribute ].args || {} ).key || '';
+				var value = FICHA_META[ key ] ? meta[ FICHA_META[ key ] ] : '';
+				if ( ! value && 'titular' === key && post ) {
+					value = post.title;
+				}
+				if ( ! value && 'entradilla' === key && post ) {
+					value = post.excerpt;
+				}
+				values[ attribute ] = 'url' === attribute ? value || '#' : value || FICHA_SAMPLE[ key ] || key;
+			} );
+			return values;
+		},
+		canUserEditValue: function () {
+			return false;
+		},
+	} );
 } )( window.wp );

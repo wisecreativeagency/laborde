@@ -29,6 +29,7 @@ function laborde_enqueue_assets() {
 	wp_register_script( 'laborde-figures', get_theme_file_uri( 'assets/js/figures.js' ), array(), $version, $args );
 	wp_register_script( 'laborde-track', get_theme_file_uri( 'assets/js/track.js' ), array(), $version, $args );
 	wp_register_script( 'laborde-subnav', get_theme_file_uri( 'assets/js/subnav.js' ), array(), $version, $args );
+	wp_register_script( 'laborde-galeria', get_theme_file_uri( 'assets/js/galeria.js' ), array(), $version, $args );
 
 	// The header (with the megamenu) is on every page.
 	wp_enqueue_script( 'laborde-megamenu', get_theme_file_uri( 'assets/js/megamenu.js' ), array(), $version, $args );
@@ -151,6 +152,11 @@ add_filter( 'render_block', 'laborde_drop_empty_heading_parts', 10, 2 );
  * navigation, the megamenu panels and the footer link columns from them.
  */
 require_once __DIR__ . '/inc/menus.php';
+
+/**
+ * Ficha de caso de éxito: optional blocks, breadcrumb and the gallery carousel.
+ */
+require_once __DIR__ . '/inc/caso.php';
 
 /**
  * A content photo from the media library, found by its meta laborde_photo (e.g. "equipo",

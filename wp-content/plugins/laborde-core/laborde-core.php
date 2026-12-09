@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Laborde Core
- * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields), Insights (blog, tipo, CTA), Equipo (persona, área), structured data (Organization, FAQPage) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
- * Version: 0.5.0
+ * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields, ficha), Insights (blog, tipo, CTA), Equipo (persona, área), structured data (Organization, FAQPage) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
+ * Version: 0.6.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,37 +14,105 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.5.0';
+const LABORDE_CORE_VERSION = '0.6.0';
 const LABORDE_CORE_FILE    = __FILE__;
 
 require_once __DIR__ . '/includes/menu-fields.php';
 require_once __DIR__ . '/includes/equipo.php';
 require_once __DIR__ . '/includes/schema.php';
+require_once __DIR__ . '/includes/caso-ficha.php';
 
 /**
  * Meta fields of a caso, as shown in the "Datos del caso" panel.
  * type: string (text input) | integer | number (number inputs, usable for range filters).
  */
 function laborde_core_caso_fields() {
+	$group_card   = __( 'Tarjeta', 'laborde-core' );
+	$group_filter = __( 'Filtros', 'laborde-core' );
+	$group_ficha  = __( 'Ficha del caso', 'laborde-core' );
+	$group_cifras = __( 'Cifras (vacía = la casilla no sale)', 'laborde-core' );
+	$group_prensa = __( 'En prensa (sin titular = no sale)', 'laborde-core' );
 	return array(
-		'laborde_dato'       => array(
+		'laborde_dato'           => array(
 			'type'  => 'string',
+			'group' => $group_card,
 			'label' => __( 'Dato destacado (p. ej. 210 m² · High Street)', 'laborde-core' ),
 		),
-		'laborde_direccion'  => array(
+		'laborde_direccion'      => array(
 			'type'  => 'string',
+			'group' => $group_card,
 			'label' => __( 'Dirección (p. ej. Passeig de Gràcia 73 - Barcelona)', 'laborde-core' ),
 		),
-		'laborde_superficie' => array(
+		'laborde_superficie'     => array(
 			'type'  => 'integer',
+			'group' => $group_filter,
 			'label' => __( 'Superficie (m²)', 'laborde-core' ),
 		),
-		'laborde_importe'    => array(
+		'laborde_importe'        => array(
 			'type'  => 'number',
+			'group' => $group_filter,
 			'label' => __( 'Importe (€, opcional)', 'laborde-core' ),
 		),
-		'laborde_destacado'  => array(
+		'laborde_titular'        => array(
+			'type'  => 'string',
+			'group' => $group_ficha,
+			'label' => __( 'Titular de la ficha (H1). Vacío = el título', 'laborde-core' ),
+		),
+		'laborde_ubicacion'      => array(
+			'type'  => 'string',
+			'group' => $group_cifras,
+			'label' => __( 'Ubicación (p. ej. Via Augusta, Sant Cugat)', 'laborde-core' ),
+		),
+		'laborde_superficie_txt' => array(
+			'type'  => 'string',
+			'group' => $group_cifras,
+			'label' => __( 'Superficie (p. ej. +10.000 m²). Vacío = la de Filtros', 'laborde-core' ),
+		),
+		'laborde_importe_txt'    => array(
+			'type'  => 'string',
+			'group' => $group_cifras,
+			'label' => __( 'Importe (p. ej. 20 M€). Vacío = el de Filtros', 'laborde-core' ),
+		),
+		'laborde_unidades'       => array(
+			'type'  => 'string',
+			'group' => $group_cifras,
+			'label' => __( 'Unidades (p. ej. 24 viviendas · 5 locales)', 'laborde-core' ),
+		),
+		'laborde_ano'            => array(
+			'type'  => 'string',
+			'group' => $group_cifras,
+			'label' => __( 'Año', 'laborde-core' ),
+		),
+		'laborde_asesoramos'     => array(
+			'type'    => 'string',
+			'group'   => $group_cifras,
+			'label'   => __( 'Asesoramos a', 'laborde-core' ),
+			'options' => array( '', 'Comprador', 'Propietario', 'Arrendatario', 'Todas las partes' ),
+		),
+		'laborde_prensa_medio'   => array(
+			'type'  => 'string',
+			'group' => $group_prensa,
+			'label' => __( 'Medio (p. ej. Expansión)', 'laborde-core' ),
+		),
+		'laborde_prensa_fecha'   => array(
+			'type'  => 'string',
+			'group' => $group_prensa,
+			'label' => __( 'Fecha (p. ej. 25/09/2026)', 'laborde-core' ),
+		),
+		'laborde_prensa_titular' => array(
+			'type'  => 'string',
+			'group' => $group_prensa,
+			'label' => __( 'Titular de la noticia', 'laborde-core' ),
+		),
+		'laborde_prensa_url'     => array(
+			'type'   => 'string',
+			'format' => 'url',
+			'group'  => $group_prensa,
+			'label'  => __( 'Enlace a la noticia', 'laborde-core' ),
+		),
+		'laborde_destacado'      => array(
 			'type'  => 'boolean',
+			'group' => __( 'Página «Laborde Marcet»', 'laborde-core' ),
 			'label' => __( 'Destacar en la página «Laborde Marcet» (operaciones seleccionadas)', 'laborde-core' ),
 		),
 	);
@@ -122,7 +190,9 @@ function laborde_core_register_content() {
 			'menu_icon'     => 'dashicons-awards',
 			'menu_position' => 20,
 			// custom-fields is required for the meta to be exposed in REST / block bindings.
-			'supports'      => array( 'title', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ),
+			// editor: the case text and photo gallery of the ficha (see includes/caso-ficha.php).
+			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields', 'revisions' ),
+			'template'      => laborde_core_caso_template(),
 		)
 	);
 
@@ -150,7 +220,9 @@ function laborde_core_register_content() {
 
 	foreach ( laborde_core_caso_fields() as $key => $field ) {
 		$sanitize = 'sanitize_text_field';
-		if ( 'integer' === $field['type'] ) {
+		if ( 'url' === ( $field['format'] ?? '' ) ) {
+			$sanitize = 'esc_url_raw';
+		} elseif ( 'integer' === $field['type'] ) {
 			$sanitize = 'absint';
 		} elseif ( 'number' === $field['type'] ) {
 			$sanitize = static function ( $value ) {
