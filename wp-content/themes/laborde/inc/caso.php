@@ -61,9 +61,6 @@ function laborde_ficha_drop_empty_groups( $block_content, $block ) {
 			return false === strpos( $block_content, $child ) ? '' : $block_content;
 		}
 	}
-	if ( laborde_has_class( $block, 'lm-ficha__resumen' ) && laborde_is_blank_html( $block_content ) ) {
-		return '';
-	}
 	return $block_content;
 }
 add_filter( 'render_block_core/group', 'laborde_ficha_drop_empty_groups', 10, 2 );

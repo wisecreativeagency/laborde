@@ -4,7 +4,7 @@
  * Slug: laborde/single-caso
  * Categories: laborde
  * Inserter: false
- * Description: Single caso (templates/single-caso.html), following Bea's wireframe «Ficha de caso de éxito (bloques modulables)»: breadcrumb, then sector · operación, H1 and entradilla beside the main photo (shown at its own proportions), cifras, case text and gallery (the caso's own content), press mention, contact by sector and other casos of the sector.
+ * Description: Single caso (templates/single-caso.html), following Bea's wireframe «Ficha de caso de éxito (bloques modulables)»: breadcrumb, then sector · operación, H1, entradilla and cifras beside the main photo (shown at its own proportions), case text and gallery (the caso's own content), press mention, contact by sector and other casos of the sector.
  * Viewport Width: 1440
  *
  * Every value comes from the caso (Block Bindings source laborde/caso in laborde-core, its
@@ -77,34 +77,28 @@ $laborde_sc_json = static function ( $attrs ) {
 			<!-- wp:paragraph <?php echo $laborde_sc_json( array( 'className' => 'lm-ficha__entradilla', 'metadata' => $laborde_sc_bind( array( 'content' => 'entradilla' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
 			<p class="lm-ficha__entradilla"></p>
 			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"className":"lm-cifras","layout":{"type":"default"}} -->
+			<div class="wp-block-group lm-cifras">
+			<?php foreach ( $laborde_sc_cifras as $laborde_sc_key => $laborde_sc_label ) : ?>
+				<!-- wp:group {"className":"lm-cifra lm-cifra--<?php echo esc_attr( $laborde_sc_key ); ?>","layout":{"type":"default"}} -->
+				<div class="wp-block-group lm-cifra lm-cifra--<?php echo esc_attr( $laborde_sc_key ); ?>">
+					<!-- wp:paragraph {"className":"lm-cifra__label"} -->
+					<p class="lm-cifra__label"><?php echo esc_html( $laborde_sc_label ); ?></p>
+					<!-- /wp:paragraph -->
+
+					<!-- wp:paragraph <?php echo $laborde_sc_json( array( 'className' => 'lm-cifra__valor', 'metadata' => $laborde_sc_bind( array( 'content' => $laborde_sc_key ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
+					<p class="lm-cifra__valor"></p>
+					<!-- /wp:paragraph -->
+				</div>
+				<!-- /wp:group -->
+			<?php endforeach; ?>
+			</div>
+			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
 
 		<!-- wp:post-featured-image {"sizeSlug":"full","className":"lm-ficha__foto"} /-->
-	</div>
-	<!-- /wp:group -->
-
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"lm-ficha__resumen","layout":{"type":"default"}} -->
-<div class="wp-block-group lm-ficha__resumen">
-
-	<!-- wp:group {"className":"lm-cifras","layout":{"type":"default"}} -->
-	<div class="wp-block-group lm-cifras">
-	<?php foreach ( $laborde_sc_cifras as $laborde_sc_key => $laborde_sc_label ) : ?>
-		<!-- wp:group {"className":"lm-cifra lm-cifra--<?php echo esc_attr( $laborde_sc_key ); ?>","layout":{"type":"default"}} -->
-		<div class="wp-block-group lm-cifra lm-cifra--<?php echo esc_attr( $laborde_sc_key ); ?>">
-			<!-- wp:paragraph {"className":"lm-cifra__label"} -->
-			<p class="lm-cifra__label"><?php echo esc_html( $laborde_sc_label ); ?></p>
-			<!-- /wp:paragraph -->
-
-			<!-- wp:paragraph <?php echo $laborde_sc_json( array( 'className' => 'lm-cifra__valor', 'metadata' => $laborde_sc_bind( array( 'content' => $laborde_sc_key ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
-			<p class="lm-cifra__valor"></p>
-			<!-- /wp:paragraph -->
-		</div>
-		<!-- /wp:group -->
-	<?php endforeach; ?>
 	</div>
 	<!-- /wp:group -->
 

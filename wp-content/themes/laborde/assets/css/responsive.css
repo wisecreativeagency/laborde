@@ -1118,20 +1118,6 @@
 		max-height: 80vh;
 	}
 
-	.lm-ficha__resumen > .lm-cifras {
-		grid-auto-flow: row;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.lm-cifras > .lm-cifra {
-		border-top: 1px solid var(--wp--preset--color--gris-pedra);
-		margin-top: -1px !important;
-	}
-
-	.lm-cifras > .lm-cifra:nth-child(3n + 1) {
-		border-left: 0;
-	}
-
 	.lm-galeria > .wp-block-gallery.is-style-lm-carrusel {
 		height: auto;
 		aspect-ratio: 16 / 10;
@@ -1151,21 +1137,9 @@
 		font-size: var(--wp--preset--font-size--large);
 	}
 
-	.lm-ficha__resumen > .lm-cifras {
+	.lm-ficha__intro > .lm-cifras {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.lm-cifras > .lm-cifra {
-		padding: 18px 16px 20px;
-		border-left: 1px solid var(--wp--preset--color--gris-pedra);
-	}
-
-	.lm-cifras > .lm-cifra:nth-child(3n + 1) {
-		border-left: 1px solid var(--wp--preset--color--gris-pedra);
-	}
-
-	.lm-cifras > .lm-cifra:nth-child(2n + 1) {
-		border-left: 0;
+		gap: 0 16px;
 	}
 
 	.lm-ficha > .lm-prensa {
