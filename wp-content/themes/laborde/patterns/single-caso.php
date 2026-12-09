@@ -4,7 +4,7 @@
  * Slug: laborde/single-caso
  * Categories: laborde
  * Inserter: false
- * Description: Single caso (templates/single-caso.html), following Bea's wireframe «Ficha de caso de éxito (bloques modulables)»: breadcrumb, sector · operación, H1, main photo, entradilla, cifras, case text and gallery (the caso's own content), press mention, contact by sector and other casos of the sector.
+ * Description: Single caso (templates/single-caso.html), following Bea's wireframe «Ficha de caso de éxito (bloques modulables)»: breadcrumb, then sector · operación, H1 and entradilla beside the main photo (shown at its own proportions), cifras, case text and gallery (the caso's own content), press mention, contact by sector and other casos of the sector.
  * Viewport Width: 1440
  *
  * Every value comes from the caso (Block Bindings source laborde/caso in laborde-core, its
@@ -54,33 +54,41 @@ $laborde_sc_json = static function ( $attrs ) {
 	<p class="lm-ficha__breadcrumb"><?php esc_html_e( 'Inicio / Casos de éxito / Sector', 'laborde' ); ?></p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:group {"className":"lm-section-head lm-ficha__heading","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
-	<div class="wp-block-group lm-section-head lm-ficha__heading">
-		<!-- wp:group {"className":"lm-section-head__titles","layout":{"type":"flex","orientation":"vertical"}} -->
-		<div class="wp-block-group lm-section-head__titles">
-			<!-- wp:paragraph {"className":"lm-eyebrow lm-ficha__kicker","metadata":{"bindings":{"content":{"source":"laborde/caso-kicker"}}}} -->
-			<p class="lm-eyebrow lm-ficha__kicker"></p>
-			<!-- /wp:paragraph -->
+	<!-- wp:group {"className":"lm-ficha__hero","layout":{"type":"default"}} -->
+	<div class="wp-block-group lm-ficha__hero">
+		<!-- wp:group {"className":"lm-ficha__intro","layout":{"type":"default"}} -->
+		<div class="wp-block-group lm-ficha__intro">
+			<!-- wp:group {"className":"lm-section-head lm-ficha__heading","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+			<div class="wp-block-group lm-section-head lm-ficha__heading">
+				<!-- wp:group {"className":"lm-section-head__titles","layout":{"type":"flex","orientation":"vertical"}} -->
+				<div class="wp-block-group lm-section-head__titles">
+					<!-- wp:paragraph {"className":"lm-eyebrow lm-ficha__kicker","metadata":{"bindings":{"content":{"source":"laborde/caso-kicker"}}}} -->
+					<p class="lm-eyebrow lm-ficha__kicker"></p>
+					<!-- /wp:paragraph -->
 
-			<!-- wp:heading <?php echo $laborde_sc_json( array( 'level' => 1, 'className' => 'lm-section-head__title lm-ficha__title', 'metadata' => $laborde_sc_bind( array( 'content' => 'titular' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
-			<h1 class="wp-block-heading lm-section-head__title lm-ficha__title"></h1>
-			<!-- /wp:heading -->
+					<!-- wp:heading <?php echo $laborde_sc_json( array( 'level' => 1, 'className' => 'lm-section-head__title lm-ficha__title', 'metadata' => $laborde_sc_bind( array( 'content' => 'titular' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
+					<h1 class="wp-block-heading lm-section-head__title lm-ficha__title"></h1>
+					<!-- /wp:heading -->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:paragraph <?php echo $laborde_sc_json( array( 'className' => 'lm-ficha__entradilla', 'metadata' => $laborde_sc_bind( array( 'content' => 'entradilla' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
+			<p class="lm-ficha__entradilla"></p>
+			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
+
+		<!-- wp:post-featured-image {"sizeSlug":"full","className":"lm-ficha__foto"} /-->
 	</div>
 	<!-- /wp:group -->
-
-	<!-- wp:post-featured-image {"sizeSlug":"full","className":"lm-ficha__foto"} /-->
 
 </div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"lm-ficha__resumen","layout":{"type":"default"}} -->
 <div class="wp-block-group lm-ficha__resumen">
-
-	<!-- wp:paragraph <?php echo $laborde_sc_json( array( 'className' => 'lm-ficha__entradilla', 'metadata' => $laborde_sc_bind( array( 'content' => 'entradilla' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> -->
-	<p class="lm-ficha__entradilla"></p>
-	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"className":"lm-cifras","layout":{"type":"default"}} -->
 	<div class="wp-block-group lm-cifras">

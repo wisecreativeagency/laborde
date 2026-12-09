@@ -3519,13 +3519,28 @@ main.lm-page.lm-ficha {
 	color: var(--wp--preset--color--gris-pedra-fosc);
 }
 
-/* Orange bar 39px under the breadcrumb, like a section top (bar y 39 / label y 56). */
-.lm-ficha__head > .lm-ficha__heading {
-	margin: var(--lm-section-top) 0 0 !important;
+/*
+ * Hero: kicker, H1 and entradilla on the left; the main photo on the right at its own
+ * proportions (case photos go from 3:4 to 3:2), so nothing important is cropped. Only very
+ * tall photos are trimmed, to 720px. The orange bar lines up with the photo's top edge,
+ * 40px under the breadcrumb. Without a photo the text simply has the row to itself.
+ */
+.lm-ficha__head > .lm-ficha__hero {
+	display: flex;
+	align-items: flex-start;
+	gap: 64px;
+	margin: 40px 0 0 !important;
 }
 
-.lm-ficha__head > .lm-ficha__heading:first-child {
-	margin-top: var(--lm-section-top) !important;
+.lm-ficha__hero > .lm-ficha__intro {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0 !important;
+	padding-top: 17px; /* the bar sits 17px above the kicker: bar top = photo top */
+}
+
+.lm-ficha__intro > .lm-ficha__heading {
+	margin: 0 !important;
 }
 
 .lm-ficha__heading .lm-ficha__title {
@@ -3534,34 +3549,35 @@ main.lm-page.lm-ficha {
 	line-height: 1.15;
 }
 
-.lm-ficha__head > .lm-ficha__foto {
-	height: 560px;
-	margin: 40px 0 0 !important;
+.lm-ficha__intro > .lm-ficha__entradilla {
+	max-width: 860px;
+	margin: 32px 0 0 !important;
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 100;
+	line-height: 1.4;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ficha__hero > .lm-ficha__foto {
+	flex: 0 0 660px;
+	width: 660px;
+	margin: 0 !important;
 	border-radius: 16px;
 	overflow: hidden;
-	background: var(--wp--preset--color--gris-pedra);
 }
 
 .lm-ficha__foto img {
 	display: block;
 	width: 100%;
-	height: 100% !important;
+	height: auto !important;
+	max-height: 720px;
 	object-fit: cover;
 }
 
-/* ---------- Entradilla + cifras ---------- */
+/* ---------- Cifras ---------- */
 
 .lm-ficha > .lm-ficha__resumen {
 	margin-top: 64px !important;
-}
-
-.lm-ficha__resumen > .lm-ficha__entradilla {
-	max-width: 860px;
-	margin: 0 !important;
-	font-size: var(--wp--preset--font-size--h-3);
-	font-weight: 100;
-	line-height: 1.4;
-	color: var(--wp--preset--color--eban);
 }
 
 /* All cells the same width, in the fixed order; a missing one leaves no gap. */
@@ -3574,10 +3590,6 @@ main.lm-page.lm-ficha {
 	border-radius: 16px;
 	background: var(--wp--preset--color--blanc);
 	overflow: hidden;
-}
-
-.lm-ficha__resumen > * + .lm-cifras {
-	margin-top: 40px !important;
 }
 
 .lm-cifras > .lm-cifra {
