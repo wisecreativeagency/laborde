@@ -19,6 +19,7 @@
 		alquilar: 'Vender o alquilar un activo',
 		invertir: 'Compartir criterios de inversión',
 		buscar: 'Buscar un local, una oficina o una nave',
+		otra: 'Otra consulta',
 	};
 	var SECTORES = {
 		retail: 'Local comercial',

@@ -6,15 +6,15 @@
  * Description: The home "Hablemos" closing, with three ways in (sell or rent, investment criteria, find a space) as cards above the buttons (#contacto).
  * Viewport Width: 1440
  *
- * Until there is a contact form, each card opens an email to info@ with its own subject.
+ * Each card opens the contact page with its option already chosen (?motivo=).
  *
  * @package laborde
  */
 
 $laborde_accesos = array(
-	array( __( 'Vender o alquilar un activo', 'laborde' ), __( 'Estudiamos contigo cómo plantear la operación, de forma confidencial.', 'laborde' ), 'Vender o alquilar un activo' ),
-	array( __( 'Compartir criterios de inversión', 'laborde' ), __( 'Te avisamos de oportunidades, también fuera de mercado.', 'laborde' ), 'Criterios de inversión' ),
-	array( __( 'Buscar un local u oficina', 'laborde' ), __( 'Te ponemos en contacto con el equipo del sector.', 'laborde' ), 'Busco un local u oficina' ),
+	array( __( 'Vender o alquilar un activo', 'laborde' ), __( 'Estudiamos contigo cómo plantear la operación, de forma confidencial.', 'laborde' ), 'vender' ),
+	array( __( 'Compartir criterios de inversión', 'laborde' ), __( 'Te avisamos de oportunidades, también fuera de mercado.', 'laborde' ), 'invertir' ),
+	array( __( 'Buscar un local u oficina', 'laborde' ), __( 'Te ponemos en contacto con el equipo del sector.', 'laborde' ), 'buscar' ),
 );
 ?>
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · Contacto","patternName":"laborde/about-contacto"},"anchor":"contacto","align":"full","className":"lm-hablemos lm-hablemos--accesos","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
@@ -39,7 +39,7 @@ $laborde_accesos = array(
 		<!-- wp:group {"className":"lm-acceso","backgroundColor":"blanc","layout":{"type":"default"}} -->
 		<div class="wp-block-group lm-acceso has-blanc-background-color has-background">
 			<!-- wp:heading {"level":3,"className":"lm-acceso__title"} -->
-			<h3 class="wp-block-heading lm-acceso__title"><a href="<?php echo esc_url( 'mailto:info@labordemarcet.com?subject=' . rawurlencode( $laborde_ac[2] ) ); ?>"><?php echo esc_html( $laborde_ac[0] ); ?></a></h3>
+			<h3 class="wp-block-heading lm-acceso__title"><a href="<?php echo esc_url( home_url( '/contacto/?motivo=' . $laborde_ac[2] ) ); ?>"><?php echo esc_html( $laborde_ac[0] ); ?></a></h3>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"lm-acceso__text"} -->
@@ -63,7 +63,7 @@ $laborde_accesos = array(
 		<!-- /wp:button -->
 
 		<!-- wp:button {"className":"lm-btn lm-btn--orange"} -->
-		<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="mailto:info@labordemarcet.com"><?php esc_html_e( 'Contactar', 'laborde' ); ?></a></div>
+		<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>"><?php esc_html_e( 'Contactar', 'laborde' ); ?></a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

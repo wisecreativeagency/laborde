@@ -56,7 +56,7 @@
 			<!-- wp:buttons {"className":"lm-header__cta"} -->
 			<div class="wp-block-buttons lm-header__cta">
 				<!-- wp:button {"className":"is-style-lm-pill-dark"} -->
-				<div class="wp-block-button is-style-lm-pill-dark"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/#hablemos' ) ); ?>">Contacto</a></div>
+				<div class="wp-block-button is-style-lm-pill-dark"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Contacto</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

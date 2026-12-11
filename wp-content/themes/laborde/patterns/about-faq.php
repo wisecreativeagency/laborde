@@ -34,7 +34,7 @@ $laborde_faq = array(
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button {"className":"is-style-lm-outline"} -->
-				<div class="wp-block-button is-style-lm-outline"><a class="wp-block-button__link wp-element-button" href="#contacto"><?php esc_html_e( 'Escríbenos', 'laborde' ); ?></a></div>
+				<div class="wp-block-button is-style-lm-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>"><?php esc_html_e( 'Escríbenos', 'laborde' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

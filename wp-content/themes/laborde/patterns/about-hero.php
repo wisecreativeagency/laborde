@@ -66,7 +66,7 @@ $laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/casos
 			<!-- /wp:button -->
 
 			<!-- wp:button {"className":"lm-btn lm-btn--orange"} -->
-			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="#contacto"><?php esc_html_e( 'Hablar de un activo', 'laborde' ); ?></a></div>
+			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/?motivo=vender' ) ); ?>"><?php esc_html_e( 'Hablar de un activo', 'laborde' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

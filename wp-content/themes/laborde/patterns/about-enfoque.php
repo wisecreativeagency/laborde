@@ -29,14 +29,14 @@ $laborde_enfoque = array(
 		'title' => __( 'Tu punto de contacto único en Barcelona', 'laborde' ),
 		'text'  => __( 'Buscamos y analizamos oportunidades, coordinamos la parte legal, fiscal y notarial con socios especializados, estructuramos y cerramos la operación y te acompañamos después de la compra. En castellano, catalán, inglés, francés y ruso.', 'laborde' ),
 		'cta'   => __( 'Hablar con el equipo', 'laborde' ),
-		'url'   => '#contacto',
+		'url'   => home_url( '/contacto/' ),
 	),
 	array(
 		'label' => __( 'Confidencialidad', 'laborde' ),
 		'title' => __( 'Operaciones fuera de mercado', 'laborde' ),
 		'text'  => __( 'Cuando la propiedad requiere confidencialidad, definimos qué inversores pueden tener encaje y controlamos qué información se comparte en cada fase. La persona que te atiende es la que lleva tu operación de principio a fin.', 'laborde' ),
 		'cta'   => __( 'Hablar de un activo', 'laborde' ),
-		'url'   => '#contacto',
+		'url'   => home_url( '/contacto/?motivo=vender' ),
 	),
 );
 ?>

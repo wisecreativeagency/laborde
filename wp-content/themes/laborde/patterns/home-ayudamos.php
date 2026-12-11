@@ -15,18 +15,21 @@ $laborde_ayudamos = array(
 		'title' => __( 'Vender, alquilar o reposicionar tu activo', 'laborde' ),
 		'text'  => __( 'Inquilinos solventes, precio de mercado y total confidencialidad.', 'laborde' ),
 		'cta'   => __( 'Valorar mi activo', 'laborde' ),
+		'url'   => home_url( '/contacto/?motivo=vender' ),
 	),
 	array(
 		'label' => __( 'Inversores · Capital Markets', 'laborde' ),
 		'title' => __( 'Invertir en Barcelona', 'laborde' ),
 		'text'  => __( 'Activos en rentabilidad, muchas veces fuera de mercado.', 'laborde' ),
 		'cta'   => __( 'Ver Capital Markets', 'laborde' ),
+		'url'   => home_url( '/inversores/' ),
 	),
 	array(
 		'label' => __( 'Marcas y operadores', 'laborde' ),
 		'title' => __( 'Encontrar tu local u oficina', 'laborde' ),
 		'text'  => __( 'Acceso a ejes prime y acompañamiento en la expansión.', 'laborde' ),
 		'cta'   => __( 'Hablar con el equipo de retail', 'laborde' ),
+		'url'   => home_url( '/contacto/?motivo=buscar&sector=retail' ),
 	),
 );
 ?>
@@ -60,7 +63,7 @@ $laborde_ayudamos = array(
 			<!-- wp:buttons {"className":"lm-ayuda__buttons"} -->
 			<div class="wp-block-buttons lm-ayuda__buttons">
 				<!-- wp:button {"className":"is-style-lm-outline-light"} -->
-				<div class="wp-block-button is-style-lm-outline-light"><a class="wp-block-button__link wp-element-button" href="#hablemos"><?php echo esc_html( $laborde_a['cta'] ); ?></a></div>
+				<div class="wp-block-button is-style-lm-outline-light"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $laborde_a['url'] ); ?>"><?php echo esc_html( $laborde_a['cta'] ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

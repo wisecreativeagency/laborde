@@ -65,7 +65,7 @@ $laborde_off_attrs = array(
 		<!-- wp:buttons {"className":"lm-offmarket__buttons","layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons lm-offmarket__buttons">
 			<!-- wp:button {"className":"lm-btn lm-btn--orange"} -->
-			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="#hablemos"><?php esc_html_e( 'Compartir criterios de inversión', 'laborde' ); ?></a></div>
+			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/?motivo=invertir' ) ); ?>"><?php esc_html_e( 'Compartir criterios de inversión', 'laborde' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
