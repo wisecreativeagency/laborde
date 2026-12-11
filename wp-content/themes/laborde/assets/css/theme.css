@@ -3834,3 +3834,414 @@ main.lm-page.lm-ficha {
 .lm-ficha > .lm-relacionados {
 	margin-top: calc(120px + var(--lm-section-top) - 39px) !important; /* orange bar 120px under the box */
 }
+
+
+/* ==========================================================================
+   Contacto (Bea's wireframe «Página de contacto · versión 1, simple»)
+
+   Left: label + H1, intro, contact details, the Casa del Alcalde photo and the link to the
+   team. Right: the form (Contact Form 7 "Contacto") in a stone card. 560 + 80 + 700 = 1340.
+   CF7's own stylesheet is off (inc/contacto.php); everything below styles its markup.
+   ========================================================================== */
+
+.lm-contacto {
+	display: flex;
+	align-items: flex-start;
+	gap: 80px;
+	padding: 80px var(--lm-gutter) 120px !important; /* bar at 80, like the other pages */
+	box-sizing: border-box;
+}
+
+.lm-contacto > * {
+	margin: 0 !important;
+}
+
+.lm-contacto > .lm-contacto__info {
+	flex: 0 1 560px;
+	min-width: 0;
+	padding-top: 17px; /* the bar sits 17px above the label: bar top = card top */
+}
+
+.lm-contacto > .lm-contacto__card {
+	flex: 1 1 700px;
+	min-width: 0;
+	padding: 48px 56px 40px;
+	border-radius: 16px;
+	box-sizing: border-box;
+}
+
+.lm-contacto__heading .lm-contacto__title {
+	font-size: var(--wp--preset--font-size--h-1);
+	line-height: 1.15;
+}
+
+.lm-contacto__info > .lm-contacto__intro:not(#lm-none) {
+	margin: 24px 0 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 300;
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+/* Details: two per row under a hairline, label small and orange, value bold (as the ficha cifras). */
+.lm-contacto__info > .lm-contacto__datos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 24px;
+	margin: 40px 0 0 !important;
+}
+
+.lm-contacto__datos > .lm-contacto__dato {
+	margin: 0 !important;
+	padding: 16px 0 20px;
+	border-top: 1px solid var(--wp--preset--color--gris-pedra);
+}
+
+.lm-contacto__dato > .lm-contacto__label {
+	margin: 0 0 6px !important;
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-contacto__dato > .lm-contacto__valor {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-contacto__valor a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-contacto__valor a:hover,
+.lm-contacto__valor a:focus-visible {
+	color: var(--wp--preset--color--taronja-text);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lm-contacto__dato > .lm-contacto__mapa {
+	margin: 8px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+}
+
+.lm-contacto__mapa a,
+.lm-contacto__equipo a {
+	color: var(--wp--preset--color--eban);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lm-contacto__mapa a:hover,
+.lm-contacto__mapa a:focus-visible,
+.lm-contacto__equipo a:hover,
+.lm-contacto__equipo a:focus-visible {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-contacto__info > .lm-contacto__foto {
+	margin: 20px 0 0 !important;
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.lm-contacto__foto img {
+	display: block;
+	width: 100%;
+	height: auto !important;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.lm-contacto__info > .lm-contacto__equipo {
+	margin: 24px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+/* ---------- Form card ---------- */
+
+.lm-contacto__card > .lm-contacto__card-title {
+	margin: 0 0 32px !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-2);
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-contacto__card > .wp-block-contact-form-7-contact-form-selector {
+	margin: 0 !important;
+}
+
+.lm-contacto__card > .lm-contacto__nota,
+.lm-contacto__card > .lm-contacto__fallback {
+	margin: 20px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-form {
+	display: flex;
+	flex-direction: column;
+	gap: 28px; /* room for an error line under a field */
+	margin: 0;
+}
+
+.lm-form > .hidden-fields-container {
+	display: none;
+}
+
+.lm-form .lm-form__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 28px 20px;
+}
+
+.lm-form .lm-form__field > label {
+	display: block;
+	margin: 0 0 8px;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-form .wpcf7-form-control-wrap {
+	position: relative;
+	display: block;
+}
+
+.lm-form input[type="text"],
+.lm-form input[type="email"],
+.lm-form input[type="tel"],
+.lm-form select,
+.lm-form textarea {
+	display: block;
+	width: 100%;
+	height: 48px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--wp--preset--color--gris-pedra);
+	border-radius: 8px;
+	background-color: var(--wp--preset--color--blanc);
+	color: var(--wp--preset--color--eban);
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.4;
+	box-sizing: border-box;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lm-form textarea {
+	height: auto;
+	min-height: 140px;
+	padding: 12px 16px;
+	resize: vertical;
+}
+
+.lm-form select {
+	padding-right: 44px;
+	-webkit-appearance: none;
+	appearance: none;
+	background-image: url("../images/chevron-down.svg");
+	background-repeat: no-repeat;
+	background-position: right 16px center;
+	background-size: 12px auto;
+	cursor: pointer;
+}
+
+.lm-form select:has(option[value=""]:checked) {
+	color: var(--wp--preset--color--gris-pedra-fosc);
+}
+
+.lm-form select option {
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-form input:hover,
+.lm-form select:hover,
+.lm-form textarea:hover {
+	border-color: var(--wp--preset--color--gris-pedra-fosc);
+}
+
+.lm-form input:focus-visible,
+.lm-form select:focus-visible,
+.lm-form textarea:focus-visible {
+	outline: none;
+	border-color: var(--wp--preset--color--taronja);
+	box-shadow: 0 0 0 3px rgba(255, 100, 0, 0.2);
+}
+
+.lm-form [aria-invalid="true"] {
+	border-color: var(--wp--preset--color--taronja-text) !important;
+}
+
+/*
+ * Error under its field, in the gap to the next one: absolutely placed so that showing or
+ * clearing it never moves the button (a click that blurs a field would otherwise miss it).
+ */
+.lm-form .wpcf7-not-valid-tip {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	margin: 3px 0 0;
+	font-size: 13px;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-form .lm-form__acceptance .wpcf7-not-valid-tip {
+	left: 28px;
+}
+
+/* Privacy checkbox */
+.lm-form .lm-form__acceptance {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-form .lm-form__acceptance .wpcf7-list-item {
+	display: block;
+	margin: 0;
+}
+
+.lm-form .lm-form__acceptance label {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.lm-form .lm-form__acceptance input[type="checkbox"] {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 1px 0 0;
+	accent-color: var(--wp--preset--color--taronja);
+	cursor: pointer;
+}
+
+.lm-form .lm-form__acceptance a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.lm-form .lm-form__acceptance a:hover {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+/* Submit: the orange button of the site (40px, radius 8, Archivo Medium 16). */
+.lm-form .lm-form__submit {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 4px;
+}
+
+.lm-form .lm-form__button {
+	height: 40px;
+	padding: 10px 24px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--wp--preset--color--taronja);
+	color: var(--wp--preset--color--eban);
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--regular);
+	font-weight: 500;
+	line-height: 20px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.lm-form .lm-form__button:hover,
+.lm-form .lm-form__button:focus-visible {
+	background: var(--wp--preset--color--marro-fosc);
+	color: var(--wp--preset--color--gris-clar);
+}
+
+.lm-form .lm-form__button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	background: var(--wp--preset--color--taronja);
+	color: var(--wp--preset--color--eban);
+}
+
+/* CF7 spinner, while sending */
+.lm-form .wpcf7-spinner {
+	visibility: hidden;
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--wp--preset--color--gris-pedra);
+	border-top-color: var(--wp--preset--color--taronja);
+	border-radius: 50%;
+	animation: lm-spin 0.8s linear infinite;
+}
+
+.lm-form.submitting .wpcf7-spinner {
+	visibility: visible;
+}
+
+@keyframes lm-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Result line under the form (sent, or errors) */
+.lm-form .wpcf7-response-output {
+	margin: 0;
+	padding: 12px 16px;
+	border-radius: 8px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-form.init .wpcf7-response-output,
+.lm-form.resetting .wpcf7-response-output,
+.lm-form.submitting .wpcf7-response-output {
+	display: none;
+}
+
+.lm-form.sent .wpcf7-response-output {
+	background: var(--wp--preset--color--blanc);
+	border-left: 4px solid var(--wp--preset--color--taronja);
+}
+
+.lm-form.invalid .wpcf7-response-output,
+.lm-form.unaccepted .wpcf7-response-output,
+.lm-form.failed .wpcf7-response-output,
+.lm-form.aborted .wpcf7-response-output,
+.lm-form.spam .wpcf7-response-output,
+.lm-form.payment-required .wpcf7-response-output {
+	background: var(--wp--preset--color--blanc);
+	border-left: 4px solid var(--wp--preset--color--taronja-text);
+}
+
+.lm-form .screen-reader-response,
+.wpcf7 .screen-reader-response {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	border: 0;
+	word-wrap: normal !important;
+}
