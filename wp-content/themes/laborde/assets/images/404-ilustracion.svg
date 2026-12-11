@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 525" width="700" height="525">
+<!-- Placeholder for the 404 until Virgili's animated illustration arrives: a block of plots
+     with one missing, its piece (the Laborde Marcet mark) floating just outside: "fuera de mercado". -->
+<style>
+.plot{fill:#D8D8CC}
+.plot--line{fill:none;stroke:#D8D8CC;stroke-width:2}
+.slot{fill:none;stroke:#FF6400;stroke-width:2;stroke-dasharray:6 6;animation:lm-pulse 6s ease-in-out infinite}
+.trail{fill:none;stroke:#86867A;stroke-width:1.5;stroke-dasharray:1 7;stroke-linecap:round;opacity:.7}
+.mark{animation:lm-float 6s ease-in-out infinite;transform-box:view-box;transform-origin:620.0px 76.0px}
+@keyframes lm-float{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-4px,-12px) rotate(3deg)}}
+@keyframes lm-pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.mark,.slot{animation:none}.mark{transform:rotate(-8deg)}}
+</style>
+<rect class="plot" x="38" y="94" width="84" height="84" rx="10"/>
+<rect class="plot" x="142" y="94" width="84" height="84" rx="10"/>
+<rect class="plot" x="246" y="94" width="84" height="84" rx="10"/>
+<rect class="plot plot--line" x="351" y="95" width="82" height="82" rx="10"/>
+<rect class="plot" x="454" y="94" width="84" height="84" rx="10"/>
+<rect class="plot" x="38" y="198" width="84" height="84" rx="10"/>
+<rect class="plot plot--line" x="143" y="199" width="82" height="82" rx="10"/>
+<rect class="plot" x="246" y="198" width="84" height="84" rx="10"/>
+<rect class="plot" x="350" y="198" width="84" height="84" rx="10"/>
+<rect class="slot" x="455" y="199" width="82" height="82" rx="10"/>
+<rect class="plot" x="38" y="302" width="84" height="84" rx="10"/>
+<rect class="plot" x="142" y="302" width="84" height="84" rx="10"/>
+<rect class="plot" x="246" y="302" width="84" height="84" rx="10"/>
+<rect class="plot" x="350" y="302" width="84" height="84" rx="10"/>
+<rect class="plot" x="454" y="302" width="84" height="84" rx="10"/>
+<rect class="plot plot--line" x="39" y="407" width="82" height="82" rx="10"/>
+<rect class="plot" x="142" y="406" width="84" height="84" rx="10"/>
+<rect class="plot plot--line" x="247" y="407" width="82" height="82" rx="10"/>
+<rect class="plot" x="350" y="406" width="84" height="84" rx="10"/>
+<rect class="plot" x="454" y="406" width="84" height="84" rx="10"/>
+<path class="trail" d="M506.0 192 C 512.0 168, 590.0 136.0, 606.0 116.0"/>
+<g class="mark"><g transform="translate(578 34) scale(2.9692)">
+<path d="M25.0922 0H12.2881C11.4409 0 10.6255 0.33762 10.0267 0.936419L5.48474 5.47837H22.8117V22.7735L27.3536 18.2315C27.9524 17.6327 28.29 16.8173 28.29 15.9701V3.19784C28.29 1.42692 26.8568 0 25.0922 0Z" fill="#FF6400"/>
+<path d="M5.4786 5.46556L0.936644 10.0075C0.337845 10.6063 0.000223977 11.4217 0.000223977 12.2689V25.0412C0.000223977 26.8121 1.43353 28.239 3.19808 28.239H16.0022C16.8494 28.239 17.6648 27.9014 18.2636 27.3026L22.8055 22.7606H5.4786V5.46556Z" fill="#FF6400"/>
+</g></g>
+</svg>

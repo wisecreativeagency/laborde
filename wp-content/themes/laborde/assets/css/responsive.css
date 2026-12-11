@@ -1036,7 +1036,16 @@
 
 @media (max-width: 1199.98px) {
 	.wp-block-group.lm-404 {
-		padding: calc(var(--lm-section-top) + 40px) var(--lm-gutter) calc(var(--lm-section-bottom) + 40px);
+		flex-direction: column;
+		align-items: stretch;
+		gap: 48px;
+		padding: 48px var(--lm-gutter) var(--lm-section-bottom, 80px);
+	}
+
+	.lm-404 > .lm-404__info,
+	.lm-404 > .lm-404__art {
+		flex: none;
+		width: 100%;
 	}
 
 	main.lm-page.lm-page-default {
@@ -1177,9 +1186,11 @@
 }
 
 @media (max-width: 767.98px) {
-	.lm-contacto__heading .lm-contacto__title {
+	.lm-contacto__heading .lm-contacto__title,
+	.lm-404__heading .lm-404__title {
 		font-size: 32px;
 	}
+
 
 	.lm-contacto__info > .lm-contacto__datos,
 	.lm-form .lm-form__row {
