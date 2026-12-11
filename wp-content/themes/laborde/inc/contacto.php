@@ -110,3 +110,95 @@ function laborde_contact_form_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'laborde_contact_form_assets', 20 );
+
+/*
+ * ---------- Lead source ----------
+ * Every page stores where the visit came from (first page, external referrer, UTMs, gclid) in
+ * the browser (assets/js/atribucion.js, localStorage, 30 days); the contact form copies it into
+ * hidden fields so it arrives in the email to info@ (until the Mobilia integration exists).
+ */
+function laborde_attribution_script() {
+	wp_enqueue_script(
+		'laborde-atribucion',
+		get_theme_file_uri( 'assets/js/atribucion.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'laborde_attribution_script' );
+
+/*
+ * ---------- Thank-you page (/gracias/) ----------
+ */
+
+/**
+ * Whether the current request is the thank-you page.
+ *
+ * @return bool
+ */
+function laborde_is_thanks_page() {
+	return is_page( 'gracias' );
+}
+
+/**
+ * The thank-you page is noindex (it only makes sense after sending a form).
+ *
+ * @param array $robots Robots directives.
+ * @return array
+ */
+function laborde_thanks_noindex( $robots ) {
+	if ( laborde_is_thanks_page() ) {
+		$robots['noindex']  = true;
+		$robots['nofollow'] = false;
+		$robots['follow']   = true;
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'laborde_thanks_noindex' );
+
+/**
+ * ...and stays out of the XML sitemap.
+ *
+ * @param array  $args      Query args.
+ * @param string $post_type Post type.
+ * @return array
+ */
+function laborde_thanks_sitemap( $args, $post_type ) {
+	if ( 'page' === $post_type ) {
+		$page = get_page_by_path( 'gracias' );
+		if ( $page ) {
+			$args['post__not_in']   = $args['post__not_in'] ?? array();
+			$args['post__not_in'][] = $page->ID;
+		}
+	}
+	return $args;
+}
+add_filter( 'wp_sitemaps_posts_query_args', 'laborde_thanks_sitemap', 10, 2 );
+
+/**
+ * Thank-you box illustration (Virgili): the library image tagged laborde_photo =
+ * ilustracion-gracias, looked up when the page is shown, so it appears as soon as it is
+ * uploaded. Until then the image block isn't output and the box shows its text alone.
+ *
+ * @param string $block_content Rendered block.
+ * @param array  $block         Block.
+ * @return string
+ */
+function laborde_thanks_illustration( $block_content, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'lm-gracias__ilustracion' ) ) {
+		return $block_content;
+	}
+	if ( ! empty( $block['attrs']['id'] ) && wp_attachment_is_image( $block['attrs']['id'] ) ) {
+		return $block_content; // Chosen in the editor.
+	}
+	$photo = laborde_photo( 'ilustracion-gracias' );
+	if ( ! $photo['id'] ) {
+		return '';
+	}
+	return '<figure class="wp-block-image size-full lm-gracias__ilustracion">' . wp_get_attachment_image( $photo['id'], 'full', false, array( 'alt' => $photo['alt'] ) ) . '</figure>';
+}
+add_filter( 'render_block_core/image', 'laborde_thanks_illustration', 10, 2 );

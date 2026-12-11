@@ -4245,3 +4245,149 @@ main.lm-page.lm-ficha {
 	border: 0;
 	word-wrap: normal !important;
 }
+
+
+/* ==========================================================================
+   Gracias (Bea's «Página de gracias», one page for every form, noindex)
+
+   Label + H1, "Próximos pasos" as three numbered steps under a hairline (like the ficha
+   cifras), back home + urgent call line, then a stone box: Virgili's illustration (once it
+   exists) and "Mientras tanto" with the link to the casos.
+   ========================================================================== */
+
+.wp-block-group.lm-gracias {
+	padding: 97px var(--lm-gutter) 120px !important; /* bar at 80 */
+	box-sizing: border-box;
+}
+
+.lm-gracias > * {
+	max-width: var(--wp--style--global--content-size, 1340px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.lm-gracias__heading .lm-gracias__title {
+	max-width: 820px;
+	font-size: var(--wp--preset--font-size--h-1);
+	line-height: 1.15;
+}
+
+.lm-gracias > .lm-gracias__subtitle:not(#lm-none) {
+	margin-top: 64px !important;
+	margin-bottom: 0 !important;
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-gracias > .lm-gracias__pasos {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0 40px;
+	margin-top: 24px !important;
+	margin-bottom: 0 !important;
+}
+
+.lm-gracias__pasos > .lm-gracias__paso {
+	margin: 0 !important;
+	padding: 20px 0 0;
+	border-top: 1px solid var(--wp--preset--color--gris-pedra);
+}
+
+.lm-gracias__paso > .lm-gracias__num {
+	margin: 0 0 12px !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-2);
+	line-height: 1;
+	color: var(--wp--preset--color--taronja);
+}
+
+.lm-gracias__paso > .lm-gracias__paso-text {
+	max-width: 360px;
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 300;
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-gracias__paso-text strong {
+	display: block;
+	font-weight: 600;
+}
+
+.lm-gracias > .lm-gracias__actions {
+	gap: 16px 32px;
+	margin-top: 48px !important;
+	margin-bottom: 0 !important;
+}
+
+.lm-gracias__actions > * {
+	margin: 0 !important;
+}
+
+.lm-gracias__actions > .lm-gracias__urgente {
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-gracias__urgente a {
+	font-weight: 600;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	white-space: nowrap;
+}
+
+.lm-gracias__urgente a:hover,
+.lm-gracias__urgente a:focus-visible {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+/* Secondary box: illustration left (when there is one), text right. */
+.lm-gracias > .lm-gracias__box {
+	display: flex;
+	align-items: center;
+	gap: 56px;
+	margin-top: 96px !important;
+	margin-bottom: 0 !important;
+	padding: 56px 64px;
+	border-radius: 16px;
+	box-sizing: border-box;
+}
+
+.lm-gracias__box > * {
+	margin: 0 !important;
+}
+
+.lm-gracias__box > .lm-gracias__ilustracion {
+	flex: 0 0 280px;
+}
+
+.lm-gracias__ilustracion img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.lm-gracias__box-text > .lm-gracias__box-title {
+	margin: 0 0 12px !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-2);
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-gracias__box-text > .lm-gracias__box-par {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-gracias__box-text > .lm-gracias__box-buttons {
+	margin: 28px 0 0 !important;
+}

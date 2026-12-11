@@ -5,8 +5,11 @@
  *    (?motivo=vender|invertir|buscar&sector=retail|oficinas|…, as built by the ficha buttons).
  * 2. On a sent message, sends the GA4 event generate_lead with both selects as parameters
  *    (gtag if the site loads it directly, else the GTM dataLayer).
- * 3. Then opens the thank-you page (?form=contacto) once it exists; until then CF7 shows its
+ * 3. Then opens the thank-you page, /gracias/?form=contacto-<need>&activo=<asset> (one value
+ *    per kind of enquiry, for GA4 and Google Ads conversions); without that page CF7 shows its
  *    own confirmation under the form.
+ * 4. Fills the hidden lead-source fields (landing page, referrer, UTMs, gclid) kept by
+ *    atribucion.js, so they arrive in the email.
  */
 ( function () {
 	'use strict';
@@ -25,6 +28,36 @@
 		logistica: 'Nave logística o industrial',
 		suelo: 'Suelo',
 	};
+
+	// Reverse maps: option text -> short slug for the thank-you URL.
+	var NECESIDAD_SLUG = {
+		'Vender o alquilar un activo': 'vender',
+		'Compartir criterios de inversión': 'invertir',
+		'Buscar un local, una oficina o una nave': 'buscar',
+		'Otra consulta': 'otra',
+	};
+	var ACTIVO_SLUG = {
+		'Local comercial': 'retail',
+		'Oficinas': 'oficinas',
+		'Edificio residencial': 'living',
+		'Hotel': 'hoteles',
+		'Nave logística o industrial': 'logistica',
+		'Suelo': 'suelo',
+		'Otro': 'otro',
+	};
+
+	function fillSource( form ) {
+		var data = typeof window.labordeAtribucion === 'function' ? window.labordeAtribucion() : null;
+		if ( ! data ) {
+			return;
+		}
+		[ 'landing', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid' ].forEach( function ( key ) {
+			var input = form.querySelector( 'input[type="hidden"][name="' + key + '"]' );
+			if ( input && data[ key ] ) {
+				input.value = data[ key ];
+			}
+		} );
+	}
 
 	function preselect( form ) {
 		var params = new URLSearchParams( window.location.search );
@@ -48,14 +81,27 @@
 		return '';
 	}
 
-	document.querySelectorAll( 'form.lm-form' ).forEach( preselect );
+	document.querySelectorAll( 'form.lm-form' ).forEach( function ( form ) {
+		preselect( form );
+		fillSource( form );
+		// CF7 empties the form after a message is sent: fill the source again for the next one.
+		form.addEventListener( 'reset', function () {
+			window.setTimeout( function () {
+				fillSource( form );
+			}, 0 );
+		} );
+	} );
 
 	document.addEventListener( 'wpcf7mailsent', function ( event ) {
 		var inputs = ( event.detail && event.detail.inputs ) || [];
+		var necesidad = value( inputs, 'necesidad' );
+		var activo = value( inputs, 'tipo-activo' );
+		var formId = 'contacto-' + ( NECESIDAD_SLUG[ necesidad ] || 'otra' );
 		var params = {
 			form_name: 'contacto',
-			lead_type: value( inputs, 'necesidad' ),
-			asset_type: value( inputs, 'tipo-activo' ) || 'Sin indicar',
+			form_id: formId,
+			lead_type: necesidad,
+			asset_type: activo || 'Sin indicar',
 			lead_source: value( inputs, 'origen' ) || 'directo',
 		};
 
@@ -68,7 +114,10 @@
 			var gracias = window.labordeContacto && window.labordeContacto.gracias;
 			if ( gracias ) {
 				var url = new URL( gracias, window.location.href );
-				url.searchParams.set( 'form', 'contacto' );
+				url.searchParams.set( 'form', formId );
+				if ( ACTIVO_SLUG[ activo ] ) {
+					url.searchParams.set( 'activo', ACTIVO_SLUG[ activo ] );
+				}
 				window.location.href = url.toString();
 			}
 		}
