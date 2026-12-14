@@ -2629,6 +2629,7 @@ main.lm-page.lm-page-default {
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
+	gap: 0; /* the lead brings its own 40px margin */
 	padding: 0 var(--lm-gutter) 96px;
 	box-sizing: border-box;
 }
