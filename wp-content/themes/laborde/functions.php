@@ -15,6 +15,35 @@ function laborde_setup() {
 }
 add_action( 'after_setup_theme', 'laborde_setup' );
 
+/**
+ * Editor only: team area accordions get their "lm-area--<slug>" class in the editor as well
+ * (the site adds it in PHP, see laborde_area_class()), so the editor shows the same widths.
+ */
+function laborde_editor_assets() {
+	$slugs = array();
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'laborde_area',
+			'hide_empty' => false,
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return;
+	}
+	foreach ( $terms as $term ) {
+		$slugs[ $term->term_id ] = sanitize_html_class( $term->slug );
+	}
+	wp_enqueue_script(
+		'laborde-editor-areas',
+		get_theme_file_uri( 'assets/js/editor-areas.js' ),
+		array( 'wp-hooks', 'wp-compose', 'wp-element', 'wp-data', 'wp-block-editor' ),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
+	wp_add_inline_script( 'laborde-editor-areas', 'window.labordeAreaSlugs = ' . wp_json_encode( (object) $slugs ) . ';', 'before' );
+}
+add_action( 'enqueue_block_editor_assets', 'laborde_editor_assets' );
+
 function laborde_enqueue_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	wp_enqueue_style( 'laborde-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );

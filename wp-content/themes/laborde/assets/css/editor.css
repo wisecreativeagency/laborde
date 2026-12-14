@@ -31,3 +31,66 @@
 	background: transparent;
 	border-color: rgba(255, 255, 255, 0.4);
 }
+
+/* ---------- Same widths as the site in the page editor ---------- */
+
+/*
+ * Pages built from sections (home, Laborde Marcet, Contacto, Gracias): on the site every
+ * section is full width (align full) and sets its own 1340px column. The page editor shows
+ * the post content alone, without the template, and boxes every block into a padded 1340px
+ * column (it ignores "full width" there), so the sections looked narrower than on the site.
+ * Here the sections touch the canvas edges again, exactly as on the site.
+ */
+body.post-type-page .is-root-container.wp-block-post-content:has(> .wp-block[class*=" lm-"]) {
+	padding-right: 0 !important;
+	padding-left: 0 !important;
+}
+
+body.post-type-page .is-root-container.wp-block-post-content > .wp-block[class*=" lm-"] {
+	max-width: none !important;
+	margin-right: 0 !important;
+	margin-left: 0 !important;
+}
+
+/* Team photo (Laborde Marcet page): the editor adds an inline "height: auto" to images. */
+.lm-team > .lm-team__photo img {
+	height: 560px !important;
+}
+
+/*
+ * Caso text (casos de éxito): on the site the text column is 860px, left-aligned in the
+ * 1340px column (theme.css, .lm-ficha__texto). The editor shows the same content directly.
+ */
+body.post-type-caso .is-root-container.wp-block-post-content > p,
+body.post-type-caso .is-root-container.wp-block-post-content > h2,
+body.post-type-caso .is-root-container.wp-block-post-content > h3,
+body.post-type-caso .is-root-container.wp-block-post-content > ul,
+body.post-type-caso .is-root-container.wp-block-post-content > ol {
+	max-width: 860px !important;
+	margin: 0 0 16px !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.6;
+	color: var(--wp--preset--color--eban);
+}
+
+body.post-type-caso .is-root-container.wp-block-post-content > h2,
+body.post-type-caso .is-root-container.wp-block-post-content > h3 {
+	margin: 48px 0 12px !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+body.post-type-caso .is-root-container.wp-block-post-content > :first-child {
+	margin-top: 0 !important;
+}
+
+body.post-type-caso .is-root-container.wp-block-post-content > .lm-galeria {
+	max-width: none !important;
+	margin: 64px 0 0 !important;
+}
+
+body.post-type-caso .is-root-container.wp-block-post-content > .lm-galeria:first-child {
+	margin-top: 0 !important;
+}
