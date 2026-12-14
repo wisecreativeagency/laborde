@@ -31,7 +31,7 @@ $laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/casos
 	<!-- wp:group {"className":"lm-hero__lead","style":{"spacing":{"blockGap":"31px"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 	<div class="wp-block-group lm-hero__lead">
 		<!-- wp:paragraph {"className":"lm-hero__text"} -->
-		<p class="lm-hero__text"><?php echo wp_kses( __( 'Locales prime, edificios y oficinas en Barcelona.<br>Muchas de nuestras operaciones se cierran fuera de mercado, con discreción y con la contraparte adecuada.', 'laborde' ), array( 'br' => array() ) ); ?></p>
+		<p class="lm-hero__text"><?php echo wp_kses( __( 'Asesoramos a propietarios, inversores y empresas en operaciones de alquiler, compraventa e inversión inmobiliaria.<br>Especialistas en locales comerciales, oficinas, edificios y otros activos inmobiliarios.', 'laborde' ), array( 'br' => array() ) ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:buttons {"className":"lm-hero__buttons","style":{"spacing":{"blockGap":{"left":"10px"}}}} -->
@@ -41,7 +41,7 @@ $laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/casos
 			<!-- /wp:button -->
 
 			<!-- wp:button {"className":"lm-btn lm-btn--orange"} -->
-			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/?motivo=vender' ) ); ?>"><?php esc_html_e( 'Hablemos de tu activo', 'laborde' ); ?></a></div>
+			<div class="wp-block-button lm-btn lm-btn--orange"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/?motivo=vender' ) ); ?>"><?php esc_html_e( 'Cuéntanos qué necesitas', 'laborde' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
