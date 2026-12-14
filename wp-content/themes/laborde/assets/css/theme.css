@@ -374,7 +374,7 @@ body {
 }
 
 .lm-hero .lm-hero__lead {
-	width: 514px;
+	width: 745px; /* same measure as the heading */
 }
 
 .lm-hero .lm-hero__eyebrow {
