@@ -217,21 +217,20 @@ body {
 	display: flex;
 	flex: 1 1 auto;
 	flex-wrap: nowrap;
-	justify-content: flex-start;
+	justify-content: flex-end; /* items grouped on the right, next to "Contacto" */
 	align-items: center;
 	min-width: 0;
 	width: auto;
-	max-width: 1080px;
-	margin: 49px 0 0 84px !important; /* nav row top at 93px (as before), starts at x 310 */
+	margin: 49px 0 0 84px !important; /* nav row top at 93px (as before) */
 	gap: 0;
 }
 
 .lm-header__nav > .lm-nav {
 	display: flex;
-	flex: 1 1 auto;
+	flex: 0 1 auto;
 	align-items: center;
 	min-width: 0;
-	margin: 0 52px 0 0 !important; /* gap before "Contacto" */
+	margin: 0 40px 0 0 !important; /* gap before "Contacto", same as between items */
 	font-size: var(--wp--preset--font-size--regular);
 	line-height: 1.5;
 }
@@ -241,10 +240,10 @@ body {
 	display: flex;
 	flex: 1 1 auto;
 	flex-wrap: nowrap;
-	justify-content: space-between;
+	justify-content: flex-end;
 	align-items: center;
-	gap: 12px;
-	width: 100%;
+	gap: 40px;
+	width: auto;
 	margin: 0;
 	padding: 0;
 }
@@ -293,7 +292,7 @@ body {
 	}
 
 	.lm-header .lm-nav .wp-block-navigation__container {
-		gap: 8px;
+		gap: 24px;
 	}
 
 	.lm-nav .lm-has-menu > .wp-block-navigation-item__content::after {
