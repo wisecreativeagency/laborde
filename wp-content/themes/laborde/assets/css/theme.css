@@ -2659,7 +2659,7 @@ main.lm-page.lm-page-default {
 
 .wp-block-group.lm-subnav {
 	position: sticky;
-	top: calc(140px + var(--wp-admin--admin-bar--height, 0px));
+	top: calc(var(--lm-header-height, 140px) + var(--wp-admin--admin-bar--height, 0px)); /* flush under the header at every width (140 / 96 / 72) */
 	z-index: 90; /* under the header (100) and its megamenu */
 	margin: 0 !important;
 	padding: 0 var(--lm-gutter);

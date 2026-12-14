@@ -1082,6 +1082,19 @@
 
 /* «Laborde Marcet» page: team grids and anchor offsets below the desktop header. */
 @media (max-width: 1199.98px) {
+	/* Page hero: the text stays in the flow, so a long title and lead make the photo taller
+	   instead of spilling up under the header. */
+	.wp-block-cover.lm-hero--page {
+		align-items: flex-end;
+	}
+
+	.wp-block-cover.lm-hero--page > .wp-block-cover__inner-container {
+		position: relative;
+		inset: auto;
+		width: 100%;
+		padding-top: 48px;
+	}
+
 	.lm-page__content > [id] {
 		scroll-margin-top: calc(var(--lm-header-height) + 56px + var(--wp-admin--admin-bar--height, 0px));
 	}
