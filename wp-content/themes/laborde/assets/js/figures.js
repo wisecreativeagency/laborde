@@ -57,7 +57,7 @@
 				run( entry.target, entry.target.lmFigure );
 			}
 		} );
-	}, { threshold: 0.6 } );
+	}, { rootMargin: '0px 0px -20% 0px', threshold: 0.6 } );
 
 	els.forEach( function ( el ) {
 		var p = parse( el.textContent.trim() );

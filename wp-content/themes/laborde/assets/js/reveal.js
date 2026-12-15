@@ -95,7 +95,12 @@
 			}
 			reveal( entry.target );
 		} );
-	}, { threshold: 0.15 } );
+	}, {
+		// Start once the item is about a fifth of the way up the screen, not as soon as it
+		// peeks in at the bottom edge, so the visitor actually sees it play.
+		rootMargin: '0px 0px -20% 0px',
+		threshold: 0
+	} );
 
 	els.forEach( function ( el ) {
 		// Already scrolled past (reload halfway down): show it without animating.
