@@ -1,5 +1,5 @@
 /**
- * Key figures: count up when the strip scrolls into view.
+ * Key figures: show 0 until the strip scrolls into view, then roll up to the real value.
  * The final value is in the HTML, so nothing breaks without JS;
  * skipped entirely for prefers-reduced-motion.
  */
@@ -27,10 +27,12 @@
 	}
 
 	function run( el, p ) {
-		var duration = 1400;
+		var duration = 1600;
 		var start = null;
-		// Lock the width so the centred layout doesn't jiggle while digits change.
+		// Lock the final width so the centred layout doesn't jiggle while digits change.
+		el.textContent = p.final;
 		el.style.minWidth = el.getBoundingClientRect().width + 'px';
+		el.textContent = p.pre + '0' + p.suf;
 		function step( t ) {
 			if ( start === null ) {
 				start = t;
@@ -51,14 +53,23 @@
 				return;
 			}
 			observer.unobserve( entry.target );
-			var p = parse( entry.target.textContent.trim() );
-			if ( p ) {
-				run( entry.target, p );
+			if ( entry.target.lmFigure ) {
+				run( entry.target, entry.target.lmFigure );
 			}
 		} );
 	}, { threshold: 0.6 } );
 
 	els.forEach( function ( el ) {
+		var p = parse( el.textContent.trim() );
+		if ( ! p ) {
+			return;
+		}
+		el.lmFigure = p;
+		// Already scrolled past (reload halfway down): leave the real value.
+		if ( el.getBoundingClientRect().bottom < 0 ) {
+			return;
+		}
+		el.textContent = p.pre + '0' + p.suf;
 		observer.observe( el );
 	} );
 } )();

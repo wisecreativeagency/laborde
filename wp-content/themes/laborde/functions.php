@@ -60,11 +60,27 @@ function laborde_enqueue_assets() {
 	wp_register_script( 'laborde-subnav', get_theme_file_uri( 'assets/js/subnav.js' ), array(), $version, $args );
 	wp_register_script( 'laborde-galeria', get_theme_file_uri( 'assets/js/galeria.js' ), array(), $version, $args );
 
+	// Scroll animations: tiny, on every page; the animated block types are listed in reveal.js.
+	wp_enqueue_style( 'laborde-animations', get_theme_file_uri( 'assets/css/animations.css' ), array( 'laborde-theme' ), $version );
+	wp_enqueue_script( 'laborde-reveal', get_theme_file_uri( 'assets/js/reveal.js' ), array(), $version, $args );
+
 	// The header (with the megamenu) is on every page.
 	wp_enqueue_script( 'laborde-megamenu', get_theme_file_uri( 'assets/js/megamenu.js' ), array(), $version, $args );
 	wp_enqueue_script( 'laborde-mobile-menu', get_theme_file_uri( 'assets/js/mobile-menu.js' ), array(), $version, $args );
 }
 add_action( 'wp_enqueue_scripts', 'laborde_enqueue_assets' );
+
+/**
+ * Scroll animations: mark <html> before first paint so animated items start hidden
+ * (no flash). Skipped for prefers-reduced-motion. If reveal.js never runs (blocked,
+ * error), the class is removed after load so nothing stays hidden.
+ */
+function laborde_reveal_head() {
+	?>
+<script>(function(d){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches){return;}var r=d.documentElement;r.classList.add('lm-anim');addEventListener('load',function(){setTimeout(function(){if(!r.classList.contains('lm-anim-ready')){r.classList.remove('lm-anim');}},1500);});})(document);</script>
+	<?php
+}
+add_action( 'wp_head', 'laborde_reveal_head', 1 );
 
 /**
  * Load a section's script only where that section is on the page (any page, not just the

@@ -1,0 +1,142 @@
+/**
+ * Scroll animations (see assets/js/reveal.js, which lists the same items).
+ *
+ * Everything is scoped to html.lm-anim, which is only set when JS runs and the visitor
+ * doesn't prefer reduced motion. Items wait hidden until reveal.js adds .is-in, then play
+ * a CSS animation once. Animations (not transitions) and the individual `translate` /
+ * `scale` properties are used so existing hover transitions and transforms keep working.
+ */
+
+:root {
+	--lm-anim-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--lm-anim-duration: 0.7s;
+	--lm-anim-rise: 24px;
+}
+
+/* Hidden until revealed. */
+.lm-anim :is(
+	.lm-hero > .wp-block-cover__image-background,
+	.lm-hero .lm-hero__eyebrow,
+	.lm-hero .lm-hero__title,
+	.lm-hero .lm-hero__text,
+	.lm-hero .lm-hero__buttons,
+	.lm-casos .lm-section-head,
+	.lm-casos__list > li,
+	.lm-casos__all,
+	.lm-sectores .lm-section-head,
+	.lm-sectores .lm-sector,
+	.lm-offmarket .lm-tag,
+	.lm-offmarket__content,
+	.lm-ayudamos .lm-section-head,
+	.lm-ayudamos__rule,
+	.lm-ayudamos__columns > .wp-block-column,
+	.lm-insights .lm-section-head,
+	.lm-insights__featured,
+	.lm-insights__list > li,
+	.lm-equipo .lm-section-head,
+	.lm-equipo__photo,
+	.lm-equipo__intro,
+	.lm-equipo__rule,
+	.lm-equipo__info,
+	.lm-hablemos__rule,
+	.lm-hablemos__title,
+	.lm-hablemos__text,
+	.lm-hablemos__buttons,
+	.lm-acceso
+):not(.is-in) {
+	opacity: 0;
+}
+
+/* Default: fade in with a short rise. */
+.lm-anim .is-in:not(.is-instant) {
+	animation: lm-rise var(--lm-anim-duration) var(--lm-anim-ease) var(--lm-delay, 0ms) both;
+}
+
+/* Slide in from the left. */
+.lm-anim :is(.lm-offmarket .lm-tag, .lm-offmarket__content).is-in:not(.is-instant) {
+	animation-name: lm-from-left;
+	animation-duration: 0.9s;
+}
+
+/* Fade only (photos). */
+.lm-anim .lm-equipo__photo.is-in:not(.is-instant) {
+	animation-name: lm-fade;
+	animation-duration: 1s;
+}
+
+/* Rules draw from left to right. */
+.lm-anim :is(.lm-ayudamos__rule, .lm-equipo__rule, .lm-hablemos__rule).is-in:not(.is-instant) {
+	animation-name: lm-draw;
+	animation-duration: 0.9s;
+	transform-origin: left center;
+}
+
+.lm-anim .lm-hablemos__rule.is-in:not(.is-instant) {
+	transform-origin: center;
+}
+
+/* Hero photo: fades in and settles with a slow zoom out. */
+.lm-anim .lm-hero {
+	overflow: clip;
+}
+
+.lm-anim .lm-hero > .wp-block-cover__image-background.is-in:not(.is-instant) {
+	animation: lm-settle 1.8s var(--lm-anim-ease) both;
+}
+
+@keyframes lm-rise {
+	from {
+		opacity: 0;
+		translate: 0 var(--lm-anim-rise);
+	}
+	to {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+@keyframes lm-from-left {
+	from {
+		opacity: 0;
+		translate: -48px 0;
+	}
+	to {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+@keyframes lm-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes lm-draw {
+	from {
+		scale: 0 1;
+	}
+	to {
+		scale: 1 1;
+	}
+}
+
+@keyframes lm-settle {
+	from {
+		opacity: 0;
+		scale: 1.06;
+	}
+	to {
+		opacity: 1;
+		scale: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lm-anim .is-in {
+		animation: none !important;
+	}
+}
