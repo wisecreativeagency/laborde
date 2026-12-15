@@ -57,7 +57,9 @@
 				run( entry.target, entry.target.lmFigure );
 			}
 		} );
-	}, { rootMargin: '0px 0px -20% 0px', threshold: 0.6 } );
+	// No visibility threshold: on phones a wide number can be partly cut off at the side and
+	// would never reach it, staying at 0.
+	}, { rootMargin: '0px 0px -25% 0px', threshold: 0 } );
 
 	els.forEach( function ( el ) {
 		var p = parse( el.textContent.trim() );
