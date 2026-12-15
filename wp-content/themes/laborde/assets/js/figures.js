@@ -53,13 +53,16 @@
 				return;
 			}
 			observer.unobserve( entry.target );
-			if ( entry.target.lmFigure ) {
-				run( entry.target, entry.target.lmFigure );
+			var el = entry.target;
+			if ( el.lmFigure ) {
+				window.setTimeout( function () {
+					run( el, el.lmFigure );
+				}, 400 );
 			}
 		} );
-	// No visibility threshold: on phones a wide number can be partly cut off at the side and
-	// would never reach it, staying at 0.
-	}, { rootMargin: '0px 0px -25% 0px', threshold: 0 } );
+	// Starts as soon as any part is on screen (no threshold: on phones a wide number can be
+	// partly cut off at the side and would stay at 0), after the same pause as reveal.js.
+	}, { threshold: 0 } );
 
 	els.forEach( function ( el ) {
 		var p = parse( el.textContent.trim() );

@@ -56,6 +56,7 @@
 		'.lm-acceso'
 	];
 
+	var PAUSE = 400; // ms between an item entering the screen and its animation starting
 	var STEP = 100; // ms between items that enter together
 	var MAX_STEPS = 6;
 
@@ -76,7 +77,8 @@
 				return;
 			}
 			observer.unobserve( el );
-			el.style.setProperty( '--lm-delay', Math.min( i, MAX_STEPS ) * STEP + 'ms' );
+			var pause = el.closest( '.lm-hero' ) ? 0 : PAUSE;
+			el.style.setProperty( '--lm-delay', pause + Math.min( i, MAX_STEPS ) * STEP + 'ms' );
 			el.classList.add( 'is-in' );
 			i++;
 		}
@@ -97,12 +99,9 @@
 		} );
 	}
 
-	// Start once the item is about a fifth of the way up the screen, not as soon as it
-	// peeks in at the bottom edge, so the visitor actually sees it play.
-	var onScroll = new IntersectionObserver( onEnter, { rootMargin: '0px 0px -20% 0px', threshold: 0 } );
-	// The hero plays on load: its buttons can sit in that bottom fifth of the first screen
-	// and must not wait for a scroll.
-	var onLoad = new IntersectionObserver( onEnter, { threshold: 0.15 } );
+	// Items start as soon as any part of them is on screen, after a short pause so the
+	// visitor has time to see them play. The hero plays on load, without the pause.
+	var observer = new IntersectionObserver( onEnter, { threshold: 0 } );
 
 	els.forEach( function ( el ) {
 		// Already scrolled past (reload halfway down): show it without animating.
@@ -110,6 +109,6 @@
 			el.classList.add( 'is-in', 'is-instant' );
 			return;
 		}
-		( el.closest( '.lm-hero' ) ? onLoad : onScroll ).observe( el );
+		observer.observe( el );
 	} );
 } )();
