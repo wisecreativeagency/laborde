@@ -68,7 +68,7 @@
 	// whole track plays together as soon as its first card shows.
 	var GROUPS = '.lm-casos__track';
 
-	var observer = new IntersectionObserver( function ( entries ) {
+	function onEnter( entries, observer ) {
 		// Items entering in the same frame play one after another, in page order.
 		var i = 0;
 		function reveal( el ) {
@@ -95,12 +95,14 @@
 			}
 			reveal( entry.target );
 		} );
-	}, {
-		// Start once the item is about a fifth of the way up the screen, not as soon as it
-		// peeks in at the bottom edge, so the visitor actually sees it play.
-		rootMargin: '0px 0px -20% 0px',
-		threshold: 0
-	} );
+	}
+
+	// Start once the item is about a fifth of the way up the screen, not as soon as it
+	// peeks in at the bottom edge, so the visitor actually sees it play.
+	var onScroll = new IntersectionObserver( onEnter, { rootMargin: '0px 0px -20% 0px', threshold: 0 } );
+	// The hero plays on load: its buttons can sit in that bottom fifth of the first screen
+	// and must not wait for a scroll.
+	var onLoad = new IntersectionObserver( onEnter, { threshold: 0.15 } );
 
 	els.forEach( function ( el ) {
 		// Already scrolled past (reload halfway down): show it without animating.
@@ -108,6 +110,6 @@
 			el.classList.add( 'is-in', 'is-instant' );
 			return;
 		}
-		observer.observe( el );
+		( el.closest( '.lm-hero' ) ? onLoad : onScroll ).observe( el );
 	} );
 } )();
