@@ -199,6 +199,11 @@ add_filter( 'render_block', 'laborde_drop_empty_heading_parts', 10, 2 );
 require_once __DIR__ . '/inc/menus.php';
 
 /**
+ * Language switcher (WPML) in the header top bar.
+ */
+require_once __DIR__ . '/inc/idiomas.php';
+
+/**
  * Ficha de caso de éxito: optional blocks, breadcrumb and the gallery carousel.
  */
 require_once __DIR__ . '/inc/caso.php';

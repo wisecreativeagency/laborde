@@ -37,9 +37,7 @@
 		<p class="lm-topbar__mail"><a href="mailto:info@labordemarcet.com">info@labordemarcet.com</a></p>
 		<!-- /wp:paragraph -->
 
-		<!-- wp:paragraph {"className":"lm-topbar__lang"} -->
-		<p class="lm-topbar__lang"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="is-current" aria-current="true">ES</a> | <span class="lm-lang-soon" title="<?php esc_attr_e( 'Próximamente', 'laborde' ); ?>">EN</span></p>
-		<!-- /wp:paragraph -->
+		<!-- wp:laborde/idiomas /-->
 	</div>
 	<!-- /wp:group -->
 
