@@ -3,7 +3,7 @@
  * Title: Laborde Marcet · Equipo
  * Slug: laborde/about-equipo
  * Categories: laborde
- * Description: Team intro and group photo, then one list per area (post type "persona", taxonomy "laborde_area"): Dirección open, the other areas as accordions; "Trabaja con nosotros" at the end (#equipo).
+ * Description: Team intro and group photo, then the management (post type "persona", área Dirección), without "Responsable" labels; "Trabaja con nosotros" at the end (#equipo).
  * Viewport Width: 1440
  *
  * Each area is a Query Loop filtered by its área, so people are added, ordered and edited in
@@ -14,6 +14,9 @@
 
 $laborde_eq_photo = laborde_photo( 'equipo' );
 $laborde_eq_areas = function_exists( 'laborde_core_areas' ) ? laborde_core_areas() : array();
+// Only the management is shown one by one (client, 14/12, for confidentiality): the first area,
+// Dirección. The other areas stay in wp-admin, so they can come back by removing this line.
+$laborde_eq_areas = array_slice( $laborde_eq_areas, 0, 1 );
 ?>
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · Equipo","patternName":"laborde/about-equipo"},"anchor":"equipo","align":"full","className":"lm-team","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
 <div id="equipo" class="wp-block-group alignfull lm-team has-blanc-trencat-background-color has-background">
@@ -73,10 +76,6 @@ $laborde_eq_areas = function_exists( 'laborde_core_areas' ) ? laborde_core_areas
 
 						<!-- wp:paragraph {"className":"lm-persona__cargo","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"laborde_cargo"}}}}} -->
 						<p class="lm-persona__cargo"></p>
-						<!-- /wp:paragraph -->
-
-						<!-- wp:paragraph {"className":"lm-persona__badge","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"laborde_responsable"}}}}} -->
-						<p class="lm-persona__badge"></p>
 						<!-- /wp:paragraph -->
 
 						<!-- wp:paragraph {"className":"lm-persona__idiomas","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"laborde_idiomas"}}}}} -->
