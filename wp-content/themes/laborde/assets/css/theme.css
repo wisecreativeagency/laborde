@@ -3244,16 +3244,20 @@ main.lm-page.lm-page-default {
 
 .lm-hitos > .lm-hitos__list {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
+	/* One column per milestone, however many there are. */
+	grid-template-columns: none;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
 	gap: 0 32px;
 	margin: 0 !important;
+	/* One continuous line through all the dots. */
+	border-top: 1px solid rgba(246, 244, 241, 0.25);
 }
 
 .lm-hitos__list > .lm-hito {
 	position: relative;
 	margin: 0 !important;
 	padding-top: 28px;
-	border-top: 1px solid rgba(246, 244, 241, 0.25);
 }
 
 /* Orange dot on the line. */

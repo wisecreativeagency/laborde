@@ -13,10 +13,9 @@
 
 $laborde_hitos = array(
 	array( '2009', __( 'Miquel Laborde y Gerard Marcet fundan Laborde Marcet.', 'laborde' ) ),
-	array( '2024', __( 'Carlos Bajo se incorpora como Managing Director y refuerza el área de Capital Markets.', 'laborde' ) ),
-	array( '2024', __( 'A finales de año nos trasladamos a la Casa del Alcalde, en Plaza Cataluña.', 'laborde' ) ),
+	array( '2024', __( 'A mediados de año nos trasladamos a la Casa del Alcalde, en Plaza Cataluña. Se incorporan Clara Matías como Directora de Retail High Street y Carlos Bajo como Managing Director.', 'laborde' ) ),
 	array( '2025', __( 'Récord de actividad: más de 100 operaciones y 192 M€ de volumen de inversión.', 'laborde' ) ),
-	array( '2026', __( 'Informe de mercado con Grupo ST.', 'laborde' ) ),
+	array( '2026', __( 'Alianza estratégica con Grupo ST y nuevo servicio de Expansión (Tenant Representation).', 'laborde' ) ),
 );
 ?>
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · Historia","patternName":"laborde/about-historia"},"anchor":"historia","align":"full","className":"lm-historia","backgroundColor":"blanc","layout":{"type":"default"}} -->
@@ -52,7 +51,7 @@ $laborde_hitos = array(
 		<p class="lm-hitos__label"><?php esc_html_e( 'Hitos', 'laborde' ); ?></p>
 		<!-- /wp:paragraph -->
 
-		<!-- wp:group {"className":"lm-hitos__list","layout":{"type":"grid","columnCount":5}} -->
+		<!-- wp:group {"className":"lm-hitos__list","layout":{"type":"grid","columnCount":<?php echo count( $laborde_hitos ); ?>}} -->
 		<div class="wp-block-group lm-hitos__list">
 		<?php foreach ( $laborde_hitos as $laborde_hito ) : ?>
 
