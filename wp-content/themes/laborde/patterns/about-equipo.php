@@ -30,7 +30,7 @@ $laborde_eq_areas = array_slice( $laborde_eq_areas, 0, 1 );
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"lm-team__langs"} -->
-		<p class="lm-team__langs"><span class="lm-team__langs-label"><?php esc_html_e( 'Idiomas del equipo', 'laborde' ); ?></span><br>Español, Català, English, Français, Русский</p>
+		<p class="lm-team__langs"><span class="lm-team__langs-label"><?php esc_html_e( 'Idiomas del equipo', 'laborde' ); ?></span><br>Español, Català, English, Français, Русский, Deutsch, Italiano, العربية, 中文</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

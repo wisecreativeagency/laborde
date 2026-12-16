@@ -27,7 +27,7 @@ $laborde_enfoque = array(
 	array(
 		'label' => __( 'Inversores internacionales', 'laborde' ),
 		'title' => __( 'Tu punto de contacto único en Barcelona', 'laborde' ),
-		'text'  => __( 'Acompañamos a inversores internacionales en sus operaciones inmobiliarias en Barcelona. Identificamos y analizamos oportunidades de inversión, coordinamos los aspectos legales, fiscales y notariales con profesionales especializados y gestionamos la operación hasta su cierre. Ofrecemos atención en castellano, catalán, inglés, francés y ruso.', 'laborde' ),
+		'text'  => __( 'Acompañamos a inversores internacionales en sus operaciones inmobiliarias en Barcelona. Identificamos y analizamos oportunidades de inversión, coordinamos los aspectos legales, fiscales y notariales con profesionales especializados y gestionamos la operación hasta su cierre. Ofrecemos atención en castellano, catalán, inglés, francés, ruso, alemán, italiano, árabe y chino.', 'laborde' ),
 		'cta'   => __( 'Hablar con el equipo', 'laborde' ),
 		'url'   => home_url( '/contacto/' ),
 	),

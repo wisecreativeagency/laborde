@@ -92,7 +92,7 @@ $laborde_eq_cover = array(
 				<!-- /wp:paragraph -->
 
 				<!-- wp:paragraph {"className":"lm-equipo__langs-list"} -->
-				<p class="lm-equipo__langs-list">Español, Català, English, Français, Русский</p>
+				<p class="lm-equipo__langs-list">Español, Català, English, Français, Русский, Deutsch, Italiano, العربية, 中文</p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

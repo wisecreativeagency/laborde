@@ -17,7 +17,7 @@ $laborde_cifras = array(
 	array( '+500', __( 'activos bajo gestión', 'laborde' ) ),
 	array( '+25', __( 'profesionales en el equipo', 'laborde' ) ),
 	array( '17', __( 'años en Barcelona', 'laborde' ) ),
-	array( '5', __( 'idiomas de trabajo', 'laborde' ) ),
+	array( '9', __( 'idiomas de trabajo', 'laborde' ) ),
 );
 ?>
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · Cifras","patternName":"laborde/about-cifras"},"anchor":"cifras","align":"full","className":"lm-figures lm-figures--grid","backgroundColor":"blanc","layout":{"type":"default"}} -->

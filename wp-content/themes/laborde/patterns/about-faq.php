@@ -14,7 +14,7 @@ $laborde_faq = array(
 	array( __( '¿Dónde están sus oficinas?', 'laborde' ), __( 'En la Casa del Alcalde, Plaza Cataluña, 8, Principal, 08007 Barcelona.', 'laborde' ) ),
 	array( __( '¿En qué tipo de operaciones trabajan?', 'laborde' ), __( 'Alquiler, traspaso y compraventa de locales comerciales, y compraventa de edificios, oficinas, hoteles, naves logísticas y suelo.', 'laborde' ) ),
 	array( __( '¿Con quién trabajan?', 'laborde' ), __( 'Con propietarios, family offices, fondos e inversores privados, y con marcas nacionales e internacionales.', 'laborde' ) ),
-	array( __( '¿Atienden a inversores extranjeros?', 'laborde' ), __( 'Sí. El equipo trabaja en castellano, catalán, inglés, francés y ruso, y acompaña todo el proceso de inversión en España.', 'laborde' ) ),
+	array( __( '¿Atienden a inversores extranjeros?', 'laborde' ), __( 'Sí. El equipo trabaja en castellano, catalán, inglés, francés, ruso, alemán, italiano, árabe y chino, y acompaña todo el proceso de inversión en España.', 'laborde' ) ),
 	array( __( '¿Publican todos sus activos?', 'laborde' ), __( 'No. Una parte de las operaciones que gestionamos se trabaja fuera de mercado. Si buscas algo concreto, cuéntanoslo y te llama un consultor.', 'laborde' ) ),
 );
 ?>
