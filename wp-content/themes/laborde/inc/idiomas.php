@@ -59,7 +59,8 @@ function laborde_render_idiomas_block() {
 	$links = array();
 	foreach ( laborde_idiomas() as $language ) {
 		$code  = strtolower( $language['code'] );
-		$label = strtoupper( $code );
+		// WPML codes can carry a region (en-us): show the language only.
+		$label = strtoupper( strtok( $code, '-' ) );
 		if ( $language['active'] ) {
 			$links[] = sprintf(
 				'<a href="%1$s" class="is-current" aria-current="true" lang="%2$s">%3$s</a>',
