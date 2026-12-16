@@ -4,7 +4,36 @@
  */
 ( function () {
 	var nav = document.querySelector( '.lm-subnav' );
-	if ( ! nav || ! ( 'IntersectionObserver' in window ) ) {
+	if ( ! nav ) {
+		return;
+	}
+
+	// Smooth scroll to the section on click (instant for people who ask for reduced motion).
+	// scrollIntoView keeps the CSS scroll-margin-top, so the section lands under the header and bar.
+	nav.addEventListener( 'click', function ( e ) {
+		var a = e.target.closest ? e.target.closest( 'a[href^="#"]' ) : null;
+		if ( ! a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) {
+			return;
+		}
+		var id = decodeURIComponent( a.getAttribute( 'href' ).slice( 1 ) );
+		var target = id && document.getElementById( id );
+		if ( ! target ) {
+			return;
+		}
+		e.preventDefault();
+		var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		target.scrollIntoView( { behavior: reduce ? 'auto' : 'smooth', block: 'start' } );
+		if ( window.history && history.pushState ) {
+			history.pushState( null, '', '#' + id );
+		}
+		// Move keyboard focus to the section without a second jump.
+		if ( ! target.hasAttribute( 'tabindex' ) ) {
+			target.setAttribute( 'tabindex', '-1' );
+		}
+		target.focus( { preventScroll: true } );
+	} );
+
+	if ( ! ( 'IntersectionObserver' in window ) ) {
 		return;
 	}
 	var links = Array.prototype.slice.call( nav.querySelectorAll( 'a[href^="#"]' ) );
