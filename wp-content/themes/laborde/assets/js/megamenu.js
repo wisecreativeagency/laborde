@@ -1,6 +1,7 @@
 /**
  * Desktop megamenu: header items with class "lm-mega-for-<key>" open the panel #lm-mega-<key>.
- * Hover (with a short close delay), click/tap toggle, keyboard (Enter/Space, focus, Escape),
+ * Hover (with a short close delay), click/tap toggle (an item with its own page opens it on
+ * mouse click or a second tap), keyboard (Enter/Space, focus, Escape),
  * one panel at a time, a page overlay under the header, and image crossfade on row hover.
  * No library.
  */
@@ -16,9 +17,11 @@
 	var closeTimer = null;
 	var openedAt = 0;
 	var pointerFocus = false;
+	var lastPointer = '';
 
 	// Focus caused by a mouse/touch press must not open the panel (the click decides).
-	document.addEventListener( 'pointerdown', function () {
+	document.addEventListener( 'pointerdown', function ( e ) {
+		lastPointer = e.pointerType;
 		pointerFocus = true;
 		window.setTimeout( function () {
 			pointerFocus = false;
@@ -41,7 +44,9 @@
 		link.setAttribute( 'aria-controls', panel.id );
 		link.setAttribute( 'aria-haspopup', 'true' );
 		panel.setAttribute( 'aria-hidden', 'true' );
-		var item = { li: li, link: link, panel: panel };
+		// An item with its own page (Laborde Marcet -> /laborde-marcet/) stays a link.
+		var href = link.getAttribute( 'href' ) || '';
+		var item = { li: li, link: link, panel: panel, hasPage: '' !== href && '#' !== href.charAt( 0 ) };
 		items.push( item );
 		setupImages( panel );
 
@@ -62,6 +67,10 @@
 		} );
 
 		link.addEventListener( 'click', function ( e ) {
+			if ( item.hasPage && 0 !== e.detail && ( 'mouse' === lastPointer || ( openItem === item && Date.now() - openedAt > 400 ) ) ) {
+				// Mouse click (hover already shows the panel), or a second tap: go to the page.
+				return;
+			}
 			e.preventDefault();
 			if ( openItem === item ) {
 				if ( 0 === e.detail ) {
