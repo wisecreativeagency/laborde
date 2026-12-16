@@ -11,7 +11,7 @@
  * @package laborde
  */
 
-$laborde_maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Plaça de Catalunya 8, 08007 Barcelona' );
+$laborde_maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Laborde Marcet, Plaça de Catalunya 8, Barcelona' );
 ?>
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · La Casa del Alcalde","patternName":"laborde/about-oficina"},"anchor":"oficina","align":"full","className":"lm-oficina","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
 <div id="oficina" class="wp-block-group alignfull lm-oficina has-gris-clar-background-color has-background">

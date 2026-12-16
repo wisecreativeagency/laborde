@@ -15,7 +15,7 @@
  * @package laborde
  */
 
-$laborde_ct_maps  = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Plaça de Catalunya 8, 08007 Barcelona' );
+$laborde_ct_maps  = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Laborde Marcet, Plaça de Catalunya 8, Barcelona' );
 $laborde_ct_team  = home_url( '/laborde-marcet/#equipo' );
 $laborde_ct_form  = function_exists( 'laborde_contact_form_block' ) ? laborde_contact_form_block() : '';
 $laborde_ct_datos = array(
