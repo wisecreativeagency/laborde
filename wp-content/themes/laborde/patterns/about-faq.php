@@ -28,7 +28,7 @@ $laborde_faq = array(
 		<!-- wp:group {"className":"lm-faq__aside","layout":{"type":"flex","orientation":"vertical"}} -->
 		<div class="wp-block-group lm-faq__aside">
 			<!-- wp:paragraph {"className":"lm-faq__aside-text"} -->
-			<p class="lm-faq__aside-text"><?php esc_html_e( '¿No encuentras lo que buscas? Cuéntanos tu caso y te responde la persona que lleva tu sector.', 'laborde' ); ?></p>
+			<p class="lm-faq__aside-text"><?php esc_html_e( '¿No encuentras lo que buscas? Cuéntanos qué necesitas y te pondremos en contacto con el especialista adecuado.', 'laborde' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->

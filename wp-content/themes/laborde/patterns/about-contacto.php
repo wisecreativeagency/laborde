@@ -14,7 +14,7 @@
 $laborde_accesos = array(
 	array( __( 'Vender o alquilar un activo', 'laborde' ), __( 'Estudiamos contigo cómo plantear la operación, de forma confidencial.', 'laborde' ), 'vender' ),
 	array( __( 'Compartir criterios de inversión', 'laborde' ), __( 'Te avisamos de oportunidades, también fuera de mercado.', 'laborde' ), 'invertir' ),
-	array( __( 'Buscar un local u oficina', 'laborde' ), __( 'Te ponemos en contacto con el equipo del sector.', 'laborde' ), 'buscar' ),
+	array( __( 'Buscar local u oficina', 'laborde' ), __( 'Te ayudamos a encontrar el espacio que necesitas.', 'laborde' ), 'buscar' ),
 );
 ?>
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · Contacto","patternName":"laborde/about-contacto"},"anchor":"contacto","align":"full","className":"lm-hablemos lm-hablemos--accesos","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
