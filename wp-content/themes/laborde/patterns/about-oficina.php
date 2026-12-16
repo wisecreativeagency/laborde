@@ -23,7 +23,7 @@ $laborde_maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencod
 		<!-- wp:group {"className":"lm-oficina__text","layout":{"type":"default"}} -->
 		<div class="wp-block-group lm-oficina__text">
 			<!-- wp:paragraph {"className":"lm-oficina__lead"} -->
-			<p class="lm-oficina__lead"><?php esc_html_e( 'Desde finales de 2024 trabajamos en la planta principal de la Casa Bosch i Alsina, en la esquina de Plaza Cataluña con Ronda Universidad.', 'laborde' ); ?></p>
+			<p class="lm-oficina__lead"><?php esc_html_e( 'Desde 2024 trabajamos en la planta principal de la Casa Bosch i Alsina, en la esquina de Plaza Cataluña con Ronda Universidad.', 'laborde' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
