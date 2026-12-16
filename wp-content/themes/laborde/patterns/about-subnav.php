@@ -10,11 +10,13 @@
  */
 
 $laborde_sn = array(
+	'nosotros'  => __( 'Nosotros', 'laborde' ), // the page hero: takes the reader back to the top.
 	'cifras'    => __( 'Cifras', 'laborde' ),
 	'enfoque'   => __( 'Cómo trabajamos', 'laborde' ),
 	'equipo'    => __( 'Equipo', 'laborde' ),
 	'historia'  => __( 'Historia', 'laborde' ),
 	'oficina'   => __( 'La Casa del Alcalde', 'laborde' ),
+	'prensa'    => __( 'Sala de prensa', 'laborde' ),
 	'preguntas' => __( 'Preguntas frecuentes', 'laborde' ),
 	'contacto'  => __( 'Contacto', 'laborde' ),
 );

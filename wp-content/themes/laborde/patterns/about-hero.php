@@ -33,13 +33,14 @@ $laborde_ah_cover = array(
 	'sizeSlug'           => 'full',
 	'align'              => 'full',
 	'className'          => 'lm-hero lm-hero--page',
+	'anchor'             => 'nosotros', // target of the first link in the section bar.
 	'layout'             => array( 'type' => 'default' ),
 );
 $laborde_casos_url = get_post_type_archive_link( 'caso' );
 $laborde_casos_url = $laborde_casos_url ? $laborde_casos_url : home_url( '/casos-de-exito/' );
 ?>
 <!-- wp:cover <?php echo wp_json_encode( $laborde_ah_cover, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?> -->
-<div class="wp-block-cover alignfull lm-hero lm-hero--page" style="min-height:760px"><img class="wp-block-cover__image-background wp-image-<?php echo (int) $laborde_ah_img['id']; ?> size-full" alt="<?php echo esc_attr( $laborde_ah_img['alt'] ); ?>" src="<?php echo esc_url( $laborde_ah_img['url'] ); ?>" style="object-position:50% 35%" data-object-fit="cover" data-object-position="50% 35%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-30 has-background-dim" style="background-color:#000000"></span><div class="wp-block-cover__inner-container">
+<div id="nosotros" class="wp-block-cover alignfull lm-hero lm-hero--page" style="min-height:760px"><img class="wp-block-cover__image-background wp-image-<?php echo (int) $laborde_ah_img['id']; ?> size-full" alt="<?php echo esc_attr( $laborde_ah_img['alt'] ); ?>" src="<?php echo esc_url( $laborde_ah_img['url'] ); ?>" style="object-position:50% 35%" data-object-fit="cover" data-object-position="50% 35%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-30 has-background-dim" style="background-color:#000000"></span><div class="wp-block-cover__inner-container">
 
 	<!-- wp:group {"className":"lm-hero__intro","style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 	<div class="wp-block-group lm-hero__intro">
