@@ -2824,6 +2824,29 @@ main.lm-page.lm-page-default {
 	opacity: 0.85;
 }
 
+/*
+ * Side by side, the four columns share their rows (subgrid): every title takes the height of the
+ * tallest one, so all the paragraphs start at the same level and the buttons line up at the bottom.
+ */
+@media (min-width: 768px) {
+	.lm-ayudamos--4 > .lm-ayudamos__columns {
+		grid-template-rows: auto auto auto 1fr; /* label, title, text, button */
+	}
+
+	.lm-ayudamos--4 .lm-ayudamos__columns > .lm-ayuda {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		align-items: start;
+		justify-items: start;
+	}
+
+	.lm-ayudamos--4 .lm-ayuda > .lm-ayuda__buttons {
+		align-self: end;
+	}
+}
+
 /* ---------- Equipo ---------- */
 
 .wp-block-group.lm-team {
