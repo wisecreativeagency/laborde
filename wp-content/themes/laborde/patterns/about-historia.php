@@ -36,7 +36,7 @@ $laborde_hitos = array(
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph -->
-			<p><?php esc_html_e( 'Con la llegada de Carlos Bajo como Managing Director en 2024, procedente de Savills, reforzamos el área de Capital Markets: inversión y desinversión en edificios, oficinas, hoteles, logística y suelo. Ese mismo año nos trasladamos a la Casa del Alcalde, en Plaza Cataluña. En 2025 cerramos más de 100 operaciones y 192 millones de euros de volumen de inversión.', 'laborde' ); ?></p>
+			<p><?php esc_html_e( 'En 2024, la incorporación de Carlos Bajo como Managing Director, arquitecto superior y MRICS, con una sólida trayectoria en consultoría inmobiliaria multinacional, impulsó una nueva etapa de transformación estratégica en Laborde Marcet. Esta evolución se centró en la profesionalización de procesos, el desarrollo de nuevas áreas de negocio y el fortalecimiento de un modelo de asesoramiento integral, con presencia en todas las tipologías de activos inmobiliarios: oficinas, retail, logística, hoteles, living y suelo. Una estrategia orientada al crecimiento sostenible, la especialización y la generación de valor para propietarios, inversores y operadores. Ese mismo año, la firma trasladó su sede a la emblemática Casa del Alcalde, en Plaza Cataluña.', 'laborde' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
