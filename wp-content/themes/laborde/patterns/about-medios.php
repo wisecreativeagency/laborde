@@ -19,7 +19,7 @@ $laborde_medios = array(
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Laborde Marcet · En los medios","patternName":"laborde/about-medios"},"anchor":"prensa","align":"full","className":"lm-medios","backgroundColor":"blanc-trencat","layout":{"type":"default"}} -->
 <div id="prensa" class="wp-block-group alignfull lm-medios has-blanc-trencat-background-color has-background">
 
-	<?php echo laborde_section_head( __( 'Sala de prensa', 'laborde' ), __( 'Laborde Marcet en los medios', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo laborde_section_head( __( 'Sala de prensa', 'laborde' ), __( 'Laborde Marcet en los medios', 'laborde' ), __( 'Ver todas las noticias →', 'laborde' ), home_url( '/sala-de-prensa/' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<!-- wp:group {"className":"lm-medios__list","layout":{"type":"grid","columnCount":2}} -->
 	<div class="wp-block-group lm-medios__list">
