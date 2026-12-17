@@ -77,7 +77,7 @@ foreach ( get_posts(
 <!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"Home · Sectores","patternName":"laborde/home-sectores"},"align":"full","className":"lm-sectores","backgroundColor":"gris-clar","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull lm-sectores has-gris-clar-background-color has-background">
 
-	<?php echo laborde_section_head( __( 'Sectores', 'laborde' ), __( 'Especialistas por tipo de activo', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo laborde_section_head( __( 'Sectores', 'laborde' ), __( 'Especialistas por tipología de activo', 'laborde' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 	<!-- wp:group {"className":"lm-sectores__grid","layout":{"type":"grid","columnCount":4}} -->
 	<div class="wp-block-group lm-sectores__grid">
