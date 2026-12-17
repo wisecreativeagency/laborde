@@ -4,7 +4,7 @@
  * Slug: laborde/404
  * Categories: laborde
  * Inserter: false
- * Description: Content of the "page not found" template (Bea's «Página 404», option 1 chosen by Laborde on 2026-12-11).
+ * Description: Content of the "page not found" template (final headline and text from Laborde, 2026-12-16).
  * Viewport Width: 1440
  *
  * Text, two buttons and a line of links on the left; on the right the illustration card.
@@ -55,7 +55,7 @@ foreach ( $laborde_404_links as $laborde_404_i => $laborde_404_link ) {
 				<!-- /wp:paragraph -->
 
 				<!-- wp:heading {"level":1,"className":"lm-section-head__title lm-404__title"} -->
-				<h1 class="wp-block-heading lm-section-head__title lm-404__title"><?php esc_html_e( 'Lo que buscas no está aquí.', 'laborde' ); ?> <span class="lm-404__guino"><?php esc_html_e( 'Quizá esté fuera de mercado.', 'laborde' ); ?></span></h1>
+				<h1 class="wp-block-heading lm-section-head__title lm-404__title"><?php esc_html_e( 'Parece que esta ubicación no existe.', 'laborde' ); ?> <span class="lm-404__guino"><?php esc_html_e( 'Pero podemos ayudarte a encontrar la que buscas.', 'laborde' ); ?></span></h1>
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
@@ -67,7 +67,7 @@ foreach ( $laborde_404_links as $laborde_404_i => $laborde_404_link ) {
 		<?php
 		printf(
 			/* translators: %s: link "ver nuestras operaciones" to the success cases. */
-			esc_html__( 'Esta página no existe o ha cambiado de dirección. Puedes volver al inicio, %s o contarnos qué buscas: una parte de los activos que gestionamos no se publica.', 'laborde' ),
+			esc_html__( 'La página que buscas no está disponible o ha cambiado de dirección. Puedes volver al inicio, %s o contarnos qué necesitas.', 'laborde' ),
 			'<a href="' . esc_url( $laborde_404_casos ) . '">' . esc_html__( 'ver nuestras operaciones', 'laborde' ) . '</a>'
 		);
 		?>
