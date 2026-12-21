@@ -614,8 +614,8 @@ function laborde_srv_sector_url( $slug ) {
 }
 
 /**
- * Service pages: SEO title from page meta laborde_seo_title, meta description from the
- * excerpt, and BreadcrumbList schema (Inicio / Servicios / page). Only on pages that set
+ * Service pages: SEO title from page meta laborde_seo_title and BreadcrumbList schema
+ * (Inicio / Servicios / page); the meta description comes from laborde-core. Only on pages that set
  * laborde_seo_title, so the rest of the site is untouched (and an SEO plugin can take over later).
  */
 function laborde_srv_seo_page() {
@@ -643,9 +643,7 @@ add_action(
 			return;
 		}
 		$post = get_post( $id );
-		if ( has_excerpt( $post ) ) {
-			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_strip_all_tags( $post->post_excerpt ) ) );
-		}
+		// The meta description (from the excerpt) is printed by laborde-core for every page.
 		$items = array(
 			array( 'name' => 'Inicio', 'item' => home_url( '/' ) ),
 		);
