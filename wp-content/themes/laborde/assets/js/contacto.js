@@ -17,6 +17,7 @@
 	var MOTIVOS = {
 		vender: 'Vender o alquilar un activo',
 		alquilar: 'Vender o alquilar un activo',
+		otras: 'Vender o alquilar un activo',
 		invertir: 'Compartir criterios de inversión',
 		buscar: 'Buscar un local, una oficina o una nave',
 		otra: 'Otra consulta',
@@ -91,6 +92,33 @@
 				fillSource( form );
 			}, 0 );
 		} );
+	} );
+
+	// Links to this same page's form (?motivo=…#contacto, the service pages' buttons): choose the
+	// option and scroll to the form without reloading. Without JS the link reloads the page and
+	// preselect() does the same.
+	document.addEventListener( 'click', function ( e ) {
+		var a = e.target.closest ? e.target.closest( 'a[href^="?motivo="]' ) : null;
+		var form = document.querySelector( 'form.lm-form' );
+		if ( ! a || ! form || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) {
+			return;
+		}
+		var url = new URL( a.getAttribute( 'href' ), window.location.href );
+		var select = form.querySelector( 'select[name="necesidad"]' );
+		var option = MOTIVOS[ url.searchParams.get( 'motivo' ) ];
+		if ( select && option ) {
+			select.value = option;
+		}
+		var target = url.hash && document.getElementById( decodeURIComponent( url.hash.slice( 1 ) ) );
+		if ( ! target ) {
+			return;
+		}
+		e.preventDefault();
+		var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		target.scrollIntoView( { behavior: reduce ? 'auto' : 'smooth', block: 'start' } );
+		if ( window.history && history.replaceState ) {
+			history.replaceState( null, '', url.search + url.hash );
+		}
 	} );
 
 	document.addEventListener( 'wpcf7mailsent', function ( event ) {

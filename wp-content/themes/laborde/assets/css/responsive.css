@@ -1274,3 +1274,37 @@
 		gap: 16px;
 	}
 }
+
+/* ---------- Service pages: Tipos de activo, Cómo trabajamos, Cómo te ayudamos ---------- */
+
+@media (max-width: 1199.98px) {
+	.wp-block-group.lm-activos,
+	.wp-block-group.lm-trabajamos {
+		padding: var(--lm-section-top) var(--lm-gutter) var(--lm-section-bottom);
+	}
+
+	.lm-activos > .lm-accesos,
+	.lm-trabajamos > .lm-pasos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.lm-trabajamos > .lm-pasos {
+		gap: 40px 32px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.lm-activos > .lm-accesos,
+	.lm-trabajamos > .lm-pasos {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lm-trabajamos > .lm-pasos {
+		gap: 32px;
+	}
+
+	.lm-ayudamos > .lm-ayudamos__closing {
+		margin-top: 40px !important;
+	}
+}
