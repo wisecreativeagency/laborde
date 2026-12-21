@@ -1249,3 +1249,28 @@
 		width: 200px;
 	}
 }
+
+/* Service pages, Operaciones (also any lm-seleccion row): 2 columns on tablet, 1 on phones. */
+@media (max-width: 1199.98px) {
+	.wp-block-group.lm-seleccion {
+		padding: var(--lm-section-top) var(--lm-gutter) var(--lm-section-bottom);
+	}
+
+	.lm-seleccion .lm-seleccion__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.lm-seleccion__grid .wp-block-cover.lm-caso {
+		height: auto;
+		min-height: 0 !important;
+		aspect-ratio: 430 / 526 !important;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.lm-seleccion .lm-seleccion__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+}

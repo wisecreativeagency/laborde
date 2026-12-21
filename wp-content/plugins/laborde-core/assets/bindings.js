@@ -42,6 +42,40 @@
 		},
 	} );
 
+	// Caso card: "Asesoramos a …" from the ficha's "Asesoramos a" field (same wording as PHP).
+	var ASESORAMOS = {
+		'todas las partes': 'todas las partes',
+		'las dos partes': 'las dos partes',
+		comprador: 'la parte compradora',
+		vendedor: 'la parte vendedora',
+		propiedad: 'la propiedad',
+		propietario: 'la propiedad',
+		inquilino: 'la marca',
+		marca: 'la marca',
+		'propiedad y comprador': 'la propiedad y al comprador',
+	};
+	wp.blocks.registerBlockBindingsSource( {
+		name: 'laborde/caso-asesoramos',
+		usesContext: [ 'postId', 'postType' ],
+		getValues: function ( args ) {
+			var context = args.context || {};
+			var values = {};
+			var text = '';
+			if ( context.postId && 'caso' === context.postType ) {
+				var post = args.select( 'core' ).getEditedEntityRecord( 'postType', context.postType, context.postId );
+				var raw = ( ( post && post.meta && post.meta.laborde_asesoramos ) || '' ).trim().toLowerCase();
+				text = raw ? 'Asesoramos a ' + ( ASESORAMOS[ raw ] || raw ) : '';
+			}
+			Object.keys( args.bindings || {} ).forEach( function ( attribute ) {
+				values[ attribute ] = text || 'Asesoramos a…';
+			} );
+			return values;
+		},
+		canUserEditValue: function () {
+			return false;
+		},
+	} );
+
 	// Insights: type ("Insights · Informe" with args.prefix) and the button (label / link).
 	wp.blocks.registerBlockBindingsSource( {
 		name: 'laborde/insight-tipo',

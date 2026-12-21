@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Laborde Core
  * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields, ficha), Insights (blog, tipo, CTA), Equipo (persona, área), structured data (Organization, FAQPage) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
- * Version: 0.6.0
+ * Version: 0.7.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.6.0';
+const LABORDE_CORE_VERSION = '0.7.0';
 const LABORDE_CORE_FILE    = __FILE__;
 
 require_once __DIR__ . '/includes/menu-fields.php';
@@ -114,6 +114,21 @@ function laborde_core_caso_fields() {
 			'type'  => 'boolean',
 			'group' => __( 'Página «Laborde Marcet»', 'laborde-core' ),
 			'label' => __( 'Destacar en la página «Laborde Marcet» (operaciones seleccionadas)', 'laborde-core' ),
+		),
+		'laborde_srv_propietarios' => array(
+			'type'  => 'boolean',
+			'group' => __( 'Páginas de servicio', 'laborde-core' ),
+			'label' => __( 'Mostrar en «Propietarios»', 'laborde-core' ),
+		),
+		'laborde_srv_marcas'       => array(
+			'type'  => 'boolean',
+			'group' => __( 'Páginas de servicio', 'laborde-core' ),
+			'label' => __( 'Mostrar en «Marcas y operadores»', 'laborde-core' ),
+		),
+		'laborde_srv_inversores'   => array(
+			'type'  => 'boolean',
+			'group' => __( 'Páginas de servicio', 'laborde-core' ),
+			'label' => __( 'Mostrar en «Inversores · Capital Markets»', 'laborde-core' ),
 		),
 	);
 }
@@ -369,6 +384,45 @@ function laborde_core_register_bindings() {
 			},
 		)
 	);
+	register_block_bindings_source(
+		'laborde/caso-asesoramos',
+		array(
+			'label'              => __( 'A quién asesoramos (tarjeta del caso)', 'laborde-core' ),
+			'uses_context'       => array( 'postId', 'postType' ),
+			'get_value_callback' => static function ( $source_args, $block_instance ) {
+				$post_id = $block_instance->context['postId'] ?? get_the_ID();
+				return $post_id ? esc_html( laborde_core_caso_asesoramos( $post_id ) ) : '';
+			},
+		)
+	);
+}
+
+/**
+ * The "Asesoramos a…" line of a caso card, from the "Asesoramos a" field of the ficha
+ * ("Todas las partes", "Comprador", "Propiedad y comprador"…). Empty field = no line.
+ *
+ * @param int $post_id Caso ID.
+ * @return string
+ */
+function laborde_core_caso_asesoramos( $post_id ) {
+	$value = trim( (string) get_post_meta( $post_id, 'laborde_asesoramos', true ) );
+	if ( '' === $value ) {
+		return '';
+	}
+	$parts = array(
+		'todas las partes'      => __( 'todas las partes', 'laborde-core' ),
+		'las dos partes'        => __( 'las dos partes', 'laborde-core' ),
+		'comprador'             => __( 'la parte compradora', 'laborde-core' ),
+		'vendedor'              => __( 'la parte vendedora', 'laborde-core' ),
+		'propiedad'             => __( 'la propiedad', 'laborde-core' ),
+		'propietario'           => __( 'la propiedad', 'laborde-core' ),
+		'inquilino'             => __( 'la marca', 'laborde-core' ),
+		'marca'                 => __( 'la marca', 'laborde-core' ),
+		'propiedad y comprador' => __( 'la propiedad y al comprador', 'laborde-core' ),
+	);
+	$key = mb_strtolower( $value );
+	/* translators: %s: who Laborde Marcet advised, e.g. "la parte compradora". */
+	return sprintf( __( 'Asesoramos a %s', 'laborde-core' ), $parts[ $key ] ?? mb_strtolower( $value ) );
 }
 add_action( 'init', 'laborde_core_register_bindings' );
 
@@ -512,3 +566,27 @@ function laborde_core_casos_destacados( $query, $block ) {
 	return $query;
 }
 add_filter( 'query_loop_block_query_vars', 'laborde_core_casos_destacados', 10, 2 );
+
+/**
+ * Query Loops of casos whose query carries "labordeServicio": "propietarios" | "marcas" |
+ * "inversores" (the service pages' "Operaciones") list only the casos ticked "Mostrar en …"
+ * for that page, by "Order".
+ */
+function laborde_core_casos_servicio( $query, $block ) {
+	$srv = $block->context['query']['labordeServicio'] ?? '';
+	if ( ! in_array( $srv, array( 'propietarios', 'marcas', 'inversores' ), true ) ) {
+		return $query;
+	}
+	$query['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery
+		array(
+			'key'   => 'laborde_srv_' . $srv,
+			'value' => '1',
+		),
+	);
+	$query['orderby']    = array(
+		'menu_order' => 'ASC',
+		'date'       => 'DESC',
+	);
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'laborde_core_casos_servicio', 10, 2 );

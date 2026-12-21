@@ -2682,6 +2682,20 @@ main.lm-page.lm-page-default {
 	min-width: 300px;
 }
 
+/* Service pages, Operaciones: who we advised, under the address. */
+.lm-caso .lm-caso__papel {
+	max-width: 406px;
+	margin: 4px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--gris-clar);
+	opacity: 0.8;
+}
+
+.lm-caso .lm-caso__papel:empty {
+	display: none;
+}
+
 /* ---------- Section bar: sticks under the header ---------- */
 
 .wp-block-group.lm-subnav {

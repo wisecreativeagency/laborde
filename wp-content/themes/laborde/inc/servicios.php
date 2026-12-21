@@ -170,3 +170,78 @@ function laborde_servicio_cifras( $pattern, $name, $figures ) {
 		. '</div>' . "\n"
 		. '<!-- /wp:group -->' . "\n";
 }
+
+/**
+ * Operaciones: three caso cards (the home card) in a row, with the section heading and a link
+ * to all casos. The casos are the ones ticked "Mostrar en «…»" in their "Datos del caso" panel
+ * (laborde-core, query flag labordeServicio), in their "Order".
+ *
+ * @param string $pattern Pattern slug.
+ * @param string $name    Section name in the editor.
+ * @param string $servicio propietarios | marcas | inversores.
+ * @param string $label   Eyebrow.
+ * @param string $title   H2.
+ * @return string Block markup.
+ */
+function laborde_servicio_operaciones( $pattern, $name, $servicio, $label, $title ) {
+	$casos_url = get_post_type_archive_link( 'caso' );
+	$casos_url = $casos_url ? $casos_url : home_url( '/casos-de-exito/' );
+	$group     = array(
+		'templateLock'    => 'contentOnly',
+		'metadata'        => array(
+			'name'        => $name,
+			'patternName' => $pattern,
+		),
+		'anchor'          => 'operaciones',
+		'align'           => 'full',
+		'className'       => 'lm-seleccion',
+		'backgroundColor' => 'blanc-trencat',
+		'layout'          => array( 'type' => 'default' ),
+	);
+	$query     = array(
+		'queryId'   => 71,
+		'query'     => array(
+			'perPage'         => 3,
+			'pages'           => 0,
+			'offset'          => 0,
+			'postType'        => 'caso',
+			'order'           => 'asc',
+			'orderBy'         => 'menu_order',
+			'author'          => '',
+			'search'          => '',
+			'exclude'         => array(),
+			'sticky'          => '',
+			'inherit'         => false,
+			'labordeServicio' => $servicio,
+		),
+		'className' => 'lm-seleccion__query',
+	);
+	return '<!-- wp:group ' . wp_json_encode( $group, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->' . "\n"
+		. '<div id="operaciones" class="wp-block-group alignfull lm-seleccion has-blanc-trencat-background-color has-background">' . "\n"
+		. laborde_section_head( $label, $title, __( 'Ver todas las operaciones →', 'laborde' ), $casos_url )
+		. '<!-- wp:query ' . wp_json_encode( $query, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->' . "\n"
+		. '<div class="wp-block-query lm-seleccion__query">' . "\n"
+		. '<!-- wp:post-template {"className":"lm-seleccion__grid","layout":{"type":"grid","columnCount":3}} -->' . "\n"
+		. '<!-- wp:cover {"useFeaturedImage":true,"dimRatio":0,"isUserOverlayColor":true,"minHeight":526,"minHeightUnit":"px","contentPosition":"bottom left","className":"lm-caso","layout":{"type":"default"}} -->' . "\n"
+		. '<div class="wp-block-cover has-custom-content-position is-position-bottom-left lm-caso" style="min-height:526px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container">' . "\n"
+		. '<!-- wp:paragraph {"className":"lm-caso__tipo","metadata":{"bindings":{"content":{"source":"laborde/caso-kicker"}}}} -->' . "\n"
+		. '<p class="lm-caso__tipo"></p>' . "\n"
+		. '<!-- /wp:paragraph -->' . "\n"
+		. '<!-- wp:post-title {"level":3,"isLink":true,"className":"lm-caso__title"} /-->' . "\n"
+		. '<!-- wp:paragraph {"className":"lm-caso__dato","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"laborde_dato"}}}}} -->' . "\n"
+		. '<p class="lm-caso__dato"></p>' . "\n"
+		. '<!-- /wp:paragraph -->' . "\n"
+		. '<!-- wp:paragraph {"className":"lm-caso__direccion","metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"laborde_direccion"}}}}} -->' . "\n"
+		. '<p class="lm-caso__direccion"></p>' . "\n"
+		. '<!-- /wp:paragraph -->' . "\n"
+		. '<!-- wp:paragraph {"className":"lm-caso__papel","metadata":{"bindings":{"content":{"source":"laborde/caso-asesoramos"}}}} -->' . "\n"
+		. '<p class="lm-caso__papel"></p>' . "\n"
+		. '<!-- /wp:paragraph -->' . "\n"
+		. '</div></div>' . "\n"
+		. '<!-- /wp:cover -->' . "\n"
+		. '<!-- /wp:post-template -->' . "\n"
+		. '</div>' . "\n"
+		. '<!-- /wp:query -->' . "\n"
+		. '</div>' . "\n"
+		. '<!-- /wp:group -->' . "\n";
+}
