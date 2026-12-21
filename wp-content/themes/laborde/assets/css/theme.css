@@ -2654,6 +2654,29 @@ main.lm-page.lm-page-default {
 	margin-top: 40px !important;
 }
 
+/* Service pages: the breadcrumb takes the eyebrow's place (same size and entrance), in white. */
+.lm-hero .lm-hero__breadcrumb {
+	font-weight: 500;
+	text-transform: none;
+	color: var(--wp--preset--color--blanc);
+}
+
+.lm-hero__breadcrumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lm-hero__breadcrumb a:hover,
+.lm-hero__breadcrumb a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.lm-hero__breadcrumb span {
+	margin: 0 8px;
+	opacity: 0.7;
+}
+
 /* ---------- Section bar: sticks under the header ---------- */
 
 .wp-block-group.lm-subnav {
