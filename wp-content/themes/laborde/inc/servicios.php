@@ -127,3 +127,46 @@ function laborde_servicio_subnav( $pattern, $name, $links ) {
 		. '</nav>' . "\n"
 		. '<!-- /wp:group -->' . "\n";
 }
+
+/**
+ * Cifras: the home key-figures strip (count-up, dividers), with the page's own figures.
+ *
+ * @param string $pattern Pattern slug.
+ * @param string $name    Section name in the editor.
+ * @param array  $figures [ number, label ] pairs (three on the service pages).
+ * @return string Block markup.
+ */
+function laborde_servicio_cifras( $pattern, $name, $figures ) {
+	$group = array(
+		'templateLock'    => 'contentOnly',
+		'metadata'        => array(
+			'name'        => $name,
+			'patternName' => $pattern,
+		),
+		'anchor'          => 'cifras',
+		'align'           => 'full',
+		'className'       => 'lm-figures lm-figures--servicio',
+		'backgroundColor' => 'blanc',
+		'layout'          => array( 'type' => 'default' ),
+	);
+	$items = '';
+	foreach ( $figures as $f ) {
+		$items .= '<!-- wp:group {"className":"lm-figure","layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->' . "\n"
+			. '<div class="wp-block-group lm-figure">' . "\n"
+			. '<!-- wp:paragraph {"className":"lm-figure__number"} -->' . "\n"
+			. '<p class="lm-figure__number">' . esc_html( $f[0] ) . '</p>' . "\n"
+			. '<!-- /wp:paragraph -->' . "\n"
+			. '<!-- wp:paragraph {"className":"lm-figure__label"} -->' . "\n"
+			. '<p class="lm-figure__label">' . esc_html( $f[1] ) . '</p>' . "\n"
+			. '<!-- /wp:paragraph -->' . "\n"
+			. '</div>' . "\n"
+			. '<!-- /wp:group -->' . "\n";
+	}
+	return '<!-- wp:group ' . wp_json_encode( $group, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->' . "\n"
+		. '<div id="cifras" class="wp-block-group alignfull lm-figures lm-figures--servicio has-blanc-background-color has-background">' . "\n"
+		. '<!-- wp:group {"className":"lm-figures__row","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->' . "\n"
+		. '<div class="wp-block-group lm-figures__row">' . "\n" . $items . '</div>' . "\n"
+		. '<!-- /wp:group -->' . "\n"
+		. '</div>' . "\n"
+		. '<!-- /wp:group -->' . "\n";
+}

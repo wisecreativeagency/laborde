@@ -2677,6 +2677,11 @@ main.lm-page.lm-page-default {
 	opacity: 0.7;
 }
 
+/* Service pages: three figures of equal width in the home strip. */
+.lm-figures--servicio .lm-figures__row > .lm-figure:nth-child(n) {
+	min-width: 300px;
+}
+
 /* ---------- Section bar: sticks under the header ---------- */
 
 .wp-block-group.lm-subnav {
