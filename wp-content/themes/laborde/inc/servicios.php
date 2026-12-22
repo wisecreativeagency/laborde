@@ -539,7 +539,7 @@ function laborde_servicio_faq( $a ) {
  * card on the right). The ways in choose the form's option without leaving the page
  * (contacto.js), or with a reload when JS is off.
  *
- * @param array $a pattern, name, label, title, intro, accesos [ [ label, motivo ] ], more [ text, url ].
+ * @param array $a pattern, name, label, title, intro, optional accesos [ [ label, motivo ] ], more [ text, url ].
  * @return string
  */
 function laborde_servicio_contacto( $a ) {
@@ -549,7 +549,7 @@ function laborde_servicio_contacto( $a ) {
 		array( __( 'Email', 'laborde' ), 'info@labordemarcet.com', 'mailto:info@labordemarcet.com' ),
 	);
 	$accesos = '';
-	foreach ( $a['accesos'] as $i => $ac ) {
+	foreach ( ( $a['accesos'] ?? array() ) as $i => $ac ) {
 		$class    = 0 === $i ? 'lm-btn lm-btn--orange' : 'is-style-lm-outline';
 		$accesos .= laborde_srv_block( 'button', array( 'className' => $class ), '<div class="wp-block-button ' . $class . '"><a class="wp-block-button__link wp-element-button" href="?motivo=' . esc_attr( $ac[1] ) . '#contacto">' . esc_html( $ac[0] ) . '</a></div>' );
 	}
@@ -578,7 +578,7 @@ function laborde_servicio_contacto( $a ) {
 		'<div class="wp-block-group lm-contacto__info">' . "\n"
 		. laborde_section_head( $a['label'], $a['title'] )
 		. laborde_srv_block( 'paragraph', array( 'className' => 'lm-contacto__intro' ), '<p class="lm-contacto__intro">' . esc_html( $a['intro'] ) . '</p>' )
-		. laborde_srv_block( 'buttons', array( 'className' => 'lm-contacto__accesos' ), '<div class="wp-block-buttons lm-contacto__accesos">' . "\n" . $accesos . '</div>' )
+		. ( $accesos ? laborde_srv_block( 'buttons', array( 'className' => 'lm-contacto__accesos' ), '<div class="wp-block-buttons lm-contacto__accesos">' . "\n" . $accesos . '</div>' ) : '' )
 		. laborde_srv_block( 'group', array( 'className' => 'lm-contacto__datos', 'layout' => array( 'type' => 'default' ) ), '<div class="wp-block-group lm-contacto__datos">' . "\n" . $dl . '</div>' )
 		. laborde_srv_block( 'paragraph', array( 'className' => 'lm-contacto__equipo' ), '<p class="lm-contacto__equipo"><a href="' . esc_url( $a['more'][1] ) . '">' . esc_html( $a['more'][0] ) . '</a></p>' )
 		. '</div>'
