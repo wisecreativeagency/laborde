@@ -4710,3 +4710,326 @@ main.lm-page.lm-ficha {
 .lm-contacto--servicio .lm-contacto__info > .lm-section-head + .lm-contacto__intro:not(#lm-none) {
 	margin-top: 24px !important;
 }
+
+/* ==========================================================================
+   Sector pages (inc/sectores.php, patterns sector-*): the service pages' pieces plus their own
+   Operaciones, Cómo te ayudamos and Ejes. One 1340 column, the shared heading rhythm.
+   ========================================================================== */
+
+/* Cabecera: a discreet link under the buttons (investors). */
+.lm-hero .lm-hero__link {
+	margin: -11px 0 0 !important; /* 20px under the buttons (the lead's gap is 31) */
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--blanc);
+}
+
+.lm-hero__link a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lm-hero__link a:hover {
+	text-decoration-color: var(--wp--preset--color--taronja);
+}
+
+/* Operaciones: the shop front on top; place, brand, year and one sentence below. */
+.wp-block-group.lm-operaciones {
+	margin: 0 !important;
+	padding: var(--lm-section-top) var(--lm-gutter) 56px; /* the logos strip follows */
+	box-sizing: border-box;
+}
+
+.lm-operaciones > * {
+	max-width: var(--wp--style--global--content-size, 1340px);
+}
+
+.lm-operaciones .lm-operaciones__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 40px 25px;
+	margin: 0 !important;
+	padding: 0;
+	list-style: none;
+}
+
+.lm-operaciones__grid > li {
+	min-width: 0;
+	margin: 0 !important;
+}
+
+.lm-operacion {
+	position: relative;
+	margin: 0 !important;
+}
+
+.lm-operacion > .lm-operacion__foto {
+	aspect-ratio: 4 / 3;
+	margin: 0 0 20px !important;
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.lm-operacion > .lm-operacion__foto img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.lm-operacion:hover > .lm-operacion__foto img {
+	transform: scale(1.03);
+}
+
+.lm-operacion > .lm-operacion__lugar {
+	margin: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-operacion > .lm-operacion__title {
+	margin: 4px 0 0 !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lm-operacion__title a {
+	color: var(--wp--preset--color--eban);
+	text-decoration: none;
+}
+
+/* The whole card is the link. */
+.lm-operacion__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: 16px;
+}
+
+.lm-operacion__title a:focus-visible {
+	outline: none;
+}
+
+.lm-operacion:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--taronja);
+	outline-offset: 6px;
+	border-radius: 16px;
+}
+
+.lm-operacion > .lm-operacion__ano {
+	margin: 4px 0 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.45;
+	color: var(--wp--preset--color--taronja-text);
+}
+
+.lm-operacion > .lm-operacion__frase {
+	margin: 12px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+/* Cómo te ayudamos: two cards, the new service on dark, other services. */
+.wp-block-group.lm-ayudamos-sector {
+	margin: 0 !important;
+	padding: var(--lm-section-top) var(--lm-gutter) 96px;
+	box-sizing: border-box;
+}
+
+.lm-ayudamos-sector > * {
+	max-width: var(--wp--style--global--content-size, 1340px);
+}
+
+.lm-ayudamos-sector > .lm-perfiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 25px;
+	margin: 0 !important;
+}
+
+.lm-perfiles > .lm-perfil {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin: 0 !important;
+	padding: 40px;
+	border-radius: 16px;
+	box-sizing: border-box;
+}
+
+.lm-perfil > .lm-perfil__title,
+.lm-otros > .lm-otros__title {
+	margin: 0 !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--h-3);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-perfil > .lm-perfil__text {
+	margin: 16px 0 32px !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+/* Buttons line up at the bottom of both cards. */
+.lm-perfil > .wp-block-buttons {
+	margin: auto 0 0 !important;
+}
+
+.lm-ayudamos-sector > .lm-servicio-nuevo {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 25px;
+	margin: 25px 0 0 !important;
+	padding: 56px 40px;
+	border-radius: 16px;
+	box-sizing: border-box;
+	color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-servicio-nuevo > * {
+	margin: 0 !important;
+}
+
+.lm-servicio-nuevo__head > .lm-servicio-nuevo__title {
+	max-width: 480px;
+	margin: 24px 0 0 !important;
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: var(--wp--preset--font-size--h-1);
+	font-weight: 400;
+	line-height: 1.15;
+	color: var(--wp--preset--color--blanc-trencat);
+}
+
+/* Text starts on the second card's text edge (its 40px padding). */
+.lm-servicio-nuevo > .lm-servicio-nuevo__body {
+	padding-left: 40px;
+}
+
+.lm-servicio-nuevo__body > .lm-servicio-nuevo__text {
+	margin: 0 0 32px !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--blanc-trencat);
+}
+
+.lm-servicio-nuevo__body > .wp-block-buttons {
+	margin: 0 !important;
+}
+
+/* Its orange button sits on dark: the hover goes light, not dark. */
+.lm-servicio-nuevo .lm-btn .wp-block-button__link:hover,
+.lm-servicio-nuevo .lm-btn .wp-block-button__link:focus-visible {
+	background: var(--wp--preset--color--gris-clar);
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ayudamos-sector > .lm-otros {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 25px;
+	margin: 56px 0 0 !important;
+	padding: 32px 40px 0;
+	border-top: 1px solid var(--wp--preset--color--gris-pedra);
+}
+
+.lm-otros > .lm-otros__text,
+.lm-otros > .lm-otros__link {
+	grid-column: 2;
+	margin: 0 !important;
+	padding-left: 40px;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-otros__link a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lm-otros__link a:hover {
+	color: var(--wp--preset--color--taronja-text);
+}
+
+/* Ejes: heading and text on the left, the streets on the right. */
+.wp-block-group.lm-ejes {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 25px;
+	margin: 0 !important;
+	padding: var(--lm-section-top) var(--lm-gutter) 96px;
+	box-sizing: border-box;
+}
+
+.lm-ejes > * {
+	margin: 0 !important;
+}
+
+.lm-ejes__intro > * {
+	max-width: 520px;
+}
+
+/* The heading stays in view, under the header and the section bar, while the streets scroll. */
+@media (min-width: 1200px) {
+	.lm-ejes > .lm-ejes__intro {
+		position: sticky;
+		top: calc(252px + var(--wp-admin--admin-bar--height, 0px)); /* header 140 + bar 56 + section top 56 */
+		align-self: start;
+	}
+}
+
+.lm-ejes__intro > .lm-section-head + .lm-ejes__lead:not(#lm-none) {
+	margin: 24px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ejes__zonas > .lm-ejes__title {
+	margin: 48px 0 0 !important;
+	font-family: var(--wp--preset--font-family--archivo);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 400;
+	line-height: 1.5;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ejes__zonas > .lm-ejes__title:first-child {
+	margin-top: 0 !important; /* level with the section label */
+}
+
+.lm-ejes__zonas > .lm-ejes__prime {
+	margin: 7px 0 0 !important;
+	padding: 0;
+	list-style: none;
+}
+
+.lm-ejes__prime > li {
+	margin: 0 !important;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--wp--preset--color--gris-pedra);
+	font-family: var(--wp--preset--font-family--dm-serif-text);
+	font-size: 30px;
+	line-height: 1.2;
+	color: var(--wp--preset--color--eban);
+}
+
+.lm-ejes__zonas > .lm-ejes__text {
+	margin: 12px 0 0 !important;
+	font-size: var(--wp--preset--font-size--regular);
+	line-height: 1.5;
+	color: var(--wp--preset--color--eban);
+}

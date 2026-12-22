@@ -22,6 +22,8 @@
  *     @type string $title    H1.
  *     @type string $text     Intro.
  *     @type array  $buttons  Up to two [ label, url ] pairs: the first is the main (orange) one.
+ *     @type string $parent   Optional middle breadcrumb item (default «Servicios»).
+ *     @type array  $link     Optional [ label, url ]: a discreet text link under the buttons.
  * }
  * @return string Block markup.
  */
@@ -54,10 +56,10 @@ function laborde_servicio_hero( $a ) {
 	);
 	$pos   = '50% ' . round( $fy * 100 ) . '%';
 
-	// Breadcrumb: Inicio > Servicios > page. «Servicios» has no page of its own (the menu
-	// item only opens the dropdown), so it is plain text.
+	// Breadcrumb: Inicio > Servicios (or Sectores) > page. The middle item has no page of its
+	// own (the menu item only opens the dropdown), so it is plain text.
 	$crumbs = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Inicio', 'laborde' ) . '</a>'
-		. '<span aria-hidden="true">/</span>' . esc_html__( 'Servicios', 'laborde' )
+		. '<span aria-hidden="true">/</span>' . esc_html( $a['parent'] ?? __( 'Servicios', 'laborde' ) )
 		. '<span aria-hidden="true">/</span>' . esc_html( $a['page'] );
 
 	$buttons = '';
@@ -66,6 +68,13 @@ function laborde_servicio_hero( $a ) {
 		$buttons .= '<!-- wp:button {"className":"' . $class . '"} -->' . "\n"
 			. '<div class="wp-block-button ' . $class . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $b[1] ) . '">' . esc_html( $b[0] ) . '</a></div>' . "\n"
 			. '<!-- /wp:button -->' . "\n";
+	}
+
+	$link = '';
+	if ( ! empty( $a['link'] ) ) {
+		$link = '<!-- wp:paragraph {"className":"lm-hero__link"} -->' . "\n"
+			. '<p class="lm-hero__link"><a href="' . esc_url( $a['link'][1] ) . '">' . esc_html( $a['link'][0] ) . '</a></p>' . "\n"
+			. '<!-- /wp:paragraph -->' . "\n";
 	}
 
 	return '<!-- wp:cover ' . wp_json_encode( $cover, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' -->' . "\n"
@@ -88,6 +97,7 @@ function laborde_servicio_hero( $a ) {
 		. '<!-- wp:buttons {"className":"lm-hero__buttons","style":{"spacing":{"blockGap":{"left":"10px"}}}} -->' . "\n"
 		. '<div class="wp-block-buttons lm-hero__buttons">' . "\n" . $buttons . '</div>' . "\n"
 		. '<!-- /wp:buttons -->' . "\n"
+		. $link
 		. '</div>' . "\n"
 		. '<!-- /wp:group -->' . "\n"
 		. '</div></div>' . "\n"
@@ -649,9 +659,9 @@ add_action(
 		);
 		// A draft parent (Servicios has no page yet) has no public URL, so it's left out.
 		if ( $post->post_parent && 'publish' === get_post_status( $post->post_parent ) ) {
-			$items[] = array( 'name' => get_the_title( $post->post_parent ), 'item' => get_permalink( $post->post_parent ) );
+			$items[] = array( 'name' => html_entity_decode( get_the_title( $post->post_parent ), ENT_QUOTES, 'UTF-8' ), 'item' => get_permalink( $post->post_parent ) );
 		}
-		$items[] = array( 'name' => get_the_title( $post ), 'item' => get_permalink( $post ) );
+		$items[] = array( 'name' => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ), 'item' => get_permalink( $post ) );
 		$list    = array();
 		foreach ( $items as $i => $it ) {
 			$list[] = array(

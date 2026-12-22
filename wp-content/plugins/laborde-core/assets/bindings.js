@@ -137,6 +137,7 @@
 		unidades: 'Unidades',
 		ano: 'Año',
 		asesoramos: 'Asesoramos a',
+		apertura: 'Apertura en…',
 		'prensa-meta': 'En prensa · Medio · Fecha',
 		'prensa-titular': 'Titular de la noticia',
 		'cta-vender': 'Botón según el sector',

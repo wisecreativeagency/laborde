@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Laborde Core
  * Description: Content model for Laborde Marcet: Casos de éxito (sector, operación, zona, fields, ficha), Insights (blog, tipo, CTA), Equipo (persona, área), structured data (Organization, FAQPage) and the menu item fields (photo, icon) used by the megamenu. Kept out of the theme so content survives a theme change.
- * Version: 0.7.0
+ * Version: 0.8.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Wise Creative Agency
@@ -14,13 +14,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const LABORDE_CORE_VERSION = '0.7.0';
+const LABORDE_CORE_VERSION = '0.8.0';
 const LABORDE_CORE_FILE    = __FILE__;
 
 require_once __DIR__ . '/includes/menu-fields.php';
 require_once __DIR__ . '/includes/equipo.php';
 require_once __DIR__ . '/includes/schema.php';
 require_once __DIR__ . '/includes/caso-ficha.php';
+require_once __DIR__ . '/includes/sectores.php';
 
 /**
  * Meta fields of a caso, as shown in the "Datos del caso" panel.
@@ -117,18 +118,23 @@ function laborde_core_caso_fields() {
 		),
 		'laborde_srv_propietarios' => array(
 			'type'  => 'boolean',
-			'group' => __( 'Páginas de servicio', 'laborde-core' ),
+			'group' => __( 'Páginas de servicio y de sector', 'laborde-core' ),
 			'label' => __( 'Mostrar en «Propietarios»', 'laborde-core' ),
 		),
 		'laborde_srv_marcas'       => array(
 			'type'  => 'boolean',
-			'group' => __( 'Páginas de servicio', 'laborde-core' ),
+			'group' => __( 'Páginas de servicio y de sector', 'laborde-core' ),
 			'label' => __( 'Mostrar en «Marcas y operadores»', 'laborde-core' ),
 		),
 		'laborde_srv_inversores'   => array(
 			'type'  => 'boolean',
-			'group' => __( 'Páginas de servicio', 'laborde-core' ),
+			'group' => __( 'Páginas de servicio y de sector', 'laborde-core' ),
 			'label' => __( 'Mostrar en «Inversores · Capital Markets»', 'laborde-core' ),
+		),
+		'laborde_srv_retail'       => array(
+			'type'  => 'boolean',
+			'group' => __( 'Páginas de servicio y de sector', 'laborde-core' ),
+			'label' => __( 'Mostrar en «Retail & High Street»', 'laborde-core' ),
 		),
 	);
 }
@@ -569,12 +575,12 @@ add_filter( 'query_loop_block_query_vars', 'laborde_core_casos_destacados', 10, 
 
 /**
  * Query Loops of casos whose query carries "labordeServicio": "propietarios" | "marcas" |
- * "inversores" (the service pages' "Operaciones") list only the casos ticked "Mostrar en …"
+ * "inversores" | "retail" (the service and sector pages' "Operaciones") list only the casos ticked "Mostrar en …"
  * for that page, by "Order".
  */
 function laborde_core_casos_servicio( $query, $block ) {
 	$srv = $block->context['query']['labordeServicio'] ?? '';
-	if ( ! in_array( $srv, array( 'propietarios', 'marcas', 'inversores' ), true ) ) {
+	if ( ! in_array( $srv, array( 'propietarios', 'marcas', 'inversores', 'retail' ), true ) ) {
 		return $query;
 	}
 	$query['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery

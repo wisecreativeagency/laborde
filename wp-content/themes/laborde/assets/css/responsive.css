@@ -1308,3 +1308,90 @@
 		margin-top: 40px !important;
 	}
 }
+
+/* ---------- Sector pages: Operaciones, Cómo te ayudamos, Ejes ---------- */
+
+@media (max-width: 1199.98px) {
+	.wp-block-group.lm-operaciones {
+		padding-bottom: 40px;
+	}
+
+	.lm-operaciones .lm-operaciones__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 40px 20px;
+	}
+
+	.wp-block-group.lm-ayudamos-sector,
+	.wp-block-group.lm-ejes {
+		padding-bottom: var(--lm-section-bottom);
+	}
+
+	.lm-ayudamos-sector > .lm-perfiles {
+		gap: 20px;
+	}
+
+	.lm-perfiles > .lm-perfil {
+		padding: 32px 28px;
+	}
+
+	.lm-ayudamos-sector > .lm-servicio-nuevo {
+		gap: 20px;
+		margin-top: 20px !important;
+		padding: 40px 28px;
+	}
+
+	.lm-ayudamos-sector > .lm-otros {
+		gap: 16px 20px;
+		padding: 28px 28px 0;
+	}
+
+	.lm-servicio-nuevo > .lm-servicio-nuevo__body,
+	.lm-otros > .lm-otros__text,
+	.lm-otros > .lm-otros__link {
+		padding-left: 28px;
+	}
+
+	.wp-block-group.lm-ejes {
+		gap: 40px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.lm-operaciones .lm-operaciones__grid,
+	.lm-ayudamos-sector > .lm-perfiles,
+	.lm-ayudamos-sector > .lm-servicio-nuevo,
+	.lm-ayudamos-sector > .lm-otros,
+	.wp-block-group.lm-ejes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lm-ayudamos-sector > .lm-perfiles {
+		gap: 16px;
+	}
+
+	.lm-ayudamos-sector > .lm-servicio-nuevo {
+		margin-top: 16px !important;
+	}
+
+	.lm-perfiles > .lm-perfil,
+	.lm-ayudamos-sector > .lm-servicio-nuevo {
+		padding: 28px 24px;
+	}
+
+	.lm-ayudamos-sector > .lm-otros {
+		margin-top: 40px !important;
+		padding: 24px 0 0;
+	}
+
+	.lm-servicio-nuevo > .lm-servicio-nuevo__body,
+	.lm-otros > .lm-otros__text,
+	.lm-otros > .lm-otros__link {
+		grid-column: 1;
+		padding-left: 0;
+	}
+
+	.lm-ejes__prime > li {
+		padding: 12px 0;
+		font-size: 24px;
+	}
+}

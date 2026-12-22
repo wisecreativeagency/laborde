@@ -209,6 +209,7 @@ require_once __DIR__ . '/inc/idiomas.php';
 require_once __DIR__ . '/inc/caso.php';
 require_once __DIR__ . '/inc/contacto.php';
 require_once __DIR__ . '/inc/servicios.php';
+require_once __DIR__ . '/inc/sectores.php';
 
 /**
  * A content photo from the media library, found by its meta laborde_photo (e.g. "equipo",

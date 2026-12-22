@@ -2,7 +2,9 @@
  * Contact form (Contact Form 7 "Contacto").
  *
  * 1. Preselects "¿Qué necesitas?" and "Tipo de activo" from the link the visitor came from
- *    (?motivo=vender|invertir|buscar&sector=retail|oficinas|…, as built by the ficha buttons).
+ *    (?motivo=vender|invertir|buscar|expandir&sector=retail|oficinas|…, as built by the ficha
+ *    buttons). On a sector page (/sectores/retail/) the asset type is that sector's by default.
+ *    "expandir" (Representación exclusiva) also starts the message, so the team can tell it apart.
  * 2. On a sent message, sends the GA4 event generate_lead with both selects as parameters
  *    (gtag if the site loads it directly, else the GTM dataLayer).
  * 3. Then opens the thank-you page, /gracias/?form=contacto-<need>&activo=<asset> (one value
@@ -20,6 +22,7 @@
 		otras: 'Vender o alquilar un activo',
 		invertir: 'Compartir criterios de inversión',
 		buscar: 'Buscar un local, una oficina o una nave',
+		expandir: 'Buscar un local, una oficina o una nave',
 		otra: 'Otra consulta',
 	};
 	var SECTORES = {
@@ -29,6 +32,11 @@
 		hoteles: 'Hotel',
 		logistica: 'Nave logística o industrial',
 		suelo: 'Suelo',
+	};
+
+	// First line of the message for the ways in that share an option with another one.
+	var MENSAJES = {
+		expandir: 'Quiero expandir mi marca en España (representación exclusiva).',
 	};
 
 	// Reverse maps: option text -> short slug for the thank-you URL.
@@ -61,17 +69,34 @@
 		} );
 	}
 
+	// Starts the message for this way in, or takes our line back out when another one is chosen.
+	// Never touches what the visitor wrote.
+	function prefillMessage( form, motivo ) {
+		var field = form.querySelector( 'textarea[name="mensaje"]' );
+		if ( ! field ) {
+			return;
+		}
+		var ours = Object.keys( MENSAJES ).some( function ( key ) {
+			return field.value === MENSAJES[ key ];
+		} );
+		if ( ! field.value || ours ) {
+			field.value = MENSAJES[ motivo ] || '';
+		}
+	}
+
 	function preselect( form ) {
 		var params = new URLSearchParams( window.location.search );
+		var sector = params.get( 'sector' ) || ( window.labordeContacto && window.labordeContacto.sector );
 		[
 			[ 'necesidad', MOTIVOS[ params.get( 'motivo' ) ] ],
-			[ 'tipo-activo', SECTORES[ params.get( 'sector' ) ] ],
+			[ 'tipo-activo', SECTORES[ sector ] ],
 		].forEach( function ( pair ) {
 			var select = form.querySelector( 'select[name="' + pair[ 0 ] + '"]' );
 			if ( select && pair[ 1 ] && ! select.value ) {
 				select.value = pair[ 1 ];
 			}
 		} );
+		prefillMessage( form, params.get( 'motivo' ) );
 	}
 
 	function value( inputs, name ) {
@@ -109,6 +134,12 @@
 		if ( select && option ) {
 			select.value = option;
 		}
+		var activo = form.querySelector( 'select[name="tipo-activo"]' );
+		var tipo = SECTORES[ url.searchParams.get( 'sector' ) ];
+		if ( activo && tipo ) {
+			activo.value = tipo;
+		}
+		prefillMessage( form, url.searchParams.get( 'motivo' ) );
 		var target = url.hash && document.getElementById( decodeURIComponent( url.hash.slice( 1 ) ) );
 		if ( ! target ) {
 			return;

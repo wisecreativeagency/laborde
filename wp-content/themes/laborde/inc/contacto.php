@@ -106,6 +106,8 @@ function laborde_contact_form_assets() {
 		array(
 			// Thank-you page (Bea's «Página de gracias»), once it is published; until then CF7 shows its message.
 			'gracias' => $gracias && 'publish' === $gracias->post_status ? get_permalink( $gracias ) : '',
+			// On /sectores/<sector>/ the form starts with that sector's asset type.
+			'sector'  => laborde_sector_page_slug(),
 		)
 	);
 }

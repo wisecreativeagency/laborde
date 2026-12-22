@@ -206,6 +206,11 @@ function laborde_core_caso_value( $post_id, $key, $attribute ) {
 		case 'entradilla':
 			return trim( (string) get_post_field( 'post_excerpt', $post_id ) );
 
+		case 'apertura':
+			// Retail cards: the opening year ("Apertura en 2025"), from the Año field.
+			/* translators: %s: year. */
+			return '' !== $cifras['ano'] ? sprintf( __( 'Apertura en %s', 'laborde-core' ), $cifras['ano'] ) : '';
+
 		case 'prensa-meta':
 			$parts = array_filter(
 				array(
