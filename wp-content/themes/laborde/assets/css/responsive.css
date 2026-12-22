@@ -1395,3 +1395,23 @@
 		font-size: 24px;
 	}
 }
+
+/* ---------- Preguntas frecuentes: intro above the questions on phones ---------- */
+
+@media (max-width: 767.98px) {
+	.lm-faq > .lm-faq__row {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 40px;
+	}
+
+	.lm-faq__row > .lm-faq__aside {
+		position: static;
+	}
+
+	.lm-faq__row > .lm-faq__aside,
+	.lm-faq__row > .lm-faq__list {
+		flex: 0 0 auto;
+		width: 100%;
+	}
+}
